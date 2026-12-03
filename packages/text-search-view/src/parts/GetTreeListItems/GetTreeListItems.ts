@@ -16,15 +16,17 @@ export const getTreeListItems = (results: readonly SearchResult[]): readonly Sea
     let directory = ''
     for (let i = 0; i < parts.length - 1; i++) {
       directory = directory ? `${directory}/${parts[i]}` : parts[i]
-      if (!directories.has(directory)) {
-        directories.add(directory)
-        listItems.push(
-          CreateListItem.createListItem(
-            { end: 0, lineNumber: 0, start: 0, text: directory, type: TextSearchResultType.File },
-            { depth: i, isDirectory: true },
-          ),
-        )
+      if (directories.has(directory)) {
+        continue
       }
+
+      directories.add(directory)
+      listItems.push(
+        CreateListItem.createListItem(
+          { end: 0, lineNumber: 0, start: 0, text: directory, type: TextSearchResultType.File },
+          { depth: i, isDirectory: true },
+        ),
+      )
     }
     matchDepth = parts.length
     listItems.push(CreateListItem.createListItem(result, { depth: matchDepth - 1, text: path }))

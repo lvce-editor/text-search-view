@@ -159,10 +159,7 @@ export const replaceAllWithProgress = async (context: AsyncCommandContext<Search
   const fileCount = fileIndex === -1 ? totalFileCount : 1
   const matchCount = fileIndex === -1 ? totalMatchCount : Math.max(getFileItems(state, fileIndex).length - 1, 0)
   const shouldReplace = await confirmReplaceAll(state, fileIndex)
-  if (!shouldReplace) {
-    return
-  }
-  if (context.getState().searchId !== activeSearchId) {
+  if (!shouldReplace || context.getState().searchId !== activeSearchId) {
     return
   }
   const replacementSearchId = crypto.randomUUID()

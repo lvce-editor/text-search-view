@@ -6,7 +6,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar,
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.txt`, `cat\ncot\ncut`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('c[^a]t')
   const viewletSearch = Locator('.Search')

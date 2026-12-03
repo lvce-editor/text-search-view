@@ -28,7 +28,7 @@ export interface SearchList extends List<SearchResult> {
   readonly scrollBarActive: boolean
   readonly scrollBarHeight: number
   readonly searchResults: readonly DisplaySearchResult[]
-  readonly stats: any
+  readonly stats: unknown
   readonly threads: number
   readonly touchDifference: number
   readonly touchOffsetY: number

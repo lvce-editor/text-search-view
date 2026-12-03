@@ -6,7 +6,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, Workspac
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.txt`, `foo 1\nbar 22\nbaz`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await Search.open()
   await Search.setValue(String.raw`(foo|bar)+\s\d+`)
   await Search.setReplaceValue('')

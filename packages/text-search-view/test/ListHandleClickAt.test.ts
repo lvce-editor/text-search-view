@@ -14,7 +14,7 @@ test('handleClickAt selects the correct index', async () => {
     deltaY: 0,
     flags: 0,
     itemHeight: 20,
-    listItems: Array.from({ length: 10 }, (_, i): any => ({
+    listItems: Array.from({ length: 10 }, (_, i) => ({
       end: 0,
       lineNumber: 0,
       start: 0,
@@ -35,7 +35,7 @@ test('handleClickAt with click above list', async () => {
     deltaY: 0,
     flags: 0,
     itemHeight: 20,
-    listItems: Array.from({ length: 10 }, (_, i): any => ({
+    listItems: Array.from({ length: 10 }, (_, i) => ({
       end: 0,
       lineNumber: 0,
       start: 0,
@@ -56,7 +56,7 @@ test('handleClickAt with click below list', async () => {
     deltaY: 0,
     flags: 0,
     itemHeight: 20,
-    listItems: Array.from({ length: 5 }, (_, i): any => ({
+    listItems: Array.from({ length: 5 }, (_, i) => ({
       end: 0,
       lineNumber: 0,
       start: 0,
@@ -98,7 +98,7 @@ test('handleClickAt accounts for the no-workspace message above the list', async
   const state = {
     ...CreateDefaultState.createDefaultState(),
     itemHeight: 20,
-    listItems: Array.from({ length: 3 }, (_, i): any => ({ text: `file${i}`, type: TextSearchResultType.File })),
+    listItems: Array.from({ length: 3 }, (_, i) => ({ end: 0, lineNumber: 0, start: 0, text: `file${i}`, type: TextSearchResultType.File })),
     y: 64,
   }
   // The extra workspace message moves the list below the measured search header.

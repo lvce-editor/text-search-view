@@ -15,7 +15,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, IconTheme, Loc
     promises.push(FileSystem.writeFile(`${tmpDir}/${fileName}`, 'abc'))
   }
   await Promise.all(promises)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('ab')
   const viewletSearch = Locator('.Search')

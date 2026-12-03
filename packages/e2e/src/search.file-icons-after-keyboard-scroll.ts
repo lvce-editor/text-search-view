@@ -15,13 +15,13 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, IconT
     promises.push(FileSystem.writeFile(`${tmpDir}/${fileName}`, 'abc'))
   }
   await Promise.all(promises)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('ab')
   const viewletSearch = Locator('.Search')
   const message = viewletSearch.locator('[role="status"]')
   await expect(message).toHaveText('60 results in 60 files')
-  const initialFile = viewletSearch.locator('.TreeItem[aria-expanded="true"]').first()
+  const initialFile = viewletSearch.locator('.TreeItem[aria-expanded="true"]').nth(0)
   const initialFileCssIcon = initialFile.locator('.FileIcon[src$="/css.svg"]')
   await expect(initialFileCssIcon).toHaveCount(1)
 

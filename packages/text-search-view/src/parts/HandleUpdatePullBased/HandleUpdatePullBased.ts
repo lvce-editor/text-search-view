@@ -77,10 +77,7 @@ export const handleUpdatePullBased = async (state: SearchState, update: Partial<
   )
 
   const latest = get(uid)
-  if (!latest) {
-    return state
-  }
-  if (latest.newState.searchId !== searchId) {
+  if (!latest || latest.newState.searchId !== searchId) {
     return state
   }
   const limitHitWarning = limitHit ? SearchStrings.theResultSetOnlyContainsASubSetOfMatches() : ''

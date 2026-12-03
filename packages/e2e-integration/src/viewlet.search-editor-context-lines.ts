@@ -16,13 +16,7 @@ const waitFor = async (assertion: () => Promise<void>): Promise<void> => {
   }
 }
 
-const setValue = async (input: any, value: string): Promise<void> => {
-  await input.click()
-  await input.press('Control+A')
-  await input.type(value)
-}
-
-export const test: Test = async ({ expect, FileSystem, Locator, Main, Workspace }) => {
+export const test: Test = async ({ expect, FileSystem, KeyBoard, Locator, Main, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/file.txt`, 'before two\nbefore one\nneedle\nafter one\nafter two\nlast line')
   await Workspace.setUri(tmpDir)
@@ -45,7 +39,9 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main, Workspace 
   await expect(toggleContextLines).toHaveAttribute('aria-checked', 'true')
   await waitFor(() => expect(results).toHaveCount(4))
 
-  await setValue(contextLinesInput, '2')
+  await contextLinesInput.click()
+  await KeyBoard.press('Control+A')
+  await contextLinesInput.type('2')
   await waitFor(() => expect(results).toHaveCount(6))
   const labels = Locator('.Main .Search .TreeItem .Label')
   await expect(labels.nth(1)).toHaveText('before two')

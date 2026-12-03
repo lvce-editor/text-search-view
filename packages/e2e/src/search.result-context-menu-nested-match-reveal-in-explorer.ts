@@ -6,7 +6,7 @@ export const test: Test = async ({ ContextMenu, expect, FileSystem, Locator, Sea
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.mkdir(`${tmpDir}/packages/search`)
   await FileSystem.writeFile(`${tmpDir}/packages/search/item.ts`, 'reveal this match')
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('reveal this match')
 

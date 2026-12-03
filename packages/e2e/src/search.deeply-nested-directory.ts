@@ -9,7 +9,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar,
   await FileSystem.mkdir(`${tmpDir}/one/two`)
   await FileSystem.mkdir(`${tmpDir}/one/two/three`)
   await FileSystem.writeFile(`${tmpDir}/one/two/three/test.txt`, `needle`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
 
   // act

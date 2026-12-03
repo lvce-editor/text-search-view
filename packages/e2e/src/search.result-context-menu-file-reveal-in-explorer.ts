@@ -8,7 +8,7 @@ export const test: Test = async ({ ContextMenu, expect, FileSystem, Locator, Sea
     { content: 'other', uri: `${tmpDir}/other.txt` },
     { content: 'find me', uri: `${tmpDir}/target.txt` },
   ])
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('find me')
 

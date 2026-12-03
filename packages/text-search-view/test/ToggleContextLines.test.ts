@@ -13,9 +13,9 @@ test('toggleContextLines - reruns the search with context enabled', async () => 
   using _mockTextMeasurementWorker = TextMeasurementWorker.registerMockRpc({
     'TextMeasurement.measureTextBlockHeight': () => 13,
   })
-  let receivedOptions: any
+  let receivedOptions: unknown
   using _mockTextSearchWorker = TextSearchWorker.registerMockRpc({
-    async 'TextSearch.search'(_root: string, _query: string, options: any) {
+    async 'TextSearch.search'(_root: string, _query: string, options: unknown) {
       receivedOptions = options
       return { limitHit: false, results: [] }
     },
@@ -30,5 +30,5 @@ test('toggleContextLines - reruns the search with context enabled', async () => 
 
   await toggleContextLines(state)
 
-  expect(receivedOptions.contextLines).toBe(2)
+  expect(receivedOptions).toMatchObject({ contextLines: 2 })
 })

@@ -14,7 +14,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, IconTheme, Loc
   await FileSystem.mkdir(`${tmpDir}/src`)
   await FileSystem.mkdir(`${tmpDir}/src/nested`)
   await FileSystem.writeFile(`${tmpDir}/src/nested/file.ts`, 'needle')
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('needle')
   const message = Locator('.Search').locator('[role="status"]')

@@ -12,7 +12,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Search,
     { content: `needle`, uri: `${tmpDir}/included/included.txt` },
   ])
   await Settings.update({ 'search.exclude': [] })
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('needle')
 

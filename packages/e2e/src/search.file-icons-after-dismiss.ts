@@ -14,7 +14,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, IconTheme, Loc
     promises.push(FileSystem.writeFile(`${tmpDir}/${fileName}`, 'abc'))
   }
   await Promise.all(promises)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('ab')
   const viewletSearch = Locator('.Search')
@@ -22,7 +22,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, IconTheme, Loc
   await expect(message).toHaveText('40 results in 40 files')
   await Search.focusIndex(0)
   await Search.handleWheel(1, 10_000)
-  const fileToDismiss = viewletSearch.locator('.TreeItem[aria-expanded="true"]').first()
+  const fileToDismiss = viewletSearch.locator('.TreeItem[aria-expanded="true"]').nth(0)
   await expect(fileToDismiss).toBeVisible()
   const fileToDismissJavaScriptIcon = fileToDismiss.locator('.FileIcon[src$="/javascript.svg"]')
   await expect(fileToDismissJavaScriptIcon).toHaveCount(1)
@@ -32,7 +32,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, IconTheme, Loc
 
   // assert
   await expect(message).toHaveText('39 results in 39 files')
-  const visibleFile = viewletSearch.locator('.TreeItem[aria-expanded="true"]').first()
+  const visibleFile = viewletSearch.locator('.TreeItem[aria-expanded="true"]').nth(0)
   await expect(visibleFile).toBeVisible()
   const visibleFileJavaScriptIcon = visibleFile.locator('.FileIcon[src$="/javascript.svg"]')
   await expect(visibleFileJavaScriptIcon).toHaveCount(1)

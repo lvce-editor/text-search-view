@@ -5,7 +5,7 @@ export const name = 'search.regex-non-whitespace'
 export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.txt`, `alpha\nbeta`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue(String.raw`^\S+$`)
   const message = Locator('.Search').locator('[role="status"]')

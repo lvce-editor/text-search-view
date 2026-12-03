@@ -1,6 +1,7 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'search.result-context-menu-file-replace-all'
+// Requires the search view and filesystem integration to apply replacements to workspace files.
 export const skip = 1
 
 export const test: Test = async ({ expect, FileSystem, Locator, Main, Search, SideBar, Workspace }) => {
@@ -10,7 +11,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main, Search, Si
     { content: `abc`, uri: `${tmpDir}/a.css` },
     { content: `abc`, uri: `${tmpDir}/b.css` },
   ])
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('ab')
   await Search.toggleReplace()

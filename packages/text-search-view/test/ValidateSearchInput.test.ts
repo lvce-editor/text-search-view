@@ -17,7 +17,6 @@ test('validateSearchInput - valid regular expression returns empty error message
 })
 
 const getExpectedMessage = (): string => {
-  // @ts-ignore
   if (process.versions.bun) {
     return 'Invalid regular expression: missing terminating ] for character class'
   }
@@ -50,8 +49,8 @@ test('validateSearchInput - unicode flag is supported', () => {
 })
 
 test('validateSearchInput - null or undefined value returns empty error message', () => {
-  // @ts-expect-error
+  // @ts-expect-error -- Exercise the runtime fallback for an invalid search value.
   expect(ValidateSearchInput.validateSearchInput(null, UseRegularExpression)).toBe('')
-  // @ts-expect-error
+  // @ts-expect-error -- Exercise the runtime fallback for an invalid search value.
   expect(ValidateSearchInput.validateSearchInput(undefined, UseRegularExpression)).toBe('')
 })

@@ -9,7 +9,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar,
     { content: `needle`, uri: `${tmpDir}/a.txt` },
     { content: `needle`, uri: `${tmpDir}/b.txt` },
   ])
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
 
   // act

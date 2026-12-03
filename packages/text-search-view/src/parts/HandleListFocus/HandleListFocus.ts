@@ -3,7 +3,7 @@ import type { SearchState } from '../SearchState/SearchState.ts'
 
 export const handleListFocus = async (state: SearchState): Promise<SearchState> => {
   const { focus, listFocused } = state
-  if (focus === WhenExpression.FocusSearchResults && listFocused) {
+  if (listFocused && focus === WhenExpression.FocusSearchResults) {
     return state
   }
   return {

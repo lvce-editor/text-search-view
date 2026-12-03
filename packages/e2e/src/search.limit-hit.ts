@@ -8,7 +8,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, Settings
   await FileSystem.writeFile(`${tmpDir}/test.css`, `abc\n`.repeat(10))
   await Settings.update({ 'textSearch.maxResults': 5 })
   try {
-    await Workspace.setPath(tmpDir)
+    await Workspace.setUri(tmpDir)
     await SideBar.open('Search')
     await Search.setValue('ab')
     const viewletSearch = Locator('.Search')

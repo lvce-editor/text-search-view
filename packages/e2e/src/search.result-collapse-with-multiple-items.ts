@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'search.result-collapse'
+export const name = 'search.result-collapse-with-multiple-items'
 
 export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
   // arrange
@@ -9,7 +9,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar,
     { content: `abc`, uri: `${tmpDir}/a.css` },
     { content: `abc`, uri: `${tmpDir}/b.css` },
   ])
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('ab')
   await Search.setReplaceValue('')

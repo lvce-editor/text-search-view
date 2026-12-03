@@ -8,7 +8,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Search,
   for (let i = 0; i < 100; i++) {
     await FileSystem.writeFile(`${tmpDir}/test-${i}.txt`, contents)
   }
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await Command.execute('Layout.handleResize', 400, 720)
   await SideBar.open('Search')
 

@@ -9,7 +9,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar,
     { content: `needle`, uri: `${tmpDir}/a.css` },
     { content: `needle`, uri: `${tmpDir}/b.js` },
   ])
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('needle')
   const viewletSearch = Locator('.Search')

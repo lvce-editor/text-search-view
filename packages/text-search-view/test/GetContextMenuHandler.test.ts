@@ -14,18 +14,8 @@ test('getContextMenuHandler returns keyboard handler for Keyboard button', () =>
   expect(handler).toBe(ViewletSearchHandleContextMenuKeyBoard.handleContextMenuKeyboard)
 })
 
-test('getContextMenuHandler returns mouse handler for default button', () => {
-  const handler = GetContextMenuHandler.getContextMenuHandler(0)
-  expect(handler).toBe(ViewletSearchHandleContextMenuMouseAt.handleContextMenuMouseAt)
-})
-
-test('getContextMenuHandler returns mouse handler for button 1', () => {
-  const handler = GetContextMenuHandler.getContextMenuHandler(1)
-  expect(handler).toBe(ViewletSearchHandleContextMenuMouseAt.handleContextMenuMouseAt)
-})
-
-test('getContextMenuHandler returns mouse handler for button 2', () => {
-  const handler = GetContextMenuHandler.getContextMenuHandler(2)
+test.each([0, 1, 2])('getContextMenuHandler returns the mouse handler for button %i', (button) => {
+  const handler = GetContextMenuHandler.getContextMenuHandler(button)
   expect(handler).toBe(ViewletSearchHandleContextMenuMouseAt.handleContextMenuMouseAt)
 })
 

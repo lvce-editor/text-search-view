@@ -9,7 +9,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Search,
     { content: 'needle', uri: `${tmpDir}/test-b.txt` },
     { content: 'needle', uri: `${tmpDir}/test-c.txt` },
   ])
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
 
   await Search.setValue('needle')
@@ -21,7 +21,8 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Search,
   await expect(sideBarTreeItems).toHaveCount(6)
   const openInEditor = Locator('.SideBarTitleArea').locator('button[name="OpenSearchEditor"]')
   await expect(openInEditor).toBeVisible()
-  await openInEditor.first().click()
+  const firstOpenInEditorLink = openInEditor.nth(0)
+  await firstOpenInEditorLink.click()
 
   const searches = Locator('.Search')
   await expect(searches).toHaveCount(2)

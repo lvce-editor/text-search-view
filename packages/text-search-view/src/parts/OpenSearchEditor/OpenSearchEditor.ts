@@ -5,6 +5,6 @@ import { saveState } from '../SaveState/SaveState.ts'
 export const openSearchEditor = async (state: SearchState): Promise<SearchState> => {
   const { uid } = state
   const uri = `search-editor://${uid}-${globalThis.crypto.randomUUID()}/Search`
-  await openUri(uri, true, saveState(state))
+  await openUri(uri, { props: saveState(state) })
   return state
 }

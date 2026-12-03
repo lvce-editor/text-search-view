@@ -14,7 +14,7 @@ export const getReplaceElements = (
   let changes: TextEdit[] = []
   // TODO simplify code by first matching files with their elements, then creating bulk edits
   for (const match of items) {
-    const { end, endColumnIndex, lineNumber, start, startColumnIndex, text, type } = match
+    const { end, lineNumber, start, text, type } = match
     if (type === TextSearchResultType.File) {
       changes = []
       const uri = JoinWorkspaceUri.joinWorkspaceUri(searchRootUri, text)
@@ -24,9 +24,9 @@ export const getReplaceElements = (
       })
     } else if (type === TextSearchResultType.Match) {
       changes.push({
-        endColumnIndex: endColumnIndex ?? end,
+        endColumnIndex: match.endColumnIndex ?? end,
         endRowIndex: lineNumber,
-        startColumnIndex: startColumnIndex ?? start,
+        startColumnIndex: match.startColumnIndex ?? start,
         startRowIndex: lineNumber - 1,
         text: replacement,
       })

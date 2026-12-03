@@ -1,8 +1,9 @@
+import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import type { SearchState } from '../SearchState/SearchState.ts'
 import * as CreateViewModel from '../CreateViewModel/CreateViewModel.ts'
 import * as GetSearchVirtualDom from '../GetSearchVirtualDom/GetSearchVirtualDom.ts'
 
-export const getDom = (newState: SearchState): readonly any[] => {
+export const getDom = (newState: SearchState): readonly VirtualDomNode[] => {
   const viewModel = CreateViewModel.createViewModel(newState)
   const dom = GetSearchVirtualDom.getSearchVirtualDom(
     viewModel.displayResults,

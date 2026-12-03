@@ -5,7 +5,7 @@ export const name = 'search.regex-optional-protocol'
 export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.txt`, `http://example.com\nhttps://example.com`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue(String.raw`^https?://example\.com$`)
   const message = Locator('.Search').locator('[role="status"]')

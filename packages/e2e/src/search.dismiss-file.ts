@@ -9,7 +9,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar,
     { content: `abc\nabx`, uri: `${tmpDir}/a.css` },
     { content: `abc\nabx`, uri: `${tmpDir}/b.css` },
   ])
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('ab')
   await Search.focusIndex(0)

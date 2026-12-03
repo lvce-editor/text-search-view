@@ -2,6 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'search.replace-empty-string'
 
+// Requires the search view and filesystem integration to apply replacements to workspace files.
 export const skip = 1
 
 export const test: Test = async ({ Dialog, expect, FileSystem, Locator, Main, Search, Workspace }) => {
@@ -12,7 +13,7 @@ export const test: Test = async ({ Dialog, expect, FileSystem, Locator, Main, Se
     `abc
 abc`,
   )
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await Search.open()
   await Search.setValue('ab')
   await Search.toggleReplace()

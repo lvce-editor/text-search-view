@@ -5,7 +5,7 @@ import * as ViewletSearchStrings from '../SearchStrings/SearchStrings.ts'
 
 export const replaceAllAndPrompt = async (
   workspaceUri: string,
-  items: readonly any[],
+  items: readonly unknown[],
   replacement: string,
   matchCount: number,
   fileCount: number,

@@ -14,8 +14,7 @@ export const handleInputPaste = async (state: SearchState, name: string): Promis
   if (!isSelectionKey(name, selections)) {
     return state
   }
-  const selection = selections[name]
-  const { end, start } = selection
+  const { end, start } = selections[name]
   const currentText = getCurrentValue(state, name)
   const insertedText = await readText()
   const newText = getNewText(currentText, start, end, insertedText)

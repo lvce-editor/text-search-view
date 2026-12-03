@@ -9,10 +9,7 @@ export const collapseCurrent = async (state: SearchState): Promise<SearchState> 
     return state
   }
   const item = listItems[actualIndex]
-  if (!item || item.type !== TextSearchResultType.File) {
-    return state
-  }
-  if (collapsedPaths.includes(item.text)) {
+  if (!item || item.type !== TextSearchResultType.File || collapsedPaths.includes(item.text)) {
     return state
   }
   return ApplyCollapsedPaths.applyCollapsedPaths(state, [...collapsedPaths, item.text], actualIndex)

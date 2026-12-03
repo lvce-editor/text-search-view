@@ -9,9 +9,9 @@ export const test: Test = async ({ Dialog, expect, FileSystem, Locator, Main, Se
   const filePath = `${workspaceUri}/file.txt`
   await FileSystem.mkdir(workspaceUri)
   await FileSystem.writeFile(filePath, 'needle')
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
-  await Workspace.setPath(workspaceUri)
+  await Workspace.setUri(workspaceUri)
 
   // act
   await Search.setValue('needle')

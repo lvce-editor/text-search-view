@@ -5,7 +5,7 @@ export const name = 'search.highlight-regex'
 export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   await FileSystem.writeFile(`${tmpDir}/README.md`, '# File System Worker\n\nWeb Worker for the file system functionality in LVCE Editor.\n')
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.toggleUseRegularExpression()
 

@@ -6,7 +6,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, Workspac
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, `const value = 'a.c'`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await Search.open()
 
   // act
