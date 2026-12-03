@@ -2,13 +2,14 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'search.no-provider-found'
 
+// Requires the search view, workspace filesystem, and text search worker in the integrated editor.
 export const skip = 1
 
 export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, `abc`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
 
   // act

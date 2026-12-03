@@ -6,7 +6,7 @@ export const test: Test = async ({ ContextMenu, expect, FileSystem, Locator, Sea
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.mkdir(`${tmpDir}/src/nested`)
   await FileSystem.writeFile(`${tmpDir}/src/nested/target.ts`, 'nested target')
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('nested target')
 

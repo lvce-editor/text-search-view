@@ -13,7 +13,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, IconTheme, Loc
     const fileName = `${String(i).padStart(3, '0')}.${extension}`
     await FileSystem.writeFile(`${tmpDir}/${fileName}`, 'abc')
   }
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('ab')
   const viewletSearch = Locator('.Search')

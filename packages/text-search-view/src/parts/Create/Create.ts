@@ -78,6 +78,7 @@ export const create = (
     removeButtonRight: 0,
     removeButtonWidth: 20,
     replacement,
+    scrollBarY: 0,
     searchId: '',
     searchInputErrorMessage: '',
     searchMessageCollapsedHorizontalSpace: 52,

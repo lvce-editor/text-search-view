@@ -240,7 +240,7 @@ test('handleUpdateFull - enables pull-based search for an explicit file protocol
 
 test('handleUpdateFull - rejects a provider result that is not an array', async () => {
   using _mockTextSearchWorker = TextSearchWorker.registerMockRpc({
-    async 'TextSearch.search'(): Promise<any> {
+    async 'TextSearch.search'(): Promise<unknown> {
       return {
         limitHit: false,
         results: {},

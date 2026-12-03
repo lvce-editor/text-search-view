@@ -10,7 +10,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar,
     `abc
 abd`,
   )
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
 
   // act

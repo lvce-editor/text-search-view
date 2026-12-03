@@ -50,10 +50,10 @@ test('handleUpdate - routes to pull-based mode for file protocol and computes su
     },
   ]
 
-  let seenOptions: any
+  let seenOptions: unknown
   let seenUid = -1
   using _mockTextSearchWorker = TextSearchWorker.registerMockRpc({
-    async 'TextSearch.search'(_root: string, _query: string, options: any, _assetDir: string, _platform: number, searchId: string, uid: number) {
+    async 'TextSearch.search'(_root: string, _query: string, options: unknown, _assetDir: string, _platform: number, searchId: string, uid: number) {
       seenOptions = options
       seenUid = uid
       const latest = SearchViewStates.get(uid)
@@ -107,9 +107,9 @@ test('handleUpdatePullBased - disables pull-based mode for non-file protocol and
     workspaceUri: 'memfs://test',
   }
 
-  let seenOptions: any
+  let seenOptions: unknown
   using _mockTextSearchWorker = TextSearchWorker.registerMockRpc({
-    async 'TextSearch.search'(_root: string, _query: string, options: any) {
+    async 'TextSearch.search'(_root: string, _query: string, options: unknown) {
       seenOptions = options
       return {
         limitHit: false,
@@ -148,7 +148,15 @@ test('handleUpdatePullBased - returns previous state when latest state cannot be
 
   let seenUid = -1
   using _mockTextSearchWorker = TextSearchWorker.registerMockRpc({
-    async 'TextSearch.search'(_root: string, _query: string, _options: any, _assetDir: string, _platform: number, _searchId: string, uid: number) {
+    async 'TextSearch.search'(
+      _root: string,
+      _query: string,
+      _options: unknown,
+      _assetDir: string,
+      _platform: number,
+      _searchId: string,
+      uid: number,
+    ) {
       seenUid = uid
       return {
         limitHit: false,

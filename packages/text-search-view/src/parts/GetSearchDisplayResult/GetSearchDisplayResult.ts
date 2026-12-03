@@ -16,8 +16,7 @@ export const getDisplayResult = (
   minLineY: number,
   originalResults: readonly SearchResult[],
 ): DisplaySearchResult => {
-  const result = results[i]
-  const { depth, end, isDirectory, start, text, type } = result
+  const { depth, end, isDirectory, start, text, type } = results[i]
   const posInSet = i + 1
   const focused = i === focusedIndex
   const relativeIndex = i - minLineY

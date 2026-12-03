@@ -6,7 +6,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar,
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.txt`, `#1a2B3c\n#xyzxyz`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('^#[0-9a-fA-F]{6}$')
   const message = Locator('.Search').locator('[role="status"]')

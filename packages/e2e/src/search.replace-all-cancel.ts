@@ -9,7 +9,7 @@ export const test: Test = async ({ Dialog, expect, FileSystem, Locator, Main, Se
     { content: `abc`, uri: `${tmpDir}/first.css` },
     { content: `zabz`, uri: `${tmpDir}/second.css` },
   ])
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('ab')
   await Search.toggleReplace()

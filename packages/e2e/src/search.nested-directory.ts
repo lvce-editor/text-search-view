@@ -7,7 +7,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar,
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.mkdir(`${tmpDir}/nested`)
   await FileSystem.writeFile(`${tmpDir}/nested/test.txt`, `needle`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
 
   // act

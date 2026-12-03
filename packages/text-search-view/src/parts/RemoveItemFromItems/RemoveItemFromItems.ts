@@ -101,7 +101,17 @@ const getRemoveIndices = (items: readonly SearchResult[], index: number, matchCo
   }
 }
 
-export const removeItemFromItems = (items: readonly SearchResult[], index: number, matchCount: number, fileCount: number): any => {
+export const removeItemFromItems = (
+  items: readonly SearchResult[],
+  index: number,
+  matchCount: number,
+  fileCount: number,
+): Readonly<{
+  newFileCount: number
+  newFocusedIndex: number
+  newItems: readonly SearchResult[]
+  newMatchCount: number
+}> => {
   const { newFileCount, newFocusedIndex, newMatchCount, removeCount, startIndex } = getRemoveIndices(items, index, matchCount, fileCount)
   const newItems = Arrays.remove(items, startIndex, removeCount)
   return {

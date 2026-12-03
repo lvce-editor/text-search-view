@@ -3,22 +3,14 @@ import { TextMeasurementWorker, TextSearchWorker } from '@lvce-editor/rpc-regist
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleContextLinesInput } from '../src/parts/HandleContextLinesInput/HandleContextLinesInput.ts'
 
-test('handleContextLinesInput - updates context lines', async () => {
+test.each([
+  { expected: 3, input: '3', name: 'updates context lines' },
+  { expected: 0, input: '-1', name: 'clamps negative values' },
+  { expected: 0, input: '', name: 'treats an empty value as zero' },
+] as const)('handleContextLinesInput - $name', async ({ expected, input }) => {
   const state = CreateDefaultState.createDefaultState()
-  const newState = await handleContextLinesInput(state, '3')
-  expect(newState.contextLines).toBe(3)
-})
-
-test('handleContextLinesInput - clamps negative values', async () => {
-  const state = CreateDefaultState.createDefaultState()
-  const newState = await handleContextLinesInput(state, '-1')
-  expect(newState.contextLines).toBe(0)
-})
-
-test('handleContextLinesInput - treats an empty value as zero', async () => {
-  const state = CreateDefaultState.createDefaultState()
-  const newState = await handleContextLinesInput(state, '')
-  expect(newState.contextLines).toBe(0)
+  const newState = await handleContextLinesInput(state, input)
+  expect(newState.contextLines).toBe(expected)
 })
 
 test('handleContextLinesInput - ignores invalid values', async () => {
@@ -31,9 +23,9 @@ test('handleContextLinesInput - reruns the search with the new value', async () 
   using _mockTextMeasurementWorker = TextMeasurementWorker.registerMockRpc({
     'TextMeasurement.measureTextBlockHeight': () => 13,
   })
-  let receivedOptions: any
+  let receivedOptions: unknown
   using _mockTextSearchWorker = TextSearchWorker.registerMockRpc({
-    async 'TextSearch.search'(_root: string, _query: string, options: any) {
+    async 'TextSearch.search'(_root: string, _query: string, options: unknown) {
       receivedOptions = options
       return { limitHit: false, results: [] }
     },
@@ -48,5 +40,5 @@ test('handleContextLinesInput - reruns the search with the new value', async () 
 
   await handleContextLinesInput(state, '2')
 
-  expect(receivedOptions.contextLines).toBe(2)
+  expect(receivedOptions).toMatchObject({ contextLines: 2 })
 })

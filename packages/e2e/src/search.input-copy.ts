@@ -7,7 +7,7 @@ export const test: Test = async ({ ClipBoard, FileSystem, Search, Workspace }) =
   await ClipBoard.enableMemoryClipBoard()
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, `abc`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await Search.open()
   await Search.setValue('ab')
   await Search.setReplaceValue('')

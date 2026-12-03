@@ -1,74 +1,22 @@
 import { expect, test } from '@jest/globals'
 import * as GetNewText from '../src/parts/GetNewText/GetNewText.ts'
 
-test('getNewText replaces selected text in the middle', () => {
-  const currentText = 'hello world'
-  const selectionStart = 6
-  const selectionEnd = 11
-  const insertedText = 'universe'
-  const result = GetNewText.getNewText(currentText, selectionStart, selectionEnd, insertedText)
-  expect(result).toBe('hello universe')
-})
-
-test('getNewText replaces text at the start', () => {
-  const currentText = 'hello world'
-  const selectionStart = 0
-  const selectionEnd = 5
-  const insertedText = 'hi'
-  const result = GetNewText.getNewText(currentText, selectionStart, selectionEnd, insertedText)
-  expect(result).toBe('hi world')
-})
-
-test('getNewText replaces text at the end', () => {
-  const currentText = 'hello world'
-  const selectionStart = 6
-  const selectionEnd = 11
-  const insertedText = 'universe'
-  const result = GetNewText.getNewText(currentText, selectionStart, selectionEnd, insertedText)
-  expect(result).toBe('hello universe')
-})
-
-test('getNewText replaces entire text', () => {
-  const currentText = 'hello world'
-  const selectionStart = 0
-  const selectionEnd = 11
-  const insertedText = 'new text'
-  const result = GetNewText.getNewText(currentText, selectionStart, selectionEnd, insertedText)
-  expect(result).toBe('new text')
-})
-
-test('getNewText inserts text when selection is empty', () => {
-  const currentText = 'hello world'
-  const selectionStart = 5
-  const selectionEnd = 5
-  const insertedText = ' beautiful'
-  const result = GetNewText.getNewText(currentText, selectionStart, selectionEnd, insertedText)
-  expect(result).toBe('hello beautiful world')
-})
-
-test('getNewText handles empty currentText', () => {
-  const currentText = ''
-  const selectionStart = 0
-  const selectionEnd = 0
-  const insertedText = 'new text'
-  const result = GetNewText.getNewText(currentText, selectionStart, selectionEnd, insertedText)
-  expect(result).toBe('new text')
-})
-
-test('getNewText handles empty insertedText', () => {
-  const currentText = 'hello world'
-  const selectionStart = 6
-  const selectionEnd = 11
-  const insertedText = ''
-  const result = GetNewText.getNewText(currentText, selectionStart, selectionEnd, insertedText)
-  expect(result).toBe('hello ')
-})
-
-test('getNewText deletes text when insertedText is empty and selection is not empty', () => {
-  const currentText = 'hello world'
-  const selectionStart = 0
-  const selectionEnd = 6
-  const insertedText = ''
-  const result = GetNewText.getNewText(currentText, selectionStart, selectionEnd, insertedText)
-  expect(result).toBe('world')
+test.each([
+  { currentText: 'hello world', end: 5, expected: 'hi world', insertedText: 'hi', name: 'replaces text at the start', start: 0 },
+  { currentText: 'hello world', end: 11, expected: 'hello universe', insertedText: 'universe', name: 'replaces text at the end', start: 6 },
+  { currentText: 'hello world', end: 11, expected: 'new text', insertedText: 'new text', name: 'replaces the full selection', start: 0 },
+  {
+    currentText: 'hello world',
+    end: 5,
+    expected: 'hello beautiful world',
+    insertedText: ' beautiful',
+    name: 'inserts at a collapsed selection',
+    start: 5,
+  },
+  { currentText: '', end: 0, expected: 'new text', insertedText: 'new text', name: 'inserts into an empty string', start: 0 },
+  { currentText: 'hello world', end: 11, expected: 'hello ', insertedText: '', name: 'deletes the trailing selection', start: 6 },
+  { currentText: 'hello world', end: 6, expected: 'world', insertedText: '', name: 'deletes the leading selection', start: 0 },
+] as const)('getNewText $name', ({ currentText, end, expected, insertedText, start }) => {
+  const result = GetNewText.getNewText(currentText, start, end, insertedText)
+  expect(result).toBe(expected)
 })

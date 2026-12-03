@@ -1,12 +1,30 @@
+import type { SearchList } from '../SearchList/SearchList.ts'
 export const create = ({
   headerHeight = 0,
   itemHeight,
   minimumSliderSize = 20,
 }: {
   readonly itemHeight: number
-  readonly headerHeight: number
-  readonly minimumSliderSize: number
-}): any => {
+  readonly headerHeight?: number
+  readonly minimumSliderSize?: number
+}): Pick<
+  SearchList,
+  | 'deltaY'
+  | 'finalDeltaY'
+  | 'focusedIndex'
+  | 'headerHeight'
+  | 'itemHeight'
+  | 'items'
+  | 'listItems'
+  | 'maxLineY'
+  | 'minimumSliderSize'
+  | 'minLineY'
+  | 'scrollBarActive'
+  | 'scrollBarHeight'
+  | 'touchDifference'
+  | 'touchOffsetY'
+  | 'touchTimeStamp'
+> => {
   return {
     deltaY: 0,
     finalDeltaY: 0,

@@ -73,7 +73,7 @@ test('path helpers support paths with and without separators', () => {
 })
 
 test('virtual list uses default and explicit options', () => {
-  expect(create({ itemHeight: 22 } as any)).toMatchObject({
+  expect(create({ itemHeight: 22 })).toMatchObject({
     headerHeight: 0,
     itemHeight: 22,
     minimumSliderSize: 20,

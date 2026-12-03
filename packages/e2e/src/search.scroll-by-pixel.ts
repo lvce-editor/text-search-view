@@ -10,7 +10,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar,
     promises.push(FileSystem.writeFile(`${tmpDir}/${i}.css`, `abc`))
   }
   await Promise.all(promises)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('ab')
   await Search.setReplaceValue('')

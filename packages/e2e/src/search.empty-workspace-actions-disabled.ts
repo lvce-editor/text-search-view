@@ -4,7 +4,7 @@ export const name = 'search.empty-workspace-actions-disabled'
 
 export const test: Test = async ({ expect, Locator, SideBar, Workspace }) => {
   // arrange
-  await Workspace.setPath('')
+  await Workspace.close()
 
   // act
   await SideBar.open('Search')

@@ -15,9 +15,7 @@ test('selectIndex - no selection', async () => {
     listFocused: false,
     listFocusedIndex: -1,
   }
-  // @ts-ignore
-  state.listItems = state.items
-  const result = await SelectIndex.selectIndex(state, -1)
+  const result = await SelectIndex.selectIndex({ ...state, listItems: state.items }, -1)
   expect(result.listFocused).toBe(true)
   expect(result.listFocusedIndex).toBe(-1)
   expect(mockRpc.invocations).toEqual([])
@@ -37,10 +35,9 @@ test('selectIndex - select file item', async () => {
     items: [{ end: 0, lineNumber: 0, start: 0, text: 'file1.txt', type: TextSearchResultType.File }],
     listFocused: false,
     listFocusedIndex: -1,
-  } // @ts-ignore
-  state.listItems = state.items
+  }
 
-  const result = await SelectIndex.selectIndex(state, 0)
+  const result = await SelectIndex.selectIndex({ ...state, listItems: state.items }, 0)
   expect(result.listFocused).toBe(true)
   expect(result.listFocusedIndex).toBe(0)
   expect(result.collapsedPaths).toEqual(['file1.txt'])
@@ -65,9 +62,7 @@ test('selectIndex - select match item', async () => {
     listFocused: false,
     listFocusedIndex: -1,
   }
-  // @ts-ignore
-  state.listItems = state.items
-  const result = await SelectIndex.selectIndex(state, 0)
+  const result = await SelectIndex.selectIndex({ ...state, listItems: state.items }, 0)
   expect(result.listFocused).toBe(true)
   expect(result.listFocusedIndex).toBe(0)
   expect(result.collapsedPaths).toEqual(['file1.txt'])
@@ -98,10 +93,8 @@ test('getFileIndex - finds closest file above match', async () => {
     ],
     workspaceUri: 'file:///test',
   }
-  // @ts-ignore
-  state.listItems = state.items
 
-  await SelectIndex.selectIndex(state, 2) // Select second match
+  await SelectIndex.selectIndex({ ...state, listItems: state.items }, 2) // Select second match
   expect(mockRpc.invocations).toEqual([
     ['Main.openUri', { focus: true, selections: new Uint32Array([9, 311, 9, 313]), uri: 'file:///test/file1.ts' }],
   ])
@@ -117,9 +110,7 @@ test('getFileIndex - returns -1 when no file found', async () => {
       { end: 0, lineNumber: 10, start: 0, text: '', type: TextSearchResultType.Match },
     ],
   }
-  // @ts-ignore
-  state.listItems = state.items
-  await expect(SelectIndex.selectIndex(state, 1)).rejects.toThrow('Search result is missing file')
+  await expect(SelectIndex.selectIndex({ ...state, listItems: state.items }, 1)).rejects.toThrow('Search result is missing file')
   expect(mockRpc.invocations).toEqual([])
 })
 
@@ -138,10 +129,8 @@ test('selectIndexPreview - uses extension search result coordinates as fallback'
     ],
     workspaceUri: 'file:///test',
   }
-  // @ts-ignore
-  state.listItems = state.items
 
-  const result = await SelectIndex.selectIndex(state, 2)
+  const result = await SelectIndex.selectIndex({ ...state, listItems: state.items }, 2)
 
   expect(result).toEqual({
     ...state,
@@ -149,6 +138,7 @@ test('selectIndexPreview - uses extension search result coordinates as fallback'
     focusSource: 2,
     listFocused: false,
     listFocusedIndex: 2,
+    listItems: state.items,
   })
   expect(mockRpc.invocations).toEqual([['Main.openUri', { focus: true, selections: new Uint32Array([10, 4, 10, 8]), uri: 'file:///test/file1.ts' }]])
 })

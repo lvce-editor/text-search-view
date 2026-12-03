@@ -1,6 +1,7 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'search.result-context-menu-file-copy-all'
+// Requires the search view, workspace filesystem, and text search worker in the integrated editor.
 export const skip = 1
 
 export const test: Test = async ({ ClipBoard, expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
@@ -8,7 +9,7 @@ export const test: Test = async ({ ClipBoard, expect, FileSystem, Locator, Searc
   await ClipBoard.enableMemoryClipBoard()
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, `abc\nabx`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('ab')
 

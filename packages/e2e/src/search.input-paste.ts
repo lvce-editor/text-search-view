@@ -8,7 +8,7 @@ export const test: Test = async ({ ClipBoard, expect, FileSystem, Locator, Searc
   await ClipBoard.writeText('ab')
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, `abc`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await Search.open()
   await Search.setValue('')
   await Search.setReplaceValue('')

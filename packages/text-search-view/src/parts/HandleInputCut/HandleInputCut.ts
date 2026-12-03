@@ -8,8 +8,7 @@ export const handleInputCut = async (state: SearchState, name: string): Promise<
   if (!isSelectionKey(name, selections)) {
     return state
   }
-  const selection = selections[name]
-  const { end, start } = selection
+  const { end, start } = selections[name]
   const currentText = getCurrentValue(state, name)
   const { cutText, newText } = getNewTextCut(currentText, start, end)
   await writeText(cutText)

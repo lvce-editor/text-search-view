@@ -5,7 +5,7 @@ export const name = 'search.update-query-fewer-results'
 export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.txt`, `alpha\nalpine`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('alp')
   const message = Locator('.Search').locator('[role="status"]')

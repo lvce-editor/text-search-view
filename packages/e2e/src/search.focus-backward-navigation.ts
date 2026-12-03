@@ -6,7 +6,7 @@ export const test: Test = async ({ expect, FileSystem, KeyBoard, Locator, Search
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.css`, 'abc')
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('ab')
 
@@ -27,7 +27,8 @@ export const test: Test = async ({ expect, FileSystem, KeyBoard, Locator, Search
 
   // act and assert backward navigation through expanded details
   await Search.focusFirst()
-  await Locator('.Tree').dispatchEvent('focus', {} as any)
+  // @ts-expect-error -- The test runner accepts an event initializer object at runtime.
+  await Locator('.Tree').dispatchEvent('focus', {})
   await KeyBoard.press('Shift+Tab')
   await expect(useExcludeSettings).toBeFocused()
   await KeyBoard.press('Shift+Tab')
@@ -45,7 +46,8 @@ export const test: Test = async ({ expect, FileSystem, KeyBoard, Locator, Search
 
   // act and assert backward navigation through collapsed details
   await Search.focusFirst()
-  await Locator('.Tree').dispatchEvent('focus', {} as any)
+  // @ts-expect-error -- The test runner accepts an event initializer object at runtime.
+  await Locator('.Tree').dispatchEvent('focus', {})
   await KeyBoard.press('Shift+Tab')
   await expect(detailsToggle).toBeFocused()
   await KeyBoard.press('Shift+Tab')

@@ -9,14 +9,16 @@ export const createMatchTree = (results: readonly SearchResult[]): Tree => {
   const tree: Record<string, SearchResult[]> = Object.create(null)
   for (let i = 0; i < results.length; i++) {
     const result = results[i]
-    if (result.type === TextSearchResultType.File) {
-      if (current) {
-        const sliced = results.slice(start, i)
-        tree[current] = sliced
-      }
-      current = Path.normalizeRelativePath(result.text)
-      start = i + 1
+    if (result.type !== TextSearchResultType.File) {
+      continue
     }
+
+    if (current) {
+      const sliced = results.slice(start, i)
+      tree[current] = sliced
+    }
+    current = Path.normalizeRelativePath(result.text)
+    start = i + 1
   }
   if (current) {
     tree[current] = results.slice(start)

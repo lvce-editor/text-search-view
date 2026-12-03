@@ -40,7 +40,7 @@ export const createViewModel = (state: SearchState): ViewModel => {
     icons,
     listFocusedIndex,
     collapsedPaths,
-    renderFolderPaths || false,
+    Boolean(renderFolderPaths),
     items,
   )
   const focusOutline = listFocused && listFocusedIndex === -1

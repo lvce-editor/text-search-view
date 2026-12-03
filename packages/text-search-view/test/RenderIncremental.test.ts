@@ -24,7 +24,7 @@ test('renderIncremental - returns non-empty patches when dom changes', () => {
   expect(result[0]).toBe('Viewlet.setPatches')
   expect(result[1]).toBe(1)
   expect(Array.isArray(result[2])).toBe(true)
-  expect(result[2].length).toBeGreaterThan(0)
+  expect(result[2]).toEqual(expect.arrayContaining([expect.anything()]))
 })
 
 test('renderIncremental - renders a complete dom when the replacement preview changes', () => {
@@ -44,5 +44,5 @@ test('renderIncremental - renders a complete dom when the replacement preview ch
   expect(result[0]).toBe('Viewlet.setDom2')
   expect(result[1]).toBe(1)
   expect(Array.isArray(result[2])).toBe(true)
-  expect(result[2].length).toBeGreaterThan(0)
+  expect(result[2]).toEqual(expect.arrayContaining([expect.anything()]))
 })

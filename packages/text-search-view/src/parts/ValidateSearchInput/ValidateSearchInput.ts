@@ -3,10 +3,7 @@
 import { UseRegularExpression } from '../SearchFlags/SearchFlags.ts'
 
 export const validateSearchInput = (value: string, flags: number): string => {
-  if (!value) {
-    return ''
-  }
-  if (!(flags & UseRegularExpression)) {
+  if (!value || !(flags & UseRegularExpression)) {
     return ''
   }
   try {

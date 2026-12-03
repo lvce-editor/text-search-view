@@ -10,7 +10,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main, Search, Si
     { content: 'auth service', uri: `${tmpDir}/src/service.ts` },
     { content: 'auth should not be found', uri: `${tmpDir}/unopened.txt` },
   ])
-  await Workspace.setPath('')
+  await Workspace.close()
   await Main.openUri(`${tmpDir}/README.md`)
   await Main.openUri(`${tmpDir}/src/service.ts`)
   await SideBar.open('Search')

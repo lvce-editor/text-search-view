@@ -11,14 +11,13 @@ export const textSearchIncremental = async (
   query: string,
   options: TextSearchOptions,
   assetDir: string,
-  platform: number,
+  platform: number | undefined,
   searchId: string,
   uid: number,
 ): Promise<void> => {
   const resultPromise = TextSearchWorker.searchIncremental(root, query, options, assetDir, platform, searchId, uid)
   for (let i = 0; i < 100; i++) {
-    const latest = SearchViewStates.get(uid)
-    const { newState } = latest
+    const { newState } = SearchViewStates.get(uid)
     const { headerHeight, height, itemHeight, minLineY } = newState
     const listHeight = height - headerHeight
     const numberOfVisible = GetNumberOfVisibleItems.getNumberOfVisibleItems(listHeight, itemHeight)

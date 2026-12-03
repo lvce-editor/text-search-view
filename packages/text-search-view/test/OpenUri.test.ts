@@ -16,7 +16,7 @@ test('openUri - with preview', async () => {
     'Main.openUri': () => undefined,
   })
 
-  await OpenUri.openUri('/test/file.txt', true)
+  await OpenUri.openUri('/test/file.txt', { focus: true })
   expect(mockRpc.invocations).toEqual([['Main.openUri', { focus: true, uri: '/test/file.txt' }]])
 })
 
@@ -28,7 +28,7 @@ test('openUri - with options', async () => {
   const options = {
     selections: new Uint32Array([1, 0, 1, 0]),
   }
-  await OpenUri.openUri('/test/file.txt', false, options)
+  await OpenUri.openUri('/test/file.txt', { focus: false, props: options })
   expect(mockRpc.invocations).toEqual([['Main.openUri', { focus: false, ...options, uri: '/test/file.txt' }]])
 })
 

@@ -18,6 +18,7 @@ const disableRenderFolderPaths = async (Command: { readonly execute: (id: string
   }
 }
 
+// Requires the search view, workspace filesystem, and text search worker in the integrated editor.
 export const skip = 1
 
 export const test: Test = async ({ Command, expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
@@ -25,7 +26,7 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Search,
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.mkdir(`${tmpDir}/nested`)
   await FileSystem.writeFile(`${tmpDir}/nested/test.css`, `abc`)
-  await Workspace.setPath(tmpDir)
+  await Workspace.setUri(tmpDir)
   await SideBar.open('Search')
   await Search.setValue('ab')
 
