@@ -4,7 +4,7 @@ export const defaultMaxResults = 20_000
 
 export const getMaxResults = async (): Promise<number> => {
   try {
-    const value = await RendererWorker.invoke('Preferences.get', 'textSearch.maxResults')
+    const value = await RendererWorker.getPreference('textSearch.maxResults')
     if (typeof value === 'number' && Number.isSafeInteger(value) && value > 0) {
       return value
     }

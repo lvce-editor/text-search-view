@@ -20,13 +20,6 @@ export const getSearchMessageHeight = async (
   const horizontalSpace = SearchFlags.hasDetailsExpanded(flags) ? expandedHorizontalSpace : collapsedHorizontalSpace
   const availableWidth = Math.max(width - horizontalSpace, 1)
   const messageText = showOpenInEditorLink ? `${message} - ${SearchStrings.openInEditor()}` : message
-  const textHeight = await TextMeasurementWorker.invoke(
-    'TextMeasurement.measureTextBlockHeight',
-    messageText,
-    fontFamily,
-    fontSize,
-    lineHeight,
-    availableWidth,
-  )
+  const textHeight = await TextMeasurementWorker.measureTextBlockHeight(messageText, fontFamily, fontSize, lineHeight, availableWidth)
   return Math.max(textHeight + SearchMessageHeight.VerticalPadding, SearchMessageHeight.Minimum)
 }
