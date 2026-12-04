@@ -4,7 +4,7 @@ export const name = 'search.result-context-menu-file-replace-all'
 // Requires the search view and filesystem integration to apply replacements to workspace files.
 export const skip = 1
 
-export const test: Test = async ({ expect, FileSystem, Locator, Main, Search, SideBar, Workspace }) => {
+export const test: Test = async ({ ContextMenu, expect, FileSystem, Locator, Main, Search, SideBar, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.setFiles([
@@ -23,7 +23,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Main, Search, Si
   const menuItems = menu.locator('.MenuItem')
   const replaceAll = menuItems.nth(0)
   await expect(replaceAll).toHaveText('Replace All')
-  await replaceAll.click()
+  await ContextMenu.selectItem('Replace All')
 
   // assert
   await Main.openUri(`${tmpDir}/a.css`)

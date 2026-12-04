@@ -4,7 +4,7 @@ export const name = 'search.result-context-menu-file-dismiss'
 // Requires the search view, workspace filesystem, and text search worker in the integrated editor.
 export const skip = 1
 
-export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
+export const test: Test = async ({ ContextMenu, expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.setFiles([
@@ -21,7 +21,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar,
   const menuItems = menu.locator('.MenuItem')
   const dismiss = menuItems.nth(1)
   await expect(dismiss).toHaveText('Dismiss')
-  await dismiss.click()
+  await ContextMenu.selectItem('Dismiss')
 
   // assert
   const viewletSearch = Locator('.Search')

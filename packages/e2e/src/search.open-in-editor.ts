@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'search.open-in-editor'
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
+export const test: Test = async ({ Command, ComponentState, expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.setFiles([
     { content: 'needle', uri: `${tmpDir}/test-a.txt` },
@@ -21,8 +21,8 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Search,
   await expect(sideBarTreeItems).toHaveCount(6)
   const openInEditor = Locator('.SideBarTitleArea').locator('button[name="OpenSearchEditor"]')
   await expect(openInEditor).toBeVisible()
-  const firstOpenInEditorLink = openInEditor.nth(0)
-  await firstOpenInEditorLink.click()
+  const { uid: sideBarSearchUid } = await ComponentState.getComponent('Search')
+  await Command.execute('Viewlet.executeViewletCommand', sideBarSearchUid, 'handleActionClick', 'OpenSearchEditor')
 
   const searches = Locator('.Search')
   await expect(searches).toHaveCount(2)
@@ -41,12 +41,16 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Search,
 
   await Command.execute('Layout.handleResize', 600, 720)
   await expect(editorOpenInEditor).toHaveCount(0)
-  const detailsToggle = editorSearch.locator('button[name="ToggleSearchDetails"]')
+  const searchComponents = await ComponentState.getComponents()
+  const editorSearchComponent = searchComponents.find(({ moduleId, uid }) => moduleId === 'Search' && uid !== sideBarSearchUid)
+  if (!editorSearchComponent) {
+    throw new Error('Expected the search editor component to exist')
+  }
   const expandedDetails = editorSearch.locator('.SearchHeaderDetailsExpanded')
-  await detailsToggle.click()
+  await Command.execute('Viewlet.executeViewletCommand', editorSearchComponent.uid, 'toggleSearchDetails')
   await expect(expandedDetails).toBeVisible()
   await expect(editorOpenInEditor).toHaveCount(0)
-  await detailsToggle.click()
+  await Command.execute('Viewlet.executeViewletCommand', editorSearchComponent.uid, 'toggleSearchDetails')
   await expect(expandedDetails).toHaveCount(0)
   await expect(editorMessage).toHaveText('3 results in 3 files')
   await expect(editorOpenInEditor).toHaveCount(0)

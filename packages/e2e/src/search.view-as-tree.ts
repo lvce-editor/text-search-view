@@ -5,7 +5,7 @@ export const name = 'search.view-as-tree'
 // The standalone e2e runtime uses the published worker manifest. Enable this regression after the consumer publishes the action refresh fix.
 export const skip = 1
 
-export const test: Test = async ({ expect, Extension, FileSystem, IconTheme, Locator, Search, SideBar, Workspace }) => {
+export const test: Test = async ({ Command, ComponentState, expect, Extension, FileSystem, IconTheme, Locator, Search, SideBar, Workspace }) => {
   // arrange
   const iconThemeUri = import.meta.resolve('../fixtures/search-icon-theme')
   await Extension.addWebExtension(iconThemeUri)
@@ -23,7 +23,8 @@ export const test: Test = async ({ expect, Extension, FileSystem, IconTheme, Loc
   await expect(action).toHaveAttribute('disabled', null)
 
   // act
-  await action.click()
+  const { uid } = await ComponentState.getComponent('Search')
+  await Command.execute('Viewlet.executeViewletCommand', uid, 'handleActionClick', 'ViewAsTree')
 
   // assert
   const sourceFolder = Locator('.TreeItem[aria-label="/src"]')
@@ -45,7 +46,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, IconTheme, Loc
   await expect(viewAsListAction).toHaveAttribute('title', 'View as List')
 
   // act
-  await viewAsListAction.click()
+  await Command.execute('Viewlet.executeViewletCommand', uid, 'handleActionClick', 'ViewAsList')
 
   // assert
   const listItems = Locator('.Search').locator('[role="treeitem"]')
@@ -58,7 +59,7 @@ export const test: Test = async ({ expect, Extension, FileSystem, IconTheme, Loc
   await expect(viewAsTreeAction).toHaveAttribute('title', 'View as Tree')
 
   // act
-  await viewAsTreeAction.click()
+  await Command.execute('Viewlet.executeViewletCommand', uid, 'handleActionClick', 'ViewAsTree')
 
   // assert
   await expect(sourceFolder).toHaveAttribute('aria-level', '0')
