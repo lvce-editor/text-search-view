@@ -1,8 +1,8 @@
 import { ViewletCommand } from '@lvce-editor/constants'
+import { RendererProcess } from '@lvce-editor/rpc-registry'
 import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import * as ApplyRender from '../ApplyRender/ApplyRender.ts'
 import * as Diff from '../Diff/Diff.ts'
-import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 import * as SearchViewStates from '../SearchViewStates/SearchViewStates.ts'
 
 const renderDirect = async (uid: number, commands: readonly (RenderCommand | readonly [])[]): Promise<readonly (RenderCommand | readonly [])[]> => {
@@ -11,7 +11,7 @@ const renderDirect = async (uid: number, commands: readonly (RenderCommand | rea
   if (rendererProcessCommands.length === 0) {
     return rendererWorkerCommands
   }
-  const transactionId = await RendererProcess.invoke<number>('Viewlet.queueCommands', uid, rendererProcessCommands)
+  const transactionId: number = await RendererProcess.invoke('Viewlet.queueCommands', uid, rendererProcessCommands)
   return [...rendererWorkerCommands, ['Viewlet.commitPending', uid, transactionId]]
 }
 
