@@ -4,7 +4,7 @@ export const name = 'search.result-context-menu-file-copy-path'
 // Requires the search view, workspace filesystem, and text search worker in the integrated editor.
 export const skip = 1
 
-export const test: Test = async ({ ClipBoard, expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
+export const test: Test = async ({ ClipBoard, ContextMenu, expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
   // arrange
   await ClipBoard.enableMemoryClipBoard()
   const tmpDir = await FileSystem.getTmpDir()
@@ -19,7 +19,7 @@ export const test: Test = async ({ ClipBoard, expect, FileSystem, Locator, Searc
   const menuItems = menu.locator('.MenuItem')
   const copyPath = menuItems.nth(3)
   await expect(copyPath).toHaveText('Copy Path')
-  await copyPath.click()
+  await ContextMenu.selectItem('Copy Path')
 
   // assert
   await ClipBoard.shouldHaveText('test.css')

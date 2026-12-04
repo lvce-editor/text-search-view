@@ -22,7 +22,7 @@ export const test: Test = async ({ expect, FileSystem, KeyBoard, Locator, Search
   const filesToInclude = Locator('[name="FilesToInclude"]')
 
   // arrange expanded details
-  await detailsToggle.click()
+  await Search.toggleSearchDetails()
   await expect(details).toBeVisible()
 
   // act and assert backward navigation through expanded details
@@ -41,7 +41,7 @@ export const test: Test = async ({ expect, FileSystem, KeyBoard, Locator, Search
   await expect(detailsToggle).toBeFocused()
 
   // arrange collapsed details
-  await detailsToggle.click()
+  await Search.toggleSearchDetails()
   await expect(details).toBeHidden()
 
   // act and assert backward navigation through collapsed details

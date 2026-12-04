@@ -2,7 +2,7 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'search.toggle-use-exclude-settings'
 
-export const test: Test = async ({ expect, FileSystem, Locator, Search, Settings, SideBar, Workspace }) => {
+export const test: Test = async ({ Command, ComponentState, expect, FileSystem, Locator, Search, Settings, SideBar, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir({ scheme: 'file' })
   await FileSystem.mkdir(`${tmpDir}/excluded`)
@@ -22,9 +22,10 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, Settings
   const excludedResult = viewletSearch.locator('.TreeItem[aria-label$="excluded.txt"]')
   const includedResult = viewletSearch.locator('.TreeItem[aria-label$="included.txt"]')
   await expect(useExcludeSettings).toHaveAttribute('aria-checked', 'true')
+  const { uid } = await ComponentState.getComponent('Search')
 
   // act
-  await useExcludeSettings.click()
+  await Command.execute('Viewlet.executeViewletCommand', uid, 'toggleUseIgnoreFiles')
   await Search.setValue('needle')
 
   // assert
@@ -35,7 +36,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, Settings
 
   // act
   await Search.setValue('')
-  await useExcludeSettings.click()
+  await Command.execute('Viewlet.executeViewletCommand', uid, 'toggleUseIgnoreFiles')
   await Search.setValue('needle')
 
   // assert
