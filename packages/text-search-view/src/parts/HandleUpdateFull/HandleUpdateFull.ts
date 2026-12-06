@@ -7,6 +7,7 @@ import * as GetProtocol from '../GetProtocol/GetProtocol.ts'
 import * as GetSearchHeaderHeight from '../GetSearchHeaderHeight/GetSearchHeaderHeight.ts'
 import * as GetSearchMessageHeight from '../GetSearchMessageHeight/GetSearchMessageHeight.ts'
 import * as GetSearchRootUri from '../GetSearchRootUri/GetSearchRootUri.ts'
+import * as GetSearchSessionId from '../GetSearchSessionId/GetSearchSessionId.ts'
 import * as GetSearchWarningMessageHeight from '../GetSearchWarningMessageHeight/GetSearchWarningMessageHeight.ts'
 import * as GetTextSearchResultCounts from '../GetTextSearchResultCounts/GetTextSearchResultCounts.ts'
 import * as ScrollBarFunctions from '../ScrollBarFunctions/ScrollBarFunctions.ts'
@@ -32,6 +33,7 @@ export const handleUpdateFull = async (state: SearchState, update: Partial<Searc
     limit,
     minimumSliderSize,
     platform,
+    refineResultsWhileTyping,
     searchMessageCollapsedHorizontalSpace,
     searchMessageExpandedHorizontalSpace,
     searchMessageFontFamily,
@@ -75,6 +77,7 @@ export const handleUpdateFull = async (state: SearchState, update: Partial<Searc
       query: value,
       root,
       scheme,
+      ...(refineResultsWhileTyping && { searchSessionId: GetSearchSessionId.getSearchSessionId(uid) }),
       threads,
       useIgnoreFiles: SearchFlags.hasUseIgnoreFiles(flags),
       usePullBasedSearch: shouldUsePullBasedSearch,

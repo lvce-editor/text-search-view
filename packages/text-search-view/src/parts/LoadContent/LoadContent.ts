@@ -27,6 +27,7 @@ export const loadContent = async (state: SearchState, savedState: unknown, conte
   const {
     defaultExcludes,
     maxResults,
+    refineResultsWhileTyping,
     showOpenInEditorLink: preferenceShowOpenInEditorLink,
     usePullBasedSearch,
   } = await loadPreferences(currentDefaultExcludes)
@@ -53,6 +54,7 @@ export const loadContent = async (state: SearchState, savedState: unknown, conte
     includeValue,
     inputSource: InputSource.Script,
     limit: maxResults,
+    refineResultsWhileTyping,
     replacement,
     showOpenInEditorLink,
     threads,

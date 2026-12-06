@@ -75,6 +75,7 @@ export const create = (
     message: '',
     messageHeight: SearchMessageHeight.Minimum,
     platform,
+    refineResultsWhileTyping: false,
     removeButtonRight: 0,
     removeButtonWidth: 20,
     replacement,
