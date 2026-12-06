@@ -41,5 +41,13 @@
     "id": "Search.showOpenInEditorLink",
     "type": "boolean",
     "value": true
+  },
+  {
+    "category": "search",
+    "description": "Refines the previous search results while typing, instead of searching the workspace again, when the previous search found at most 100 results",
+    "heading": "Refine Search Results While Typing",
+    "id": "Search.refineResultsWhileTyping",
+    "type": "boolean",
+    "value": true
   }
 ]

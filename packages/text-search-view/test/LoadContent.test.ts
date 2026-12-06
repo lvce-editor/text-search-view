@@ -128,6 +128,7 @@ test('loadContent loads enabled search exclude settings', async () => {
     ['Preferences.get', 'textSearch.maxResults'],
     ['Preferences.get', 'Search.showOpenInEditorLink'],
     ['Preferences.get', 'Search.usePullBasedSearch'],
+    ['Preferences.get', 'Search.refineResultsWhileTyping'],
   ])
 })
 

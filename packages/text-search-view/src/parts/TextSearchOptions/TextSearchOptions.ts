@@ -13,6 +13,7 @@ export interface TextSearchOptions {
   readonly query: string
   readonly root: string
   readonly scheme: string
+  readonly searchSessionId?: string
 
   readonly threads: number
 

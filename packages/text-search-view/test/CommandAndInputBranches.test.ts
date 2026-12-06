@@ -29,6 +29,7 @@ test('handleActionClick dispatches every action and preserves unknown actions', 
   expect(mockRpc.invocations).toEqual([
     ['Main.openUri', expect.objectContaining({ focus: true, uri: expect.any(String), value: '' })],
     ['Preferences.get', 'search.exclude'],
+    ['Preferences.get', 'Search.refineResultsWhileTyping'],
   ])
 })
 

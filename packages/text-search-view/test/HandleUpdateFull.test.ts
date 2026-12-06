@@ -285,3 +285,51 @@ test('handleUpdateFull - does not overwrite state after the active search change
   expect(result).toBe(state)
   expect(SearchViewStates.get(state.uid).newState).toBe(latestState)
 })
+
+test('handleUpdateFull - passes a search session id when refining results while typing is enabled', async () => {
+  using _mockTextMeasurementWorker = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextBlockHeight': () => 13,
+  })
+  let receivedOptions: TextSearchOptions | undefined
+  using _mockTextSearchWorker = TextSearchWorker.registerMockRpc({
+    async 'TextSearch.search'(_root: string, _query: string, options: TextSearchOptions) {
+      receivedOptions = options
+      return { limitHit: false, results: [] }
+    },
+  })
+  const state: SearchState = {
+    ...CreateDefaultState.createDefaultState(),
+    refineResultsWhileTyping: true,
+    uid: 7,
+    value: 'test',
+    workspaceUri: 'file:///test',
+  }
+
+  await handleUpdateFull(state, {})
+
+  expect(receivedOptions?.searchSessionId).toBe('text-search-view-7')
+})
+
+test('handleUpdateFull - does not pass a search session id when refining results while typing is disabled', async () => {
+  using _mockTextMeasurementWorker = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextBlockHeight': () => 13,
+  })
+  let receivedOptions: TextSearchOptions | undefined
+  using _mockTextSearchWorker = TextSearchWorker.registerMockRpc({
+    async 'TextSearch.search'(_root: string, _query: string, options: TextSearchOptions) {
+      receivedOptions = options
+      return { limitHit: false, results: [] }
+    },
+  })
+  const state: SearchState = {
+    ...CreateDefaultState.createDefaultState(),
+    refineResultsWhileTyping: false,
+    value: 'test',
+    workspaceUri: 'file:///test',
+  }
+
+  await handleUpdateFull(state, {})
+
+  expect(receivedOptions).toBeDefined()
+  expect(receivedOptions).not.toHaveProperty('searchSessionId')
+})

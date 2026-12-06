@@ -19,6 +19,7 @@ test('contains all text search settings', async () => {
     'Search.usePullBasedSearch',
     'textSearch.maxResults',
     'Search.showOpenInEditorLink',
+    'Search.refineResultsWhileTyping',
   ])
 })
 
@@ -43,6 +44,18 @@ test('search.exclude has an array default', async () => {
     expect.objectContaining({
       type: 'array',
       value: [],
+    }),
+  )
+})
+
+test('Search.refineResultsWhileTyping is enabled by default', async () => {
+  const settings = await loadSettings()
+  const setting = settings.find((item) => item.id === 'Search.refineResultsWhileTyping')
+
+  expect(setting).toEqual(
+    expect.objectContaining({
+      type: 'boolean',
+      value: true,
     }),
   )
 })

@@ -65,6 +65,7 @@ export const createDefaultState = (): SearchState => {
     message: '',
     messageHeight: SearchMessageHeight.Minimum,
     platform: 0,
+    refineResultsWhileTyping: false,
     removeButtonRight: 0,
     removeButtonWidth: 20,
     renderFolderPaths: false,
