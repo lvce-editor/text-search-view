@@ -2,10 +2,6 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 
 export const name = 'search.view-as-tree-dismiss-folder'
 
-// The standalone e2e server does not load linked text search views (develop.textSearchViewPath is ignored by
-// @lvce-editor/server 0.123.24), so these tests run against the published worker. Enable after the release.
-export const skip = 1
-
 export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
