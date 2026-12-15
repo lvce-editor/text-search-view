@@ -6,6 +6,7 @@ export const MatchCase = 1 << 4 // 16
 export const DetailsExpanded = 1 << 5 // 32
 export const OpenEditors = 1 << 6 // 64
 export const UseIgnoreFiles = 1 << 7 // 128
+export const ChangedFiles = 1 << 8 // 256
 
 export const hasPreserveCase = (flags: number): boolean => {
   return (flags & PreserveCase) === PreserveCase
@@ -37,4 +38,8 @@ export const hasOpenEditors = (flags: number): boolean => {
 
 export const hasUseIgnoreFiles = (flags: number): boolean => {
   return (flags & UseIgnoreFiles) === UseIgnoreFiles
+}
+
+export const hasChangedFiles = (flags: number): boolean => {
+  return (flags & ChangedFiles) === ChangedFiles
 }

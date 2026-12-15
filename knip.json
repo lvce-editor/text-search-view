@@ -10,8 +10,8 @@
       "ignoreDependencies": ["@lvce-editor/shared-process", "@lvce-editor/static-server", "@lvce-editor/verror", "esbuild", "playwright"]
     },
     "packages/e2e": {
-      "entry": ["src/**/*.ts"],
-      "project": ["src/**/*.ts"]
+      "entry": ["src/**/*.ts", "fixtures/**/main.ts"],
+      "project": ["src/**/*.ts", "fixtures/**/*.ts"]
     },
     "packages/server": {
       "project": ["src/**/*.js"]

@@ -88,6 +88,7 @@ import * as SetComponentState from '../SetComponentState/SetComponentState.ts'
 import { setLimit } from '../SetLimit/SetLimit.ts'
 import * as Submit from '../Submit/Submit.ts'
 import * as TextSearch from '../TextSearch/TextSearch.ts'
+import * as ToggleChangedFiles from '../ToggleChangedFiles/ToggleChangedFiles.ts'
 import * as ToggleDetailsExpanded from '../ToggleDetailsExpanded/ToggleDetailsExpanded.ts'
 import * as ToggleMatchCase from '../ToggleMatchCase/ToggleMatchCase.ts'
 import * as ToggleMatchWholeWord from '../ToggleMatchWholeWord/ToggleMatchWholeWord.ts'
@@ -207,6 +208,7 @@ export const commandMap = {
   'TextSearch.submit': WrapCommand.wrapSerialCommand(Submit.submit),
   'TextSearch.terminate': terminate,
   'TextSearch.textSearch': TextSearch.textSearch,
+  'TextSearch.toggleChangedFiles': WrapCommand.wrapSerialCommand(ToggleChangedFiles.toggleChangedFiles),
   'TextSearch.toggleMatchCase': WrapCommand.wrapSerialCommand(ToggleMatchCase.toggleMatchCase),
   'TextSearch.toggleMatchWholeWord': WrapCommand.wrapSerialCommand(ToggleMatchWholeWord.toggleMatchWholeWord),
   'TextSearch.toggleOpenEditors': WrapCommand.wrapSerialCommand(ToggleOpenEditors.toggleOpenEditors),

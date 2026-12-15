@@ -19,6 +19,7 @@ export const test: Test = async ({ expect, FileSystem, KeyBoard, Locator, Search
   const useExcludeSettings = Locator('[name="UseExcludeSettings"]')
   const filesToExclude = Locator('[name="FilesToExclude"]')
   const searchOnlyOpenEditors = Locator('[name="SearchOnlyOpenEditors"]')
+  const searchOnlyChangedFiles = Locator('[name="SearchOnlyChangedFiles"]')
   const filesToInclude = Locator('[name="FilesToInclude"]')
 
   // arrange expanded details
@@ -35,6 +36,8 @@ export const test: Test = async ({ expect, FileSystem, KeyBoard, Locator, Search
   await expect(filesToExclude).toBeFocused()
   await KeyBoard.press('Shift+Tab')
   await expect(searchOnlyOpenEditors).toBeFocused()
+  await KeyBoard.press('Shift+Tab')
+  await expect(searchOnlyChangedFiles).toBeFocused()
   await KeyBoard.press('Shift+Tab')
   await expect(filesToInclude).toBeFocused()
   await KeyBoard.press('Shift+Tab')

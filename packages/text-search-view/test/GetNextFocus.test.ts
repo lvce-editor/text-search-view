@@ -2,6 +2,7 @@ import { expect, test } from '@jest/globals'
 import { WhenExpression } from '@lvce-editor/virtual-dom-worker'
 import * as GetNextFocus from '../src/parts/GetNextFocus/GetNextFocus.ts'
 import * as SearchFlags from '../src/parts/SearchFlags/SearchFlags.ts'
+import * as SearchFocusKey from '../src/parts/SearchFocusKey/SearchFocusKey.ts'
 
 test('getNextFocus - from search input with replace expanded', () => {
   const focus = WhenExpression.FocusSearchInput
@@ -59,6 +60,12 @@ test('getNextFocus - from replace all', () => {
 
 test('getNextFocus - from include input', () => {
   const focus = WhenExpression.FocusSearchIncludeInput
+  const flags = 0
+  expect(GetNextFocus.getNextFocus(focus, flags)).toBe(SearchFocusKey.FocusSearchChangedFiles)
+})
+
+test('getNextFocus - from changed files', () => {
+  const focus = SearchFocusKey.FocusSearchChangedFiles
   const flags = 0
   expect(GetNextFocus.getNextFocus(focus, flags)).toBe(WhenExpression.FocusSearchOpenEditors)
 })

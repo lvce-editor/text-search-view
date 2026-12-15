@@ -4,6 +4,7 @@ import * as FocusSearchValue from '../src/parts/FocusSearchValue/FocusSearchValu
 import * as GetClickHandler from '../src/parts/GetClickHandler/GetClickHandler.ts'
 import * as InputName from '../src/parts/InputName/InputName.ts'
 import * as ReplaceAll from '../src/parts/ReplaceAll/ReplaceAll.ts'
+import * as ToggleChangedFiles from '../src/parts/ToggleChangedFiles/ToggleChangedFiles.ts'
 import * as ToggleContextLines from '../src/parts/ToggleContextLines/ToggleContextLines.ts'
 import * as ToggleDetailsExpanded from '../src/parts/ToggleDetailsExpanded/ToggleDetailsExpanded.ts'
 import * as ToggleMatchCase from '../src/parts/ToggleMatchCase/ToggleMatchCase.ts'
@@ -25,6 +26,7 @@ test('getClickHandler - returns correct handlers', () => {
   expect(GetClickHandler.getClickHandler(InputName.PreserveCase)).toBe(TogglePreserveCase.togglePreserveCase)
   expect(GetClickHandler.getClickHandler(InputName.SearchValue)).toBe(FocusSearchValue.focusSearchValue)
   expect(GetClickHandler.getClickHandler(InputName.ToggleSearchDetails)).toBe(ToggleDetailsExpanded.toggleDetailsExpanded)
+  expect(GetClickHandler.getClickHandler(InputName.SearchOnlyChangedFiles)).toBe(ToggleChangedFiles.toggleChangedFiles)
   expect(GetClickHandler.getClickHandler(InputName.SearchOnlyOpenEditors)).toBe(ToggleOpenEditors.toggleOpenEditors)
   expect(GetClickHandler.getClickHandler(InputName.UseExcludeSettings)).toBe(ToggleUseIgnoreFiles.toggleUseIgnoreFiles)
 })

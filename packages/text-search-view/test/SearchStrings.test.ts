@@ -161,6 +161,10 @@ test('filesToExclude', () => {
   expect(SearchStrings.filesToExclude()).toBe('Files to Exclude')
 })
 
+test('searchOnlyChangedFiles', () => {
+  expect(SearchStrings.searchOnlyChangedFiles()).toBe('Search Only Changed Files (Source Control)')
+})
+
 test('searchOnlyOpenEditors', () => {
   expect(SearchStrings.searchOnlyOpenEditors()).toBe('Search Only Open Editors')
 })
