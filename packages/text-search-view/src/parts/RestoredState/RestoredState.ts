@@ -9,4 +9,5 @@ export interface RestoredState {
   readonly savedCollapsedPaths: readonly string[]
   readonly savedValue: string
   readonly threads: number
+  readonly viewMode: number
 }

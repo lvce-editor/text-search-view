@@ -23,7 +23,8 @@ export const loadContent = async (state: SearchState, savedState: unknown, conte
     width,
   } = state
   const restoreSource = savedState ?? context
-  const { excludeValue, flags, includeValue, replacement, savedCollapsedPaths, savedValue, threads } = RestoreState.restoreState(restoreSource)
+  const { excludeValue, flags, includeValue, replacement, savedCollapsedPaths, savedValue, threads, viewMode } =
+    RestoreState.restoreState(restoreSource)
   const {
     defaultExcludes,
     maxResults,
@@ -60,6 +61,7 @@ export const loadContent = async (state: SearchState, savedState: unknown, conte
     threads,
     usePullBasedSearch,
     value: savedValue,
+    viewMode,
   }
   if (savedValue) {
     const searchState = {

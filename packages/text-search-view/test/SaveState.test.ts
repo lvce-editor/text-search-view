@@ -29,5 +29,15 @@ test('saveState', () => {
     listFocused: false,
     replacement: 'test-replacement',
     value: 'test-value',
+    viewMode: 1,
   })
+})
+
+test('saveState - preserves tree view mode', () => {
+  const state: SearchState = {
+    ...CreateDefaultState.createDefaultState(),
+    viewMode: 2,
+  }
+
+  expect(saveState(state).viewMode).toBe(2)
 })

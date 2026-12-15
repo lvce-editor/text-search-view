@@ -144,3 +144,46 @@ test('handlePullResultsFound - merges results received from the text search work
   expect(newState.listItems[1].endColumnIndex).toBeUndefined()
   expect(mockRendererWorker.invocations).toEqual([['Viewlet.requestRender', state.uid]])
 })
+
+test('handlePullResultsFound - keeps tree view for streamed results', async () => {
+  using _mockTextMeasurementWorker = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextBlockHeight': () => 13,
+  })
+  using _mockRendererWorker = RendererWorker.registerMockRpc({
+    'Viewlet.requestRender': () => undefined,
+  })
+  IconThemeWorker.registerMockRpc({
+    'IconTheme.getFolderIcon': () => 'folder-icon',
+    'IconTheme.getIcons': (requests: readonly unknown[]) => requests.map(() => 'icon'),
+  })
+  const state = {
+    ...CreateDefaultState.createDefaultState(),
+    headerHeight: 40,
+    height: 500,
+    itemHeight: 20,
+    items: [
+      { end: 0, lineNumber: 0, start: 0, text: './src/a.ts', type: TextSearchResultType.File },
+      { end: 4, lineNumber: 1, start: 0, text: 'test', type: TextSearchResultType.Match },
+    ],
+    minimumSliderSize: 20,
+    searchId: 'active-search',
+    uid: 603,
+    viewMode: 2,
+  }
+  SearchViewStates.set(state.uid, state, state)
+  const newResults = [
+    { end: 0, lineNumber: 0, start: 0, text: './test/b.ts', type: TextSearchResultType.File },
+    { end: 4, lineNumber: 1, start: 0, text: 'test', type: TextSearchResultType.Match },
+    { end: 0, lineNumber: 0, start: 0, text: './src/c.ts', type: TextSearchResultType.File },
+    { end: 4, lineNumber: 1, start: 0, text: 'test', type: TextSearchResultType.Match },
+  ]
+
+  await handlePullResultsFound(state, 'active-search', newResults)
+  const { newState } = SearchViewStates.get(state.uid)
+
+  expect(newState.items).toHaveLength(6)
+  expect(newState.fileCount).toBe(3)
+  expect(newState.matchCount).toBe(3)
+  expect(newState.listItems.map((item) => item.text)).toEqual(['src', 'src/a.ts', 'test', 'src/c.ts', 'test', 'test', 'test/b.ts', 'test'])
+  expect(newState.maxLineY).toBe(8)
+})

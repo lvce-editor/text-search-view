@@ -1,26 +1,61 @@
+import type { SearchResult } from '../SearchResult/SearchResult.ts'
 import type { SearchState } from '../SearchState/SearchState.ts'
-import * as CreateListItems from '../CreateListItems/CreateListItems.ts'
+import * as GetFilteredResults from '../GetFilteredResults/GetFilteredResults.ts'
+import { getItemsIndex } from '../GetItemsIndex/GetItemsIndex.ts'
+import * as GetListItems from '../GetListItems/GetListItems.ts'
 import { getNewMinMax } from '../GetNewMinMax/GetNewMinMax.ts'
 import * as GetSearchMessageLayout from '../GetSearchMessageLayout/GetSearchMessageLayout.ts'
+import { removeDirectoryFromItems } from '../RemoveDirectoryFromItems/RemoveDirectoryFromItems.ts'
 import { removeItemFromItems } from '../RemoveItemFromItems/RemoveItemFromItems.ts'
 import * as ScrollBarFunctions from '../ScrollBarFunctions/ScrollBarFunctions.ts'
 import * as ViewletSearchStatusMessage from '../SearchStatusMessage/SearchStatusMessage.ts'
 import * as UpdateVisibleFileIcons from '../UpdateVisibleFileIcons/UpdateVisibleFileIcons.ts'
+import * as ViewMode from '../ViewMode/ViewMode.ts'
+
+interface RemoveResult {
+  readonly newFileCount: number
+  readonly newFocusedIndex: number
+  readonly newItems: readonly SearchResult[]
+  readonly newMatchCount: number
+}
+
+const remove = (state: SearchState, index: number): RemoveResult | undefined => {
+  const { fileCount, items, listItems, matchCount, viewMode } = state
+  if (viewMode === ViewMode.Tree && listItems[index]?.isDirectory) {
+    const { newFileCount, newItems, newMatchCount } = removeDirectoryFromItems(items, listItems[index].text)
+    return { newFileCount, newFocusedIndex: index, newItems, newMatchCount }
+  }
+  const itemsIndex = getItemsIndex(items, listItems, viewMode, index)
+  if (itemsIndex === -1) {
+    return undefined
+  }
+  const result = removeItemFromItems(items, itemsIndex, matchCount, fileCount)
+  if (viewMode === ViewMode.Tree) {
+    return { ...result, newFocusedIndex: index }
+  }
+  return result
+}
 
 export const removeIndex = async (state: SearchState, index: number): Promise<SearchState> => {
-  const { deltaY, fileCount, height, itemHeight, items, matchCount, maxLineY, minimumSliderSize, minLineY, showOpenInEditorLink } = state
+  const { collapsedPaths, deltaY, height, itemHeight, maxLineY, minimumSliderSize, minLineY, showOpenInEditorLink, viewMode } = state
   if (index === -1) {
     return state
   }
-  const { newFileCount, newFocusedIndex, newItems, newMatchCount } = removeItemFromItems(items, index, matchCount, fileCount)
+  const removed = remove(state, index)
+  if (!removed) {
+    return state
+  }
+  const { newFileCount, newItems, newMatchCount } = removed
+  const newListItems = GetFilteredResults.getFilteredResults(GetListItems.getListItems(newItems, viewMode), collapsedPaths)
+  const newFocusedIndex = viewMode === ViewMode.Tree ? Math.min(removed.newFocusedIndex, newListItems.length - 1) : removed.newFocusedIndex
   const message = ViewletSearchStatusMessage.getStatusMessage(newMatchCount, newFileCount)
   const { headerHeight, messageHeight } = await GetSearchMessageLayout.getSearchMessageLayout(
     state,
     message,
     showOpenInEditorLink && newMatchCount > 0,
   )
-  const { newDeltaY, newMaxLineY, newMinLineY } = getNewMinMax(newItems.length, minLineY, maxLineY, deltaY, itemHeight)
-  const total = newItems.length
+  const total = newListItems.length
+  const { newDeltaY, newMaxLineY, newMinLineY } = getNewMinMax(total, minLineY, maxLineY, deltaY, itemHeight)
   const contentHeight = total * itemHeight
   const listHeight = height - headerHeight
   const scrollBarHeight = ScrollBarFunctions.getScrollBarSize(listHeight, contentHeight, minimumSliderSize)
@@ -33,7 +68,7 @@ export const removeIndex = async (state: SearchState, index: number): Promise<Se
     headerHeight,
     items: newItems,
     listFocusedIndex: newFocusedIndex,
-    listItems: CreateListItems.createListItems(newItems),
+    listItems: newListItems,
     matchCount: newMatchCount,
     maxLineY: newMaxLineY,
     message,

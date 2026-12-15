@@ -8,4 +8,5 @@ export interface SavedState {
   readonly listFocused: boolean
   readonly replacement: string
   readonly value: string
+  readonly viewMode: number
 }

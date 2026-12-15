@@ -1,5 +1,6 @@
 import { hasProperty, hasStringProperty } from '../HasProperty/HasProperty.ts'
 import * as SearchFlags from '../SearchFlags/SearchFlags.ts'
+import * as ViewMode from '../ViewMode/ViewMode.ts'
 
 export const getSavedValue = (savedState: unknown): string => {
   if (hasStringProperty(savedState, 'value')) {
@@ -45,4 +46,11 @@ export const getSavedCollapsedPaths = (savedState: unknown): readonly string[] =
     return savedState.collapsedPaths
   }
   return []
+}
+
+export const getSavedViewMode = (savedState: unknown): number => {
+  if (hasProperty(savedState, 'viewMode') && savedState.viewMode === ViewMode.Tree) {
+    return ViewMode.Tree
+  }
+  return ViewMode.List
 }

@@ -333,3 +333,47 @@ test('handleUpdateFull - does not pass a search session id when refining results
   expect(receivedOptions).toBeDefined()
   expect(receivedOptions).not.toHaveProperty('searchSessionId')
 })
+
+test('handleUpdateFull - shows new results as a tree when tree view is enabled', async () => {
+  using _mockTextMeasurementWorker = TextMeasurementWorker.registerMockRpc({
+    'TextMeasurement.measureTextBlockHeight': () => 13,
+  })
+  using _mockIconThemeWorker = IconThemeWorker.registerMockRpc({
+    'IconTheme.getIcons': (requests: readonly unknown[]) => requests.map(() => 'icon'),
+  })
+  const state: SearchState = {
+    ...CreateDefaultState.createDefaultState(),
+    headerHeight: 40,
+    height: 500,
+    itemHeight: 20,
+    minimumSliderSize: 20,
+    uid: 7301,
+    value: 'test',
+    viewMode: 2,
+    width: 120,
+    workspaceUri: 'file:///test',
+  }
+  const searchResults: readonly SearchResult[] = [
+    { end: 0, lineNumber: 0, start: 0, text: './src/a.ts', type: 1 },
+    { end: 6, lineNumber: 1, start: 0, text: 'match1', type: 2 },
+    { end: 0, lineNumber: 0, start: 0, text: './root.txt', type: 1 },
+    { end: 6, lineNumber: 1, start: 0, text: 'match2', type: 2 },
+  ]
+  using _mockTextSearchWorker = TextSearchWorker.registerMockRpc({
+    'TextSearch.search': () => ({ limitHit: false, results: searchResults }),
+  })
+
+  await handleUpdateFull(state, { value: 'test' })
+  const result = SearchViewStates.get(state.uid).newState
+
+  expect(result.items).toBe(searchResults)
+  expect(result.listItems.map((item) => [item.text, item.depth])).toEqual([
+    ['src', 0],
+    ['src/a.ts', 1],
+    ['match1', 2],
+    ['root.txt', 0],
+    ['match2', 1],
+  ])
+  expect(result.maxLineY).toBe(5)
+  expect(result.icons).toHaveLength(5)
+})

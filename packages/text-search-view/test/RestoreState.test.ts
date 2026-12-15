@@ -17,6 +17,7 @@ test('restoreState - with empty state', () => {
 
     savedValue: '',
     threads: 1,
+    viewMode: 1,
   })
 })
 
@@ -34,6 +35,7 @@ test('restoreState - with null state', () => {
 
     savedValue: '',
     threads: 1,
+    viewMode: 1,
   })
 })
 
@@ -58,5 +60,11 @@ test('restoreState - with basic state', () => {
     savedCollapsedPaths: [],
     savedValue: 'test',
     threads: 1,
+    viewMode: 1,
   })
+})
+
+test('restoreState - restores tree view mode', () => {
+  expect(restoreState({ viewMode: 2 }).viewMode).toBe(2)
+  expect(restoreState({ viewMode: 3 }).viewMode).toBe(1)
 })
