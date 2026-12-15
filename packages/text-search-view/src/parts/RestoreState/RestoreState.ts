@@ -8,6 +8,7 @@ import {
   getSavedIncludeValue,
   getSavedExcludeValue,
   getSavedCollapsedPaths,
+  getSavedViewMode,
 } from '../GetSavedValues/GetSavedValues.ts'
 
 export const restoreState = (savedState: unknown): RestoredState => {
@@ -22,5 +23,6 @@ export const restoreState = (savedState: unknown): RestoredState => {
     savedCollapsedPaths: getSavedCollapsedPaths(savedState),
     savedValue: getSavedValue(savedState),
     threads: 1,
+    viewMode: getSavedViewMode(savedState),
   }
 }

@@ -1,10 +1,12 @@
 import type { SearchState } from '../SearchState/SearchState.ts'
 import * as GetFileIndex from '../GetFileIndex/GetFileIndex.ts'
+import * as GetItemsIndex from '../GetItemsIndex/GetItemsIndex.ts'
 import * as GetSearchWorkspaceUri from '../GetSearchWorkspaceUri/GetSearchWorkspaceUri.ts'
 import * as JoinWorkspaceUri from '../JoinWorkspaceUri/JoinWorkspaceUri.ts'
 
-export const getFileUri = (state: SearchState, index: number): string => {
-  const { items } = state
+export const getFileUri = (state: SearchState, listIndex: number): string => {
+  const { items, listItems, viewMode } = state
+  const index = GetItemsIndex.getItemsIndex(items, listItems, viewMode, listIndex)
   if (index < 0 || index >= items.length) {
     return ''
   }

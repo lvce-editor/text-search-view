@@ -1,7 +1,7 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { SearchState } from '../SearchState/SearchState.ts'
-import * as CreateListItems from '../CreateListItems/CreateListItems.ts'
 import * as GetFileIcons from '../GetFileIcons/GetFileIcons.ts'
+import * as GetListItems from '../GetListItems/GetListItems.ts'
 import * as GetNumberOfVisibleItems from '../GetNumberOfVisibleItems/GetNumberOfVisibleItems.ts'
 import * as GetProtocol from '../GetProtocol/GetProtocol.ts'
 import * as GetSearchHeaderHeight from '../GetSearchHeaderHeight/GetSearchHeaderHeight.ts'
@@ -121,15 +121,17 @@ export const handleUpdateFull = async (state: SearchState, update: Partial<Searc
     ),
   ])
   const headerHeight = GetSearchHeaderHeight.getSearchHeaderHeight(flags, messageHeight, warningHeight)
-  const total = results.length
+  // The view mode can change while searching, so use the latest view state.
+  const { viewMode } = latestAfterSearch.newState
+  const listItems = GetListItems.getListItems(results, viewMode)
+  const total = listItems.length
   const contentHeight = total * itemHeight
   const listHeight = height - headerHeight
   const scrollBarHeight = ScrollBarFunctions.getScrollBarSize(listHeight, contentHeight, minimumSliderSize)
   const numberOfVisible = GetNumberOfVisibleItems.getNumberOfVisibleItems(listHeight, itemHeight)
   const maxLineY = Math.min(numberOfVisible, total)
   const finalDeltaY = Math.max(contentHeight - listHeight, 0)
-  const visible = results.slice(0, maxLineY)
-  const listItems = CreateListItems.createListItems(results)
+  const visible = listItems.slice(0, maxLineY)
   const { icons, newFileIconCache } = await GetFileIcons.getFileIcons(visible, fileIconCache)
   const latest = SearchViewStates.get(uid)
   if (latest.newState.searchId !== searchId) {

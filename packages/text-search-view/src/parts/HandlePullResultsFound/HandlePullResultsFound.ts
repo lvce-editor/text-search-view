@@ -3,6 +3,7 @@ import type { SearchResult } from '../SearchResult/SearchResult.ts'
 import type { SearchState } from '../SearchState/SearchState.ts'
 import * as CreateListItems from '../CreateListItems/CreateListItems.ts'
 import * as GetFileIcons from '../GetFileIcons/GetFileIcons.ts'
+import * as GetListItems from '../GetListItems/GetListItems.ts'
 import * as GetNumberOfVisibleItems from '../GetNumberOfVisibleItems/GetNumberOfVisibleItems.ts'
 import * as GetSearchMessageLayout from '../GetSearchMessageLayout/GetSearchMessageLayout.ts'
 import * as GetTextSearchResultCounts from '../GetTextSearchResultCounts/GetTextSearchResultCounts.ts'
@@ -20,8 +21,9 @@ export const handlePullResultsFound = async (
   if (!current || current.newState.searchId !== resultSearchId) {
     return state
   }
-  const { fileIconCache, height, itemHeight, listItems, minimumSliderSize } = current.newState
-  const allResults = [...listItems, ...CreateListItems.createListItems(newResults)]
+  const { fileIconCache, height, itemHeight, items, minimumSliderSize, viewMode } = current.newState
+  const allResults = [...items, ...CreateListItems.createListItems(newResults)]
+  const listItems = GetListItems.getListItems(allResults, viewMode)
   const { fileCount, resultCount } = GetTextSearchResultCounts.getTextSearchResultCounts(allResults)
   const message = SearchStatusMessage.getStatusMessage(resultCount, fileCount)
   const { headerHeight, messageHeight } = await GetSearchMessageLayout.getSearchMessageLayout(
@@ -29,14 +31,14 @@ export const handlePullResultsFound = async (
     message,
     current.newState.showOpenInEditorLink && resultCount > 0,
   )
-  const total = allResults.length
+  const total = listItems.length
   const contentHeight = total * itemHeight
   const listHeight = height - headerHeight
   const scrollBarHeight = ScrollBarFunctions.getScrollBarSize(listHeight, contentHeight, minimumSliderSize)
   const numberOfVisible = GetNumberOfVisibleItems.getNumberOfVisibleItems(listHeight, itemHeight)
   const maxLineY = Math.min(numberOfVisible, total)
   const finalDeltaY = Math.max(contentHeight - listHeight, 0)
-  const visible = allResults.slice(0, maxLineY)
+  const visible = listItems.slice(0, maxLineY)
   const { icons, newFileIconCache } = await GetFileIcons.getFileIcons(visible, fileIconCache)
 
   const latest = SearchViewStates.get(uid)
@@ -52,7 +54,7 @@ export const handlePullResultsFound = async (
     headerHeight,
     icons,
     items: allResults,
-    listItems: allResults,
+    listItems,
     loaded: true,
     matchCount: resultCount,
     maxLineY,

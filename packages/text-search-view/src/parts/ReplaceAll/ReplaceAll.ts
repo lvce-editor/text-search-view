@@ -3,7 +3,9 @@ import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { SearchResult } from '../SearchResult/SearchResult.ts'
 import type { SearchState } from '../SearchState/SearchState.ts'
 import * as ApplyBulkReplacement from '../ApplyBulkReplacement/ApplyBulkReplacement.ts'
-import * as CreateListItems from '../CreateListItems/CreateListItems.ts'
+import * as GetFilteredResults from '../GetFilteredResults/GetFilteredResults.ts'
+import { getItemsIndex } from '../GetItemsIndex/GetItemsIndex.ts'
+import * as GetListItems from '../GetListItems/GetListItems.ts'
 import { getNewMinMax } from '../GetNewMinMax/GetNewMinMax.ts'
 import * as GetReplacedMessage from '../GetReplacedMessage/GetReplacedMessage.ts'
 import * as GetReplaceElements from '../GetReplaceElements/GetReplaceElements.ts'
@@ -16,10 +18,12 @@ import * as ScrollBarFunctions from '../ScrollBarFunctions/ScrollBarFunctions.ts
 import * as SearchViewStates from '../SearchViewStates/SearchViewStates.ts'
 import * as TextSearchResultType from '../TextSearchResultType/TextSearchResultType.ts'
 import * as UpdateVisibleFileIcons from '../UpdateVisibleFileIcons/UpdateVisibleFileIcons.ts'
+import * as ViewMode from '../ViewMode/ViewMode.ts'
 
 const getActualIndex = (state: SearchState): number => {
-  const { focusedIndex, listFocusedIndex } = state
-  return focusedIndex === -1 ? listFocusedIndex : focusedIndex
+  const { focusedIndex, items, listFocusedIndex, listItems, viewMode } = state
+  const listIndex = focusedIndex === -1 ? listFocusedIndex : focusedIndex
+  return getItemsIndex(items, listItems, viewMode, listIndex)
 }
 
 const getFileIndex = (state: SearchState, actualIndex: number): number => {
@@ -48,17 +52,20 @@ const getFileItems = (state: SearchState, fileIndex: number): readonly SearchRes
 
 const replaceAllInFocusedFile = async (state: SearchState, fileIndex: number): Promise<SearchState> => {
   const {
+    collapsedPaths,
     deltaY,
     fileCount,
     height,
     itemHeight,
     items,
+    listFocusedIndex,
     matchCount: totalMatchCount,
     maxLineY,
     minimumSliderSize,
     minLineY,
     replacement,
     showOpenInEditorLink,
+    viewMode,
     workspaceUri,
   } = state
   const fileItems = getFileItems(state, fileIndex)
@@ -77,8 +84,9 @@ const replaceAllInFocusedFile = async (state: SearchState, fileIndex: number): P
     message,
     showOpenInEditorLink && newMatchCount > 0,
   )
-  const { newDeltaY, newMaxLineY, newMinLineY } = getNewMinMax(newItems.length, minLineY, maxLineY, deltaY, itemHeight)
-  const total = newItems.length
+  const newListItems = GetFilteredResults.getFilteredResults(GetListItems.getListItems(newItems, viewMode), collapsedPaths)
+  const total = newListItems.length
+  const { newDeltaY, newMaxLineY, newMinLineY } = getNewMinMax(total, minLineY, maxLineY, deltaY, itemHeight)
   const contentHeight = total * itemHeight
   const listHeight = height - headerHeight
   const scrollBarHeight = ScrollBarFunctions.getScrollBarSize(listHeight, contentHeight, minimumSliderSize)
@@ -90,8 +98,8 @@ const replaceAllInFocusedFile = async (state: SearchState, fileIndex: number): P
     finalDeltaY,
     headerHeight,
     items: newItems,
-    listFocusedIndex: newFocusedIndex,
-    listItems: CreateListItems.createListItems(newItems),
+    listFocusedIndex: viewMode === ViewMode.Tree ? Math.min(listFocusedIndex, total - 1) : newFocusedIndex,
+    listItems: newListItems,
     matchCount: newMatchCount,
     maxLineY: newMaxLineY,
     message,

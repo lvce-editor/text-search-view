@@ -1,11 +1,13 @@
 import type { SearchResult } from '../SearchResult/SearchResult.ts'
 import type { SearchState } from '../SearchState/SearchState.ts'
 import { writeText } from '../ClipBoard/ClipBoard.ts'
+import { getItemsIndex } from '../GetItemsIndex/GetItemsIndex.ts'
 import * as TextSearchResultType from '../TextSearchResultType/TextSearchResultType.ts'
 
 const getActualIndex = (state: SearchState): number => {
-  const { focusedIndex, listFocusedIndex } = state
-  return focusedIndex === -1 ? listFocusedIndex : focusedIndex
+  const { focusedIndex, items, listFocusedIndex, listItems, viewMode } = state
+  const listIndex = focusedIndex === -1 ? listFocusedIndex : focusedIndex
+  return getItemsIndex(items, listItems, viewMode, listIndex)
 }
 
 const getFileIndex = (items: readonly SearchResult[], actualIndex: number): number => {

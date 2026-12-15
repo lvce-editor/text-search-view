@@ -31,6 +31,7 @@ test('openSearchEditor - opens a search editor in the main area', async () => {
     replacement: '',
     uri: expect.stringMatching(RE_SEARCH_EDITOR_URI_42),
     value: '',
+    viewMode: 1,
   })
 })
 

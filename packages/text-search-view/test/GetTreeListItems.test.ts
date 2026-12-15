@@ -112,3 +112,27 @@ test('getTreeListItems normalizes dot-prefixed paths and reuses shared folders',
   expect(treeResults.filter((item) => item.isDirectory).map((item) => item.text)).toEqual(['src'])
   expect(treeResults.map((item) => item.text)).toEqual(['src', 'src/one.ts', 'one', 'src/two.ts', 'two'])
 })
+
+test('getTreeListItems groups files from the same folder when results are not contiguous', () => {
+  const results = [
+    { end: 0, lineNumber: 0, start: 0, text: './src/a.ts', type: TextSearchResultType.File },
+    { end: 1, lineNumber: 1, start: 0, text: 'a', type: TextSearchResultType.Match },
+    { end: 0, lineNumber: 0, start: 0, text: './test/b.ts', type: TextSearchResultType.File },
+    { end: 1, lineNumber: 1, start: 0, text: 'b', type: TextSearchResultType.Match },
+    { end: 0, lineNumber: 0, start: 0, text: './src/c.ts', type: TextSearchResultType.File },
+    { end: 1, lineNumber: 1, start: 0, text: 'c', type: TextSearchResultType.Match },
+  ]
+
+  const treeResults = getTreeListItems(results)
+
+  expect(treeResults.map((item) => [item.text, item.depth])).toEqual([
+    ['src', 0],
+    ['src/a.ts', 1],
+    ['a', 2],
+    ['src/c.ts', 1],
+    ['c', 2],
+    ['test', 0],
+    ['test/b.ts', 1],
+    ['b', 2],
+  ])
+})
