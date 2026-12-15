@@ -66,9 +66,26 @@ test('getSearchHeaderDetailsExpandedVirtualDom', () => {
       type: 62,
     },
     {
-      childCount: 1,
+      childCount: 2,
       className: 'SearchFieldButtons',
       type: 4,
+    },
+    {
+      ariaChecked: false,
+      childCount: 1,
+      className: 'SearchFieldButton',
+      disabled: undefined,
+      name: 'SearchOnlyChangedFiles',
+      onClick: DomEventListenerFunctions.HandleButtonClick,
+      role: AriaRoles.CheckBox,
+      tabIndex: 0,
+      title: 'Search Only Changed Files (Source Control)',
+      type: 1,
+    },
+    {
+      childCount: 0,
+      className: 'MaskIcon MaskIconSourceControl',
+      type: 8,
     },
     {
       ariaChecked: false,

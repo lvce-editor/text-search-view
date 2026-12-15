@@ -1,0 +1,12 @@
+{
+  "id": "sample.search-changed-files",
+  "name": "Sample Search Changed Files",
+  "browser": "main.ts",
+  "isolated": true,
+  "activation": ["onSourceControl", "onSourceControl:memfs", "onSourceControl:file"],
+  "sourceControlProviders": [
+    {
+      "id": "sample-search-changed-files"
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefau
 import * as FocusPreviousInput from '../src/parts/FocusPreviousInput/FocusPreviousInput.ts'
 import * as InputSource from '../src/parts/InputSource/InputSource.ts'
 import * as SearchFlags from '../src/parts/SearchFlags/SearchFlags.ts'
+import * as SearchFocusKey from '../src/parts/SearchFocusKey/SearchFocusKey.ts'
 
 test('focusPreviousInput - from search input to toggle replace', () => {
   const state = CreateDefaultState.createDefaultState()
@@ -115,12 +116,23 @@ test('focusPreviousInput - from toggle details to regex without replace expanded
   expect(updatedState.focusSource).toBe(InputSource.Script)
 })
 
-test('focusPreviousInput - from open editors to include input', () => {
+test('focusPreviousInput - from open editors to changed files', () => {
   const state = CreateDefaultState.createDefaultState()
   const updatedState = FocusPreviousInput.focusPreviousInput({
     ...state,
     flags: 0,
     focus: WhenExpression.FocusSearchOpenEditors,
+  })
+  expect(updatedState.focus).toBe(SearchFocusKey.FocusSearchChangedFiles)
+  expect(updatedState.focusSource).toBe(InputSource.Script)
+})
+
+test('focusPreviousInput - from changed files to include input', () => {
+  const state = CreateDefaultState.createDefaultState()
+  const updatedState = FocusPreviousInput.focusPreviousInput({
+    ...state,
+    flags: 0,
+    focus: SearchFocusKey.FocusSearchChangedFiles,
   })
   expect(updatedState.focus).toBe(WhenExpression.FocusSearchIncludeInput)
   expect(updatedState.focusSource).toBe(InputSource.Script)

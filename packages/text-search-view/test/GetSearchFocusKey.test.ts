@@ -2,6 +2,7 @@ import { expect, test } from '@jest/globals'
 import { WhenExpression } from '@lvce-editor/virtual-dom-worker'
 import * as GetSearchFocusKey from '../src/parts/GetSearchFocusKey/GetSearchFocusKey.ts'
 import * as InputName from '../src/parts/InputName/InputName.ts'
+import * as SearchFocusKey from '../src/parts/SearchFocusKey/SearchFocusKey.ts'
 
 test('searchValue', () => {
   expect(GetSearchFocusKey.getSearchFocusKey(InputName.SearchValue)).toBe(WhenExpression.FocusSearchInput)
@@ -54,4 +55,8 @@ test('ignoreFiles', () => {
 test('other', () => {
   const key = ''
   expect(GetSearchFocusKey.getSearchFocusKey(key)).toBe(WhenExpression.Empty)
+})
+
+test('changedFiles', () => {
+  expect(GetSearchFocusKey.getSearchFocusKey(InputName.SearchOnlyChangedFiles)).toBe(SearchFocusKey.FocusSearchChangedFiles)
 })

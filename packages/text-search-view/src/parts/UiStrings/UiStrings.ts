@@ -48,6 +48,7 @@ export const ReplacedOneOccurrenceInOneFileNoValue = 'Replaced 1 occurrence acro
 export const ReplaceForHistory = 'Replace (⇅ for history)'
 export const Search = 'Search'
 export const SearchForHistory = 'Search (⇅ for history)'
+export const SearchOnlyChangedFiles = 'Search Only Changed Files (Source Control)'
 export const SearchOnlyOpenEditors = 'Search Only Open Editors'
 export const ToggleReplace = 'Toggle Replace'
 export const ToggleSearchDetails = 'Toggle Search Details'

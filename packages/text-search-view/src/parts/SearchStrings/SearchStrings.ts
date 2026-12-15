@@ -251,6 +251,10 @@ export const filesToExclude = (): string => {
   return I18nString.i18nString(UiStrings.FilesToExclude)
 }
 
+export const searchOnlyChangedFiles = (): string => {
+  return I18nString.i18nString(UiStrings.SearchOnlyChangedFiles)
+}
+
 export const searchOnlyOpenEditors = (): string => {
   return I18nString.i18nString(UiStrings.SearchOnlyOpenEditors)
 }

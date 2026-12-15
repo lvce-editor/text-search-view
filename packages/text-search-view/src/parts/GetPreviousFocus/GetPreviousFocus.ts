@@ -1,8 +1,11 @@
 import { WhenExpression } from '@lvce-editor/virtual-dom-worker'
 import { DetailsExpanded, ReplaceExpanded } from '../SearchFlags/SearchFlags.ts'
+import * as SearchFocusKey from '../SearchFocusKey/SearchFocusKey.ts'
 
 export const getPreviousFocus = (focus: number, flags: number): number => {
   switch (focus) {
+    case SearchFocusKey.FocusSearchChangedFiles:
+      return WhenExpression.FocusSearchIncludeInput
     case WhenExpression.FocusIgnoreFiles:
       return WhenExpression.FocusSearchExcludeInput
     case WhenExpression.FocusSearchExcludeInput:
@@ -17,7 +20,7 @@ export const getPreviousFocus = (focus: number, flags: number): number => {
       }
       return WhenExpression.FocusSearchInput
     case WhenExpression.FocusSearchOpenEditors:
-      return WhenExpression.FocusSearchIncludeInput
+      return SearchFocusKey.FocusSearchChangedFiles
     case WhenExpression.FocusSearchPreserveCase:
       return WhenExpression.FocusSearchRegex
     case WhenExpression.FocusSearchRegex:
