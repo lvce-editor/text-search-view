@@ -24,6 +24,13 @@ const getScrollBarThumbTopRule = (scrollBarY: number): string => {
 }`
 }
 
+// View uids can be fractional (for example Math.random()), so the class name
+// must be escaped to produce a valid selector.
+const getSearchSelector = (uid: number): string => {
+  const escapedUid = String(uid).replaceAll('.', '\\.')
+  return `.Search-${escapedUid}`
+}
+
 export const getCss = (
   uniqueIndents: readonly number[],
   uniqueIndentRights: readonly number[],
@@ -33,13 +40,14 @@ export const getCss = (
   messageHeight: number = 30,
   uid: number = 0,
 ): string => {
+  const searchSelector = getSearchSelector(uid)
   const rules = [
-    `.Search-${uid} .SearchHeader {
+    `${searchSelector} .SearchHeader {
   contain: strict;
   height: ${headerHeight}px;
 }
 
-.Search-${uid} .SearchHeaderDetails {
+${searchSelector} .SearchHeaderDetails {
   height: ${messageHeight}px;
 }
 

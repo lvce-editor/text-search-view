@@ -57,6 +57,13 @@ test('getCss - scopes search layout rules to the view uid', () => {
   expect(result.split('\n')).not.toContain('.SearchHeader {')
 })
 
+test('getCss - escapes fractional view uids in selectors', () => {
+  const result = getCss([], [], 0, 0, 167, 39, 0.5)
+  expect(result).toContain(String.raw`.Search-0\.5 .SearchHeader {`)
+  expect(result).toContain(String.raw`.Search-0\.5 .SearchHeaderDetails {`)
+  expect(result).not.toContain('.Search-0.5 ')
+})
+
 test('getCss - updates header and message geometry independently', () => {
   const before = getCss([], [], 0, 0, 61, 30, 42)
   const headerChanged = getCss([], [], 0, 0, 77, 30, 42)
