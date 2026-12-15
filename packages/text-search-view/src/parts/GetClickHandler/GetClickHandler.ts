@@ -4,6 +4,7 @@ import * as FocusSearchValue from '../FocusSearchValue/FocusSearchValue.ts'
 import * as InputName from '../InputName/InputName.ts'
 import * as Noop from '../Noop/Noop.ts'
 import * as ReplaceAll from '../ReplaceAll/ReplaceAll.ts'
+import * as ToggleChangedFiles from '../ToggleChangedFiles/ToggleChangedFiles.ts'
 import * as ToggleContextLines from '../ToggleContextLines/ToggleContextLines.ts'
 import * as ToggleDetailsExpanded from '../ToggleDetailsExpanded/ToggleDetailsExpanded.ts'
 import * as ToggleMatchCase from '../ToggleMatchCase/ToggleMatchCase.ts'
@@ -27,6 +28,8 @@ export const getClickHandler = (name: string): ClickHandler => {
       return ReplaceAll.replaceAll
     case InputName.ReplaceValue:
       return FocusReplaceValue.focusReplaceValue
+    case InputName.SearchOnlyChangedFiles:
+      return ToggleChangedFiles.toggleChangedFiles
     case InputName.SearchOnlyOpenEditors:
       return ToggleOpenEditors.toggleOpenEditors
     case InputName.SearchValue:

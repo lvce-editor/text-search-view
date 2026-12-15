@@ -1,8 +1,11 @@
 import { WhenExpression } from '@lvce-editor/virtual-dom-worker'
 import * as InputName from '../InputName/InputName.ts'
+import * as SearchFocusKey from '../SearchFocusKey/SearchFocusKey.ts'
 
 export const getFocusSelector = (focusKey: number): string => {
   switch (focusKey) {
+    case SearchFocusKey.FocusSearchChangedFiles:
+      return InputName.SearchOnlyChangedFiles
     case WhenExpression.FocusIgnoreFiles:
       return InputName.UseExcludeSettings
     case WhenExpression.FocusSearchExcludeInput:

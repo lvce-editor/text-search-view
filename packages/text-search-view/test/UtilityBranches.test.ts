@@ -101,7 +101,14 @@ test('getFileName preserves a bare file name', () => {
 
 test('input actions expose enabled flags', () => {
   expect(getInputActionsExclude(SearchFlags.UseIgnoreFiles).inside[0].flag).toBe(InputActionFlag.CheckBoxEnabled)
-  expect(getInputActionsInclude(SearchFlags.OpenEditors).inside[0].flag).toBe(InputActionFlag.CheckBoxEnabled)
+  expect(getInputActionsInclude(SearchFlags.ChangedFiles).inside.map(({ flag }) => flag)).toEqual([
+    InputActionFlag.CheckBoxEnabled,
+    InputActionFlag.CheckBoxDisabled,
+  ])
+  expect(getInputActionsInclude(SearchFlags.OpenEditors).inside.map(({ flag }) => flag)).toEqual([
+    InputActionFlag.CheckBoxDisabled,
+    InputActionFlag.CheckBoxEnabled,
+  ])
 
   const actions = getInputActionsInput(SearchFlags.MatchCase | SearchFlags.MatchWholeWord | SearchFlags.UseRegularExpression)
   expect(actions.inside.map(({ flag }) => flag)).toEqual([

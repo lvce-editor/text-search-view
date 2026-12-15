@@ -1,6 +1,7 @@
 import { expect, test } from '@jest/globals'
 import { WhenExpression } from '@lvce-editor/virtual-dom-worker'
 import * as GetFocusSelector from '../src/parts/GetFocusSelector/GetFocusSelector.ts'
+import * as SearchFocusKey from '../src/parts/SearchFocusKey/SearchFocusKey.ts'
 
 test('getFocusSelector - search input', () => {
   expect(GetFocusSelector.getFocusSelector(WhenExpression.FocusSearchInput)).toBe('SearchValue')
@@ -60,4 +61,8 @@ test('getFocusSelector - toggle replace', () => {
 
 test('getFocusSelector - search results', () => {
   expect(GetFocusSelector.getFocusSelector(WhenExpression.FocusSearchResults)).toBe('.Tree')
+})
+
+test('getFocusSelector - search changed files', () => {
+  expect(GetFocusSelector.getFocusSelector(SearchFocusKey.FocusSearchChangedFiles)).toBe('SearchOnlyChangedFiles')
 })

@@ -11,5 +11,8 @@
   },
   "devDependencies": {
     "@lvce-editor/test-with-playwright": "^22.40.2"
+  },
+  "dependencies": {
+    "@lvce-editor/api": "^9.58.0"
   }
 }
