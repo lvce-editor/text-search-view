@@ -35,11 +35,12 @@ export const getSearchHeaderTopVirtualDom = (
   isSearchEditor: boolean = false,
   contextLines: number = 1,
   contextLinesEnabled: boolean = false,
+  hasHistory: boolean = false,
 ): readonly VirtualDomNode[] => {
   const inputActions = GetInputActionsInput.getInputActionsInput(flags)
   const replaceActions = GetInputActionsReplace.getInputActionsReplace(flags, matchCount)
-  const searchPlaceholder = getSearchPlaceholder(focus)
-  const replacePlaceholder = getReplacePlaceholder(focus)
+  const searchPlaceholder = getSearchPlaceholder(focus, hasHistory)
+  const replacePlaceholder = getReplacePlaceholder(focus, hasHistory)
   const replaceExpanded = flags & SearchFlags.ReplaceExpanded
   const dom: VirtualDomNode[] = [
     headerNode,

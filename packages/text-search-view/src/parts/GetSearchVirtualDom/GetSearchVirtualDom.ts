@@ -31,6 +31,7 @@ export const getSearchVirtualDom = (
   workspaceUri?: string,
   showOpenInEditorLink: boolean = true,
   uid: number = 0,
+  hasHistory: boolean = false,
 ): readonly VirtualDomNode[] => {
   if (initial) {
     return []
@@ -56,6 +57,7 @@ export const getSearchVirtualDom = (
       contextLines,
       contextLinesEnabled,
       showOpenInEditorLink,
+      hasHistory,
     ),
     ...errorDom,
     ...noWorkspaceMessageDom,

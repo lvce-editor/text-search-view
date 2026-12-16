@@ -137,9 +137,19 @@ test('getNextFocus moves from the replace toggle to the search input', () => {
   expect(getNextFocus(WhenExpression.FocusToggleReplace, 0)).toBe(WhenExpression.FocusSearchInput)
 })
 
-test('history placeholders are used for their focused inputs', () => {
-  expect(getReplacePlaceholder(WhenExpression.FocusSearchReplaceInput)).toBe('Replace (⇅ for history)')
-  expect(getSearchPlaceholder(WhenExpression.FocusSearchInput)).toBe('Search (⇅ for history)')
+test('history placeholders are used for their focused inputs when there is history', () => {
+  expect(getReplacePlaceholder(WhenExpression.FocusSearchReplaceInput, true)).toBe('Replace (⇅ for history)')
+  expect(getSearchPlaceholder(WhenExpression.FocusSearchInput, true)).toBe('Search (⇅ for history)')
+})
+
+test('history placeholders are not used for focused inputs when there is no history', () => {
+  expect(getReplacePlaceholder(WhenExpression.FocusSearchReplaceInput, false)).toBe('Replace')
+  expect(getSearchPlaceholder(WhenExpression.FocusSearchInput, false)).toBe('Search')
+})
+
+test('history placeholders are not used for unfocused inputs', () => {
+  expect(getReplacePlaceholder(0, true)).toBe('Replace')
+  expect(getSearchPlaceholder(0, true)).toBe('Search')
 })
 
 test('getChildCount supports a plain result without optional children', () => {

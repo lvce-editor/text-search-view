@@ -26,6 +26,7 @@ export const getDom = (newState: SearchState): readonly VirtualDomNode[] => {
     newState.workspaceUri,
     newState.showOpenInEditorLink,
     newState.uid,
+    newState.history.length > 0,
   )
   return dom
 }
