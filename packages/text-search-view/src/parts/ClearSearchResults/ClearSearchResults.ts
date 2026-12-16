@@ -8,6 +8,7 @@ export const clearSearchResults = (state: SearchState): SearchState => {
   const headerHeight = oldHeaderHeight + SearchMessageHeight.Minimum - oldMessageHeight
   return {
     ...state,
+    fileCount: 0,
     focus: WhenExpression.FocusSearchInput,
     focusSource: InputSource.Script,
     headerHeight,
@@ -15,6 +16,8 @@ export const clearSearchResults = (state: SearchState): SearchState => {
     items: [],
     limitHit: false,
     limitHitWarning: '',
+    listItems: [],
+    matchCount: 0,
     maxLineY: 0,
     message: '',
     messageHeight: SearchMessageHeight.Minimum,
