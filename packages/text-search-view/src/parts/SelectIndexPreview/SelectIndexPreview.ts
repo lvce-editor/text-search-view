@@ -7,7 +7,12 @@ import * as GetSearchWorkspaceUri from '../GetSearchWorkspaceUri/GetSearchWorksp
 import * as InputSource from '../InputSource/InputSource.ts'
 import * as JoinWorkspaceUri from '../JoinWorkspaceUri/JoinWorkspaceUri.ts'
 
-export const selectIndexPreview = async (state: SearchState, searchResult: SearchResult, index: number): Promise<SearchState> => {
+export const selectIndexPreview = async (
+  state: SearchState,
+  searchResult: SearchResult,
+  index: number,
+  focusEditor: boolean = true,
+): Promise<SearchState> => {
   const { listItems } = state
   const fileIndex = GetFileIndex.getFileIndex(listItems, index)
   if (fileIndex === -1) {
@@ -17,7 +22,7 @@ export const selectIndexPreview = async (state: SearchState, searchResult: Searc
   const fileResult = listItems[fileIndex]
   const uri = JoinWorkspaceUri.joinWorkspaceUri(GetSearchWorkspaceUri.getSearchWorkspaceUri(state), fileResult.text)
   await RendererWorker.openUri2({
-    focus: true,
+    focus: focusEditor,
     selections: new Uint32Array([rowIndex, startColumnIndex, rowIndex, endColumnIndex]),
     uri,
   })
@@ -25,7 +30,7 @@ export const selectIndexPreview = async (state: SearchState, searchResult: Searc
     ...state,
     focus: WhenExpression.FocusSearchResults,
     focusSource: InputSource.Script,
-    listFocused: false,
+    listFocused: !focusEditor,
     listFocusedIndex: index,
   }
 }

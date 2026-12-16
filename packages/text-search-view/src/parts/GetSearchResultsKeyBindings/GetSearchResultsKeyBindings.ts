@@ -26,6 +26,11 @@ export const getSearchResultKeyBindings = (): readonly KeyBinding[] => {
       when: WhenExpression.FocusSearchResults,
     },
     {
+      command: 'Search.selectCurrent',
+      key: KeyCode.Enter,
+      when: WhenExpression.FocusSearchResults,
+    },
+    {
       command: 'Search.dismissItem',
       key: KeyCode.Delete,
       when: WhenExpression.FocusSearchResults,

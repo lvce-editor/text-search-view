@@ -83,6 +83,7 @@ import * as RestoreState from '../RestoreState/RestoreState.ts'
 import * as SaveState from '../SaveState/SaveState.ts'
 import * as SearchFocus from '../SearchFocus/SearchFocus.ts'
 import * as WrapCommand from '../SearchViewStates/SearchViewStates.ts'
+import { selectCurrent } from '../SelectCurrent/SelectCurrent.ts'
 import * as SelectIndex from '../SelectIndex/SelectIndex.ts'
 import * as SetComponentState from '../SetComponentState/SetComponentState.ts'
 import { setLimit } from '../SetLimit/SetLimit.ts'
@@ -201,6 +202,7 @@ export const commandMap = {
   'TextSearch.rerender': Rerender.rerender,
   'TextSearch.restoreState': RestoreState.restoreState,
   'TextSearch.saveState': WrapCommand.wrapGetter(SaveState.saveState),
+  'TextSearch.selectCurrent': WrapCommand.wrapCommand(selectCurrent),
   'TextSearch.selectIndex': WrapCommand.wrapCommand(SelectIndex.selectIndex),
 
   'TextSearch.setComponentState': SetComponentState.setComponentState,
