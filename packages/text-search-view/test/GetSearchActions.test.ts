@@ -34,7 +34,7 @@ test('getSearchActions - should return array of search actions', () => {
     },
     {
       command: '',
-      enabled: true,
+      enabled: false,
       icon: 'ListFlat',
       id: 'ViewAsTree',
       label: 'View as Tree',
@@ -60,9 +60,44 @@ test('getSearchActions - enables actions for a search pattern and results', () =
   expect(getActions(state).map(({ enabled }) => enabled)).toEqual([true, true, true, true, true])
 })
 
+test('getSearchActions - disables the view toggle without a search pattern or results in list mode', () => {
+  const state = {
+    ...createDefaultState(),
+    items: [],
+    value: '',
+  }
+  expect(getActions(state)[3]).toEqual({
+    command: '',
+    enabled: false,
+    icon: 'ListFlat',
+    id: 'ViewAsTree',
+    label: 'View as Tree',
+    type: 1,
+  })
+})
+
+test('getSearchActions - disables the view toggle without results in tree mode', () => {
+  const state = {
+    ...createDefaultState(),
+    items: [],
+    value: 'test',
+    viewMode: ViewMode.Tree,
+  }
+  expect(getActions(state)[3]).toEqual({
+    command: '',
+    enabled: false,
+    icon: 'ListTree',
+    id: 'ViewAsList',
+    label: 'View as List',
+    type: 1,
+  })
+})
+
 test('getSearchActions - returns the action to switch back to a list in tree mode', () => {
   const state = {
     ...createDefaultState(),
+    items: [{ end: 0, lineNumber: 0, start: 0, text: 'file.txt', type: 1 }],
+    value: 'test',
     viewMode: ViewMode.Tree,
   }
   expect(getActions(state)[3]).toEqual({
@@ -71,6 +106,22 @@ test('getSearchActions - returns the action to switch back to a list in tree mod
     icon: 'ListTree',
     id: 'ViewAsList',
     label: 'View as List',
+    type: 1,
+  })
+})
+
+test('getSearchActions - enables the view toggle in list mode when there are results', () => {
+  const state = {
+    ...createDefaultState(),
+    items: [{ end: 0, lineNumber: 0, start: 0, text: 'file.txt', type: 1 }],
+    value: 'test',
+  }
+  expect(getActions(state)[3]).toEqual({
+    command: '',
+    enabled: true,
+    icon: 'ListFlat',
+    id: 'ViewAsTree',
+    label: 'View as Tree',
     type: 1,
   })
 })

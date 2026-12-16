@@ -15,7 +15,7 @@ export const getActions = (state: SearchState): readonly Action[] => {
     viewMode === ViewMode.Tree
       ? {
           command: '',
-          enabled: true,
+          enabled: hasSearchResults,
           icon: MaskIcon.ListTree,
           id: InputName.ViewAsList,
           label: SearchStrings.viewAsList(),
@@ -23,7 +23,7 @@ export const getActions = (state: SearchState): readonly Action[] => {
         }
       : {
           command: '',
-          enabled: true,
+          enabled: hasSearchResults,
           icon: MaskIcon.ListFlat,
           id: InputName.ViewAsTree,
           label: SearchStrings.viewAsTree(),

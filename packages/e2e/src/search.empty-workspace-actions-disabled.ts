@@ -16,7 +16,7 @@ export const test: Test = async ({ expect, Locator, SideBar, Workspace }) => {
   const clearAllAction = actions.locator('[name="ClearAll"]')
   await expect(clearAllAction).toHaveAttribute('disabled', '')
   const viewAsTreeAction = actions.locator('[name="ViewAsTree"]')
-  await expect(viewAsTreeAction).toHaveAttribute('disabled', null)
+  await expect(viewAsTreeAction).toHaveAttribute('disabled', '')
   const collapseAllAction = actions.locator('[name="CollapseAll"]')
   await expect(collapseAllAction).toHaveAttribute('disabled', '')
   const openSearchEditorAction = actions.locator('[name="OpenSearchEditor"]')
