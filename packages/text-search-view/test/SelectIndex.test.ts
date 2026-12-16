@@ -100,6 +100,45 @@ test('getFileIndex - finds closest file above match', async () => {
   ])
 })
 
+test('selectIndex - opens the clicked match when several matches share a line', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Main.openUri': () => undefined,
+  })
+
+  const state: SearchState = {
+    ...CreateDefaultState.createDefaultState(),
+    items: [
+      { end: 0, lineNumber: 0, start: 0, text: 'extension.json', type: TextSearchResultType.File },
+      {
+        end: 8,
+        endColumnIndex: 8,
+        lineNumber: 19,
+        rowIndex: 19,
+        start: 4,
+        startColumnIndex: 4,
+        text: '',
+        type: TextSearchResultType.Match,
+      },
+      {
+        end: 24,
+        endColumnIndex: 24,
+        lineNumber: 19,
+        rowIndex: 19,
+        start: 20,
+        startColumnIndex: 20,
+        text: '',
+        type: TextSearchResultType.Match,
+      },
+    ],
+    workspaceUri: 'file:///test',
+  }
+
+  await SelectIndex.selectIndex({ ...state, listItems: state.items }, 2) // Select the second match on the same line
+  expect(mockRpc.invocations).toEqual([
+    ['Main.openUri', { focus: true, selections: new Uint32Array([19, 20, 19, 24]), uri: 'file:///test/extension.json' }],
+  ])
+})
+
 test('getFileIndex - returns -1 when no file found', async () => {
   using mockRpc = RendererWorker.registerMockRpc({})
 
