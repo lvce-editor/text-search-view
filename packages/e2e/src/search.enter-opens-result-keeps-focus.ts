@@ -21,8 +21,8 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Search,
   // assert
   const secondRow = Locator('.EditorRow').nth(1)
   await expect(secondRow).toHaveText('needle here')
-  const editorInput = Locator('.EditorInput')
-  await expect(editorInput).toHaveCount(1)
-  await expect(editorInput).not.toBeFocused()
+  // focus must not move into the editor (opening via click focuses `.EditorInput textarea`)
+  const app = Locator('.App')
+  await expect(app).toBeFocused()
   await expect(match).toHaveClass('TreeItemActive')
 }

@@ -18,6 +18,6 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar,
   // assert
   const secondRow = Locator('.EditorRow').nth(1)
   await expect(secondRow).toHaveText('needle here')
-  const editorInput = Locator('.EditorInput')
+  const editorInput = Locator('.EditorInput textarea')
   await expect(editorInput).toBeFocused()
 }
