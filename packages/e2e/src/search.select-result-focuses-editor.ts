@@ -1,8 +1,9 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'search.zz-diag-command'
+export const name = 'search.select-result-focuses-editor'
 
-export const test: Test = async ({ Command, expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
+export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar, Workspace }) => {
+  // arrange
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.txt`, 'first line\nneedle here')
   await Workspace.setUri(tmpDir)
@@ -10,8 +11,13 @@ export const test: Test = async ({ Command, expect, FileSystem, Locator, Search,
   await Search.setValue('needle')
   const message = Locator('.Search').locator('[role="status"]')
   await expect(message).toHaveText('1 result in 1 file')
-  await Search.focusIndex(1)
-  await Command.execute('Search.selectCurrent')
+
+  // act
+  await Search.selectIndex(1)
+
+  // assert
   const secondRow = Locator('.EditorRow').nth(1)
   await expect(secondRow).toHaveText('needle here')
+  const editorInput = Locator('.EditorInput')
+  await expect(editorInput).toBeFocused()
 }
