@@ -18,6 +18,7 @@ export const getSearchHeaderVirtualDom = (
   contextLines: number = 1,
   contextLinesEnabled: boolean = false,
   showOpenInEditorLink: boolean = true,
+  hasHistory: boolean = false,
 ): readonly VirtualDomNode[] => {
   const warningDom = getSearchHeaderLimitHitVirtualDom(limitHitWarning)
   const parentNode: VirtualDomNode = {
@@ -37,6 +38,7 @@ export const getSearchHeaderVirtualDom = (
       isSearchEditor,
       contextLines,
       contextLinesEnabled,
+      hasHistory,
     ),
     ...GetSearchHeaderDetailsVirtualDom.getSearchHeaderDetailsVirtualDom(flags, message, matchCount, showOpenInEditorLink),
     ...warningDom,

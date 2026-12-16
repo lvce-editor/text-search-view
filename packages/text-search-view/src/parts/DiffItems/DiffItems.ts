@@ -7,6 +7,7 @@ export const isEqual = (oldState: SearchState, newState: SearchState): boolean =
     oldState.deltaY === newState.deltaY &&
     oldState.flags === newState.flags &&
     oldState.focus === newState.focus &&
+    oldState.history.length > 0 === newState.history.length > 0 &&
     oldState.icons === newState.icons &&
     oldState.items === newState.items &&
     oldState.isSearchEditor === newState.isSearchEditor &&
