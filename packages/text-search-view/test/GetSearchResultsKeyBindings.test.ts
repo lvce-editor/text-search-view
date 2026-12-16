@@ -15,3 +15,11 @@ test('getSearchResultKeyBindings includes collapse and expand bindings', () => {
     when: WhenExpression.FocusSearchResults,
   })
 })
+
+test('getSearchResultKeyBindings opens the focused result on enter', () => {
+  expect(getSearchResultKeyBindings()).toContainEqual({
+    command: 'Search.selectCurrent',
+    key: KeyCode.Enter,
+    when: WhenExpression.FocusSearchResults,
+  })
+})
