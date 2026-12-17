@@ -7,7 +7,7 @@ import { getTextSearchResultCounts } from '../GetTextSearchResultCounts/GetTextS
 import * as SearchFlags from '../SearchFlags/SearchFlags.ts'
 import { getStatusMessage } from '../SearchStatusMessage/SearchStatusMessage.ts'
 import * as SearchStrings from '../SearchStrings/SearchStrings.ts'
-import { get, set } from '../SearchViewStates/SearchViewStates.ts'
+import { get, getIfExists, set } from '../SearchViewStates/SearchViewStates.ts'
 import * as TextSearch from '../TextSearch/TextSearch.ts'
 
 const getSearchId = (): string => {
@@ -76,7 +76,7 @@ export const handleUpdatePullBased = async (state: SearchState, update: Partial<
     uid,
   )
 
-  const latest = get(uid)
+  const latest = getIfExists(uid)
   if (!latest || latest.newState.searchId !== searchId) {
     return state
   }

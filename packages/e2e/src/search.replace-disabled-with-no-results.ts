@@ -17,6 +17,7 @@ export const test: Test = async ({ expect, FileSystem, Locator, Search, SideBar,
   const message = viewletSearch.locator('[role="status"]')
   await expect(message).toHaveText('No results found')
   await Search.setReplaceValue('d')
+  await expect(message).toHaveText('No results found')
   // TODO
   // await expect(viewletSearch.locator('[name="ReplaceAll"]')).toHaveAttribute('disabled', '')
 }

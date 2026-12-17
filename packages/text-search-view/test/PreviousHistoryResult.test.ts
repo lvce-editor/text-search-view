@@ -1,10 +1,14 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { RendererWorker, TextMeasurementWorker, TextSearchWorker } from '@lvce-editor/rpc-registry'
 import type { SearchState } from '../src/parts/SearchState/SearchState.ts'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as InputSource from '../src/parts/InputSource/InputSource.ts'
 import { previousHistoryResult } from '../src/parts/PreviousHistoryResult/PreviousHistoryResult.ts'
 import * as SearchViewStates from '../src/parts/SearchViewStates/SearchViewStates.ts'
+
+beforeEach(() => {
+  SearchViewStates.clear()
+})
 
 const createState = (history: readonly string[], historyIndex: number, value: string, uid = 0): SearchState => ({
   ...CreateDefaultState.createDefaultState(),

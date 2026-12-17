@@ -1,4 +1,4 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { IconThemeWorker, RendererWorker, TextMeasurementWorker, TextSearchWorker } from '@lvce-editor/rpc-registry'
 import type { SearchResult } from '../src/parts/SearchResult/SearchResult.ts'
 import type { TextSearchOptions } from '../src/parts/TextSearchOptions/TextSearchOptions.ts'
@@ -6,6 +6,10 @@ import { commandMap } from '../src/parts/CommandMap/CommandMap.ts'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as SearchFlags from '../src/parts/SearchFlags/SearchFlags.ts'
 import * as SearchViewStates from '../src/parts/SearchViewStates/SearchViewStates.ts'
+
+beforeEach(() => {
+  SearchViewStates.clear()
+})
 
 test('keeps the search input cleared when an earlier resize completes', async () => {
   const { promise: measurement, resolve: resolveMeasurement } = Promise.withResolvers<number>()

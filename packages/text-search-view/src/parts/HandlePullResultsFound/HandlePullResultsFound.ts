@@ -17,7 +17,7 @@ export const handlePullResultsFound = async (
   newResults: readonly SearchResult[],
 ): Promise<SearchState> => {
   const { uid } = state
-  const current = SearchViewStates.get(uid)
+  const current = SearchViewStates.getIfExists(uid)
   if (!current || current.newState.searchId !== resultSearchId) {
     return state
   }
@@ -41,7 +41,7 @@ export const handlePullResultsFound = async (
   const visible = listItems.slice(0, maxLineY)
   const { icons, newFileIconCache } = await GetFileIcons.getFileIcons(visible, fileIconCache)
 
-  const latest = SearchViewStates.get(uid)
+  const latest = SearchViewStates.getIfExists(uid)
   if (!latest || latest.newState.searchId !== resultSearchId) {
     return state
   }

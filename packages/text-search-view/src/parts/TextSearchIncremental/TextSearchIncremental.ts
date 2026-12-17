@@ -22,7 +22,7 @@ export const textSearchIncremental = async (
     const listHeight = height - headerHeight
     const numberOfVisible = GetNumberOfVisibleItems.getNumberOfVisibleItems(listHeight, itemHeight)
     const visible = await TextSearchWorker.getIncrementalResults(searchId, minLineY, minLineY + numberOfVisible)
-    const latest2 = SearchViewStates.get(uid)
+    const latest2 = SearchViewStates.getIfExists(uid)
     if (!latest2 || latest2.newState.searchId !== searchId) {
       return
     }

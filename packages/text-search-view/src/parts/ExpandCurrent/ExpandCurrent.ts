@@ -1,3 +1,4 @@
+import type { SearchResult } from '../SearchResult/SearchResult.ts'
 import type { SearchState } from '../SearchState/SearchState.ts'
 import * as ApplyCollapsedPaths from '../ApplyCollapsedPaths/ApplyCollapsedPaths.ts'
 import * as TextSearchResultType from '../TextSearchResultType/TextSearchResultType.ts'
@@ -8,7 +9,8 @@ export const expandCurrent = async (state: SearchState): Promise<SearchState> =>
   if (actualIndex === -1) {
     return state
   }
-  const item = listItems[actualIndex]
+  // The index can be stale or come from the renderer, so the lookup can miss.
+  const item = listItems[actualIndex] as SearchResult | undefined
   if (!item || item.type !== TextSearchResultType.File) {
     return state
   }

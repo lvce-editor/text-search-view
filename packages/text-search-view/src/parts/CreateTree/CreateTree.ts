@@ -4,7 +4,7 @@ import * as Path from '../Path/Path.ts'
 import * as TextSearchResultType from '../TextSearchResultType/TextSearchResultType.ts'
 
 export const createParentFolderTree = (items: readonly SearchResult[]): Tree => {
-  const tree: Record<string, SearchResult[]> = Object.create(null)
+  const tree: Record<string, SearchResult[] | undefined> = Object.create(null)
   for (const item of items) {
     const { text, type } = item
     if (type !== TextSearchResultType.File) continue

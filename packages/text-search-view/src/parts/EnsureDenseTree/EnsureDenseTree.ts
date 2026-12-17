@@ -4,7 +4,7 @@ import * as Path from '../Path/Path.ts'
 import * as TextSearchResultType from '../TextSearchResultType/TextSearchResultType.ts'
 
 // eslint-disable-next-line @typescript-eslint/prefer-readonly-parameter-types
-const addFolder = (tree: Record<string, SearchResult[]>, path: string): void => {
+const addFolder = (tree: Record<string, SearchResult[] | undefined>, path: string): void => {
   const parentPath = Path.dirname2(path)
   const name = Path.basename2(path)
   tree[parentPath] ||= []
@@ -19,7 +19,7 @@ const addFolder = (tree: Record<string, SearchResult[]>, path: string): void => 
 }
 
 export const createFullParentFolderTree = (folders: readonly string[]): Tree => {
-  const denseTree: Record<string, SearchResult[]> = Object.create(null)
+  const denseTree: Record<string, SearchResult[] | undefined> = Object.create(null)
   const seenFolders = new Set<string>()
   for (const path of folders) {
     let currentPath = path

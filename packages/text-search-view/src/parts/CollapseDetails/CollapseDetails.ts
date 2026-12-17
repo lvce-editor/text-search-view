@@ -33,6 +33,7 @@ export const collapseDetails = async (state: SearchState): Promise<SearchState> 
     showOpenInEditorLink && matchCount > 0,
   )
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- headerHeight/messageHeight are derived from this snapshot; wrapCommand drops results from older generations
     ...state,
     flags: newFlags,
     focus: WhenExpression.FocusSearchInput,

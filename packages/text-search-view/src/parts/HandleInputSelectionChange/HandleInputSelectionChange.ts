@@ -8,7 +8,8 @@ export const handleInputSelectionChange = async (
   selectionEnd: number,
 ): Promise<SearchState> => {
   const { selections } = state
-  const old = selections[name as keyof SelectionState]
+  // The input name comes from the renderer and may not have a tracked selection.
+  const old = selections[name as keyof SelectionState] as SelectionState[keyof SelectionState] | undefined
   if (!old) {
     return state
   }

@@ -1,4 +1,4 @@
-import { expect, jest, test } from '@jest/globals'
+import { beforeEach, expect, jest, test } from '@jest/globals'
 import { WhenExpression } from '@lvce-editor/constants'
 import { createMockRpc } from '@lvce-editor/rpc'
 import { RendererProcess } from '@lvce-editor/rpc-registry'
@@ -10,13 +10,15 @@ import * as Render2 from '../src/parts/Render2/Render2.ts'
 import * as SearchFlags from '../src/parts/SearchFlags/SearchFlags.ts'
 import * as SearchViewStates from '../src/parts/SearchViewStates/SearchViewStates.ts'
 
-// Setup a state in SearchViewStates
-const uid = 123
-const oldState = { ...CreateDefaultState.createDefaultState(), height: 100, uid, width: 100 }
-const newState = { ...oldState, value: 'new value' }
-SearchViewStates.set(uid, oldState, newState)
+beforeEach(() => {
+  SearchViewStates.clear()
+})
 
 test('render2 returns correct commands for RenderValue diff', () => {
+  const uid = 123
+  const oldState = { ...CreateDefaultState.createDefaultState(), height: 100, uid, width: 100 }
+  const newState = { ...oldState, value: 'new value' }
+  SearchViewStates.set(uid, oldState, newState)
   const diffResult = [DiffType.RenderValue]
   const result = Render2.render2(uid, diffResult)
   expect(result).toEqual([['Viewlet.setValueByName', uid, 'SearchValue', 'new value']])

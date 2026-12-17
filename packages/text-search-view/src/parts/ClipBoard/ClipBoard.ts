@@ -5,5 +5,5 @@ export const writeText = async (text: string): Promise<void> => {
 }
 
 export const readText = async (): Promise<string> => {
-  return await ClipBoardWorker.readText()
+  return ClipBoardWorker.readText()
 }
