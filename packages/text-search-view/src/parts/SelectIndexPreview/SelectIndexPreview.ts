@@ -27,6 +27,7 @@ export const selectIndexPreview = async (
     uri,
   })
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- listFocusedIndex refers to this snapshot; wrapCommand drops results from older generations
     ...state,
     focus: WhenExpression.FocusSearchResults,
     focusSource: InputSource.Script,

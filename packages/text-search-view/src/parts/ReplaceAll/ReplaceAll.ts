@@ -92,6 +92,7 @@ const replaceAllInFocusedFile = async (state: SearchState, fileIndex: number): P
   const scrollBarHeight = ScrollBarFunctions.getScrollBarSize(listHeight, contentHeight, minimumSliderSize)
   const finalDeltaY = Math.max(contentHeight - listHeight, 0)
   const updatedState = {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- items and layout are derived from this snapshot; the caller writes the result for its own generation
     ...state,
     deltaY: newDeltaY,
     fileCount: newFileCount,
@@ -137,6 +138,7 @@ const replaceAllConfirmed = async (state: SearchState, fileIndex: number): Promi
   const message = GetReplacedMessage.getReplacedMessage(fileCount, matchCount, replacement)
   const { headerHeight, messageHeight } = await GetSearchMessageLayout.getSearchMessageLayout(state, message)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- result belongs to the replacement generation registered by replaceAllWithProgress
     ...state,
     headerHeight,
     items: [],
@@ -181,7 +183,7 @@ export const replaceAllWithProgress = async (context: AsyncCommandContext<Search
   if (matchCount > 0) {
     await RendererWorker.invoke('Viewlet.requestRender', uid)
   }
-  const currentBeforeReplacement = SearchViewStates.get(uid)
+  const currentBeforeReplacement = SearchViewStates.getIfExists(uid)
   let replacementState = context.getState()
   if (currentBeforeReplacement && currentBeforeReplacement.newState.searchId !== replacementSearchId) {
     if (currentBeforeReplacement.newState.searchId !== activeSearchId) {

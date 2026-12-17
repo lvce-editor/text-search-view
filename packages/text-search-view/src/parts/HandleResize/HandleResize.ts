@@ -49,6 +49,7 @@ export const handleResize = async (state: SearchState, x: number, y: number, wid
   const { icons, newFileIconCache } = await GetFileIcons.getFileIcons(visibleItems, fileIconCache)
   const scrollBarY = finalDeltaY === 0 ? 0 : ScrollBarFunctions.getScrollBarY(newDeltaY, finalDeltaY, listHeight, scrollBarHeight)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- layout is derived from this snapshot; handleResize runs via wrapSerialCommand
     ...state,
     deltaY: newDeltaY,
     fileIconCache: newFileIconCache,

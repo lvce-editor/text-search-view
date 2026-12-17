@@ -1,9 +1,13 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { getComponentDom } from '../src/parts/GetComponentDom/GetComponentDom.ts'
 import { getComponentState } from '../src/parts/GetComponentState/GetComponentState.ts'
 import * as SearchViewStates from '../src/parts/SearchViewStates/SearchViewStates.ts'
 import { setComponentState } from '../src/parts/SetComponentState/SetComponentState.ts'
+
+beforeEach(() => {
+  SearchViewStates.clear()
+})
 
 test('gets and sets the live component state', async () => {
   const uid = 101

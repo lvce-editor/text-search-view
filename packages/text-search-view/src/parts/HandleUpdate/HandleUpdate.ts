@@ -17,7 +17,7 @@ export const handleUpdate = async (state: SearchState, update: Partial<SearchSta
     const { flags, value, workspaceUri } = partialNewState
     if (IsEmptyString.isEmptyString(value)) {
       const newState = handleUpdateEmpty(state, update)
-      const current = SearchViewStates.get(newState.uid)
+      const current = SearchViewStates.getIfExists(newState.uid)
       if (current) {
         SearchViewStates.set(newState.uid, current.oldState, newState)
       }

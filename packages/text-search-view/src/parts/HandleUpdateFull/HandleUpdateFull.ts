@@ -57,7 +57,7 @@ export const handleUpdateFull = async (state: SearchState, update: Partial<Searc
   const isFileSearch = scheme === '' || scheme === 'file'
   const shouldUsePullBasedSearch = usePullBasedSearch && isFileSearch
   const searchId = crypto.randomUUID()
-  const current = SearchViewStates.get(uid)
+  const current = SearchViewStates.getIfExists(uid)
   const oldState = current ? current.oldState : state
   SearchViewStates.set(uid, oldState, { ...partialNewState, searchId })
   const { limitHit, results } = await TextSearch.textSearch(

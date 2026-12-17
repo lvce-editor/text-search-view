@@ -18,5 +18,5 @@ test.each([
 })
 
 test('rejects a relative path instead of storing it as a URI', () => {
-  expect(() => normalizeWorkspaceUri('relative/project')).toThrow()
+  expect(() => normalizeWorkspaceUri('relative/project')).toThrow('Invalid URL')
 })

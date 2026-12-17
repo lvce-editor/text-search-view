@@ -7,6 +7,7 @@ export const updateVisibleFileIcons = async (state: SearchState, fileIconCache?:
   const visibleItems = listItems.slice(minLineY, maxLineY)
   const { icons, newFileIconCache } = await GetFileIcons.getFileIcons(visibleItems, fileIconCache ?? currentFileIconCache)
   return {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- icons are computed for the visible range of this snapshot
     ...state,
     fileIconCache: newFileIconCache,
     icons,

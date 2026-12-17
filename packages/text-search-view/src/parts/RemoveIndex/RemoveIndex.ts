@@ -61,6 +61,7 @@ export const removeIndex = async (state: SearchState, index: number): Promise<Se
   const scrollBarHeight = ScrollBarFunctions.getScrollBarSize(listHeight, contentHeight, minimumSliderSize)
   const finalDeltaY = Math.max(contentHeight - listHeight, 0)
   const updatedState = {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- items and layout are derived from this snapshot; wrapCommand drops results from older generations
     ...state,
     deltaY: newDeltaY,
     fileCount: newFileCount,

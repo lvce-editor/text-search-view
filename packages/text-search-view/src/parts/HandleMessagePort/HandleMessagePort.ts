@@ -32,6 +32,7 @@ export const handleMessagePort = async (
     const result = execute()
     if (commandsRenderedWhilePending.has(command)) {
       await Promise.race([result, waitForTimeout()])
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- pending is reset by execute() while the race is awaited
       if (pending) {
         await RendererWorker.invoke('Viewlet.requestRender', uid)
       }

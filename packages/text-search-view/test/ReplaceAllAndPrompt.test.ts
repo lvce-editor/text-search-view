@@ -46,6 +46,6 @@ test('replaceAllAndPrompt - validates input parameters', async () => {
   using mockRpc = RendererWorker.registerMockRpc({})
 
   // @ts-expect-error -- A numeric root URI exercises the runtime validation.
-  await expect(ReplaceAllAndPrompt.replaceAllAndPrompt(123, [], 'replacement', 5, 2)).rejects.toThrow()
+  await expect(ReplaceAllAndPrompt.replaceAllAndPrompt(123, [], 'replacement', 5, 2)).rejects.toThrow('expected value to be of type string')
   expect(mockRpc.invocations).toEqual([])
 })
