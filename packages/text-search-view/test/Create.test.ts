@@ -9,7 +9,7 @@ test('create', () => {
     ...CreateDefaultState.createDefaultState(),
   }
   expect(state).toBeDefined()
-  expect(state.defaultExcludes).toEqual(['.git', 'node_modules'])
+  expect(state.defaultExcludes).toStrictEqual(['.git', 'node_modules'])
   expect(state.excludeValue).toBe('')
   expect(state.flags).toBe(SearchFlags.UseIgnoreFiles)
   expect(state.contextLines).toBe(1)

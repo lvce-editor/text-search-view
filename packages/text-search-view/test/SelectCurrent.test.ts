@@ -30,7 +30,9 @@ test('selectCurrent - opens focused match without moving focus away from the sea
 
   const result = await selectCurrent(state)
 
-  expect(mockRpc.invocations).toEqual([['Main.openUri', { focus: false, selections: new Uint32Array([3, 3, 3, 7]), uri: 'file:///test/file1.ts' }]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Main.openUri', { focus: false, selections: new Uint32Array([3, 3, 3, 7]), uri: 'file:///test/file1.ts' }],
+  ])
   expect(result.focus).toBe(WhenExpression.FocusSearchResults)
   expect(result.listFocused).toBe(true)
   expect(result.listFocusedIndex).toBe(2)
@@ -52,7 +54,9 @@ test('selectCurrent - prefers focusedIndex over listFocusedIndex', async () => {
 
   const result = await selectCurrent(state)
 
-  expect(mockRpc.invocations).toEqual([['Main.openUri', { focus: false, selections: new Uint32Array([1, 1, 1, 5]), uri: 'file:///test/file1.ts' }]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Main.openUri', { focus: false, selections: new Uint32Array([1, 1, 1, 5]), uri: 'file:///test/file1.ts' }],
+  ])
   expect(result.listFocusedIndex).toBe(1)
 })
 
@@ -75,11 +79,11 @@ test('selectCurrent - toggles a focused file', async () => {
 
   const result = await selectCurrent(state)
 
-  expect(result.collapsedPaths).toEqual(['file1.ts'])
+  expect(result.collapsedPaths).toStrictEqual(['file1.ts'])
   expect(result.listFocused).toBe(true)
   expect(result.listFocusedIndex).toBe(0)
-  expect(rendererMockRpc.invocations).toEqual([])
-  expect(iconThemeMockRpc.invocations).toEqual([['IconTheme.getIcons', [{ name: 'file1.ts', type: 1 }]]])
+  expect(rendererMockRpc.invocations).toStrictEqual([])
+  expect(iconThemeMockRpc.invocations).toStrictEqual([['IconTheme.getIcons', [{ name: 'file1.ts', type: 1 }]]])
 })
 
 test('selectCurrent - does nothing without a focused item', async () => {
@@ -93,7 +97,7 @@ test('selectCurrent - does nothing without a focused item', async () => {
   }
 
   expect(await selectCurrent(state)).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('selectCurrent - does nothing when the focused index is out of range', async () => {
@@ -106,5 +110,5 @@ test('selectCurrent - does nothing when the focused index is out of range', asyn
   }
 
   expect(await selectCurrent(state)).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

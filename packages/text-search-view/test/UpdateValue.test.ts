@@ -16,7 +16,7 @@ test('updateValue - updates SearchValue', () => {
 
   expect(result.value).toBe('new value')
   expect(result.inputSource).toBe(InputSource.Script)
-  expect(result.selections.SearchValue).toEqual({
+  expect(result.selections.SearchValue).toStrictEqual({
     end: 9,
     start: 9,
   })
@@ -33,7 +33,7 @@ test('updateValue - updates ReplaceValue', () => {
 
   expect(result.replacement).toBe('new replacement')
   expect(result.inputSource).toBe(InputSource.Script)
-  expect(result.selections.ReplaceValue).toEqual({
+  expect(result.selections.ReplaceValue).toStrictEqual({
     end: 15,
     start: 15,
   })
@@ -50,7 +50,7 @@ test('updateValue - updates FilesToInclude', () => {
 
   expect(result.includeValue).toBe('*.js,*.ts')
   expect(result.inputSource).toBe(InputSource.Script)
-  expect(result.selections.FilesToInclude).toEqual({
+  expect(result.selections.FilesToInclude).toStrictEqual({
     end: 9,
     start: 9,
   })
@@ -67,7 +67,7 @@ test('updateValue - updates FilesToExclude', () => {
 
   expect(result.excludeValue).toBe('node_modules,dist')
   expect(result.inputSource).toBe(InputSource.Script)
-  expect(result.selections.FilesToExclude).toEqual({
+  expect(result.selections.FilesToExclude).toStrictEqual({
     end: 17,
     start: 17,
   })
@@ -100,7 +100,7 @@ test('updateValue - updates selection when cursor is not at end', () => {
 
   const result = updateValue(state, InputName.SearchValue, 'new value')
 
-  expect(result.selections.SearchValue).toEqual({
+  expect(result.selections.SearchValue).toStrictEqual({
     end: 9,
     start: 9,
   })
@@ -121,7 +121,7 @@ test('updateValue - does not update selection when cursor is already at end', ()
 
   const result = updateValue(state, InputName.SearchValue, 'test')
 
-  expect(result.selections.SearchValue).toEqual({
+  expect(result.selections.SearchValue).toStrictEqual({
     end: 4,
     start: 4,
   })
@@ -156,7 +156,7 @@ test('updateValue - handles empty string', () => {
   const result = updateValue(state, InputName.SearchValue, '')
 
   expect(result.value).toBe('')
-  expect(result.selections.SearchValue).toEqual({
+  expect(result.selections.SearchValue).toStrictEqual({
     end: 0,
     start: 0,
   })

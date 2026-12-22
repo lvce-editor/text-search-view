@@ -35,14 +35,14 @@ test('GetFileIcons', async () => {
 
   const result = await GetFileIcons.getFileIcons(mockFiles, {})
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     icons: ['file-icon', '', 'css-icon'],
     newFileIconCache: {
       'file1.txt': 'file-icon',
       'file3.css': 'css-icon',
     },
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'IconTheme.getIcons',
       [

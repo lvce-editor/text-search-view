@@ -22,11 +22,11 @@ test('handleActionClick dispatches every action and preserves unknown actions', 
   expect(await handleActionClick(state, InputName.OpenSearchEditor)).toBe(state)
   const refreshedState = await handleActionClick(state, InputName.Refresh)
   expect(refreshedState.loaded).toBe(true)
-  expect(refreshedState.defaultExcludes).toEqual(['**/dist'])
+  expect(refreshedState.defaultExcludes).toStrictEqual(['**/dist'])
   expect(await handleActionClick(state, InputName.ViewAsTree)).toBe(state)
   expect(await handleActionClick(state, InputName.ViewAsList)).toBe(state)
   expect(await handleActionClick(state, 'Unknown')).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Main.openUri', expect.objectContaining({ focus: true, uri: expect.any(String), value: '' })],
     ['Preferences.get', 'search.exclude'],
     ['Preferences.get', 'Search.refineResultsWhileTyping'],

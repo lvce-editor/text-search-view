@@ -15,7 +15,7 @@ test('handleInputCut - returns same state when name is not a selection key', asy
 
   const result = await HandleInputCut.handleInputCut(state, 'InvalidKey')
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleInputCut - cuts text from SearchValue', async () => {
@@ -39,7 +39,7 @@ test('handleInputCut - cuts text from SearchValue', async () => {
   expect(result.value).toBe('hello ')
   expect(result.selections.SearchValue.start).toBe(6)
   expect(result.selections.SearchValue.end).toBe(6)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'world']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'world']])
 })
 
 test('handleInputCut - cuts text from ReplaceValue', async () => {
@@ -63,7 +63,7 @@ test('handleInputCut - cuts text from ReplaceValue', async () => {
   expect(result.replacement).toBe(' text')
   expect(result.selections.ReplaceValue.start).toBe(5)
   expect(result.selections.ReplaceValue.end).toBe(5)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'replace']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'replace']])
 })
 
 test('handleInputCut - cuts text from FilesToInclude', async () => {
@@ -87,7 +87,7 @@ test('handleInputCut - cuts text from FilesToInclude', async () => {
   expect(result.includeValue).toBe('*.tsjs')
   expect(result.selections.FilesToInclude.start).toBe(6)
   expect(result.selections.FilesToInclude.end).toBe(6)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', ',*.']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', ',*.']])
 })
 
 test('handleInputCut - cuts text from FilesToExclude', async () => {
@@ -111,7 +111,7 @@ test('handleInputCut - cuts text from FilesToExclude', async () => {
   expect(result.excludeValue).toBe('node_')
   expect(result.selections.FilesToExclude.start).toBe(5)
   expect(result.selections.FilesToExclude.end).toBe(5)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'modules']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'modules']])
 })
 
 test('handleInputCut - cuts entire text when selection spans full length', async () => {
@@ -135,7 +135,7 @@ test('handleInputCut - cuts entire text when selection spans full length', async
   expect(result.value).toBe('')
   expect(result.selections.SearchValue.start).toBe(0)
   expect(result.selections.SearchValue.end).toBe(0)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'full text']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'full text']])
 })
 
 test('handleInputCut - cuts empty selection', async () => {
@@ -159,5 +159,5 @@ test('handleInputCut - cuts empty selection', async () => {
   expect(result.value).toBe('test')
   expect(result.selections.SearchValue.start).toBe(4)
   expect(result.selections.SearchValue.end).toBe(4)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', '']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', '']])
 })

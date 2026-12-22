@@ -27,7 +27,7 @@ test('returns input entries for an input context menu', () => {
     menuId: MenuEntryId.InputContextMenu,
   })
 
-  expect(entries.map(({ id }) => id)).toEqual(['cut', 'copy', 'paste', 'separator', 'selectAll'])
+  expect(entries.map(({ id }) => id)).toStrictEqual(['cut', 'copy', 'paste', 'separator', 'selectAll'])
 })
 
 test('returns no input entries when the input name is empty', () => {
@@ -36,7 +36,7 @@ test('returns no input entries when the input name is empty', () => {
       inputName: '',
       menuId: MenuEntryId.InputContextMenu,
     }),
-  ).toEqual([])
+  ).toStrictEqual([])
 })
 
 test('returns file entries for a file result', () => {
@@ -46,7 +46,7 @@ test('returns file entries for a file result', () => {
     workspaceUri: 'file:///workspace',
   }
 
-  expect(getMenuEntries(state, { index: 0, menuId: MenuEntryId.Search }).map(({ id }) => id)).toEqual([
+  expect(getMenuEntries(state, { index: 0, menuId: MenuEntryId.Search }).map(({ id }) => id)).toStrictEqual([
     'replaceAll',
     'dismiss',
     'separator',
@@ -65,7 +65,7 @@ test('returns match entries for a match result', () => {
     workspaceUri: 'file:///workspace',
   }
 
-  expect(getMenuEntries(state, { index: 1, menuId: MenuEntryId.Search }).map(({ id }) => id)).toEqual([
+  expect(getMenuEntries(state, { index: 1, menuId: MenuEntryId.Search }).map(({ id }) => id)).toStrictEqual([
     'dismiss',
     'separator',
     'copy',
@@ -81,10 +81,10 @@ test('returns no entries for a missing or unknown result', () => {
     items: [{ ...file, type: 99 }],
   }
 
-  expect(getMenuEntries(state, { index: 1, menuId: MenuEntryId.Search })).toEqual([])
-  expect(getMenuEntries(state, { index: 0, menuId: MenuEntryId.Search })).toEqual([])
+  expect(getMenuEntries(state, { index: 1, menuId: MenuEntryId.Search })).toStrictEqual([])
+  expect(getMenuEntries(state, { index: 0, menuId: MenuEntryId.Search })).toStrictEqual([])
 })
 
 test('returns no entries for an unknown menu', () => {
-  expect(getMenuEntries(createDefaultState(), { menuId: 99 } as unknown as ContextMenuProps)).toEqual([])
+  expect(getMenuEntries(createDefaultState(), { menuId: 99 } as unknown as ContextMenuProps)).toStrictEqual([])
 })

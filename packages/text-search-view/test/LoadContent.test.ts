@@ -122,8 +122,8 @@ test('loadContent loads enabled search exclude settings', async () => {
 
   const result = await loadContent(state, undefined)
 
-  expect(result.defaultExcludes).toEqual(['**/excluded'])
-  expect(mockRpc.invocations).toEqual([
+  expect(result.defaultExcludes).toStrictEqual(['**/excluded'])
+  expect(mockRpc.invocations).toStrictEqual([
     ['Preferences.get', 'search.exclude'],
     ['Preferences.get', 'textSearch.maxResults'],
     ['Preferences.get', 'Search.showOpenInEditorLink'],

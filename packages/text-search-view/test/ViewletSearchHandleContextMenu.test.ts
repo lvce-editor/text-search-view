@@ -23,5 +23,5 @@ test('handleContextMenu - keyboard event shows context menu for the focused item
   const result = await handleContextMenu(state, button, x, y)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', state.uid, 18, 0, 0, { index: 0, menuId: 18 }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', state.uid, 18, 0, 0, { index: 0, menuId: 18 }]])
 })

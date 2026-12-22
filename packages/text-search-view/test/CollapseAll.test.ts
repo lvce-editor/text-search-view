@@ -76,7 +76,7 @@ test('collapseAll updates list items and file icons', async () => {
     ],
     maxLineY: 2,
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'IconTheme.getIcons',
       [
@@ -109,9 +109,9 @@ test('collapseAll only requests file icons for the visible range', async () => {
   expect(result.listItems).toHaveLength(100)
   expect(result.minLineY).toBe(0)
   expect(result.maxLineY).toBe(3)
-  expect(result.icons).toEqual(['file-0-icon', 'file-1-icon', 'file-2-icon'])
+  expect(result.icons).toStrictEqual(['file-0-icon', 'file-1-icon', 'file-2-icon'])
   expect(Object.keys(result.fileIconCache)).toHaveLength(3)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'IconTheme.getIcons',
       [

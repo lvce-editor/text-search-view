@@ -59,7 +59,7 @@ test('getTreeListItems keeps results that appear before any file at the root', (
     { end: 1, lineNumber: 1, start: 0, text: 'orphan', type: TextSearchResultType.Match },
     { end: 0, lineNumber: 0, start: 0, text: 'file.ts', type: TextSearchResultType.File },
   ]
-  expect(getTreeListItems(results).map((item) => [item.text, item.depth])).toEqual([
+  expect(getTreeListItems(results).map((item) => [item.text, item.depth])).toStrictEqual([
     ['orphan', 0],
     ['file.ts', 0],
   ])
@@ -78,14 +78,14 @@ test('copy copies the focused tree row', async () => {
   })
   const state = { ...createTreeState(), focusedIndex: 3 }
   expect(await copy(state)).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'src/b.ts']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'src/b.ts']])
 })
 
 test('copy ignores a focused index outside the tree rows', async () => {
   using mockRpc = ClipBoardWorker.registerMockRpc({})
   const state = { ...createTreeState(), focusedIndex: 99 }
   expect(await copy(state)).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('copyPath copies the focused tree folder path', async () => {
@@ -94,21 +94,21 @@ test('copyPath copies the focused tree folder path', async () => {
   })
   const state = { ...createTreeState(), focusedIndex: -1, listFocusedIndex: 0 }
   expect(await copyPath(state)).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'src']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'src']])
 })
 
 test('copyPath ignores a focused index outside the tree rows', async () => {
   using mockRpc = ClipBoardWorker.registerMockRpc({})
   const state = { ...createTreeState(), focusedIndex: 99 }
   expect(await copyPath(state)).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('removeIndex removes a file row in tree view', async () => {
   using _mocks = registerLayoutMocks()
   const result = await removeIndex(createTreeState(), 3)
-  expect(result.items.map((item) => item.text)).toEqual(['./src/a.ts', 'a1', './root.txt', 'r1'])
-  expect(result.listItems.map((item) => item.text)).toEqual(['src', 'src/a.ts', 'a1', 'root.txt', 'r1'])
+  expect(result.items.map((item) => item.text)).toStrictEqual(['./src/a.ts', 'a1', './root.txt', 'r1'])
+  expect(result.listItems.map((item) => item.text)).toStrictEqual(['src', 'src/a.ts', 'a1', 'root.txt', 'r1'])
   expect(result.fileCount).toBe(2)
   expect(result.matchCount).toBe(2)
   expect(result.listFocusedIndex).toBe(3)
@@ -117,16 +117,16 @@ test('removeIndex removes a file row in tree view', async () => {
 test('removeIndex removes a match row in tree view', async () => {
   using _mocks = registerLayoutMocks()
   const result = await removeIndex(createTreeState(), 6)
-  expect(result.items.map((item) => item.text)).toEqual(['./src/a.ts', 'a1', './src/b.ts', 'b1'])
-  expect(result.listItems.map((item) => item.text)).toEqual(['src', 'src/a.ts', 'a1', 'src/b.ts', 'b1'])
+  expect(result.items.map((item) => item.text)).toStrictEqual(['./src/a.ts', 'a1', './src/b.ts', 'b1'])
+  expect(result.listItems.map((item) => item.text)).toStrictEqual(['src', 'src/a.ts', 'a1', 'src/b.ts', 'b1'])
   expect(result.listFocusedIndex).toBe(4)
 })
 
 test('removeIndex removes a folder row and its files in tree view', async () => {
   using _mocks = registerLayoutMocks()
   const result = await removeIndex(createTreeState(), 0)
-  expect(result.items.map((item) => item.text)).toEqual(['./root.txt', 'r1'])
-  expect(result.listItems.map((item) => item.text)).toEqual(['root.txt', 'r1'])
+  expect(result.items.map((item) => item.text)).toStrictEqual(['./root.txt', 'r1'])
+  expect(result.listItems.map((item) => item.text)).toStrictEqual(['root.txt', 'r1'])
   expect(result.fileCount).toBe(1)
   expect(result.matchCount).toBe(1)
   expect(result.message).toBe('1 result in 1 file')
@@ -142,9 +142,9 @@ test('removeIndex keeps collapsed folders collapsed in tree view', async () => {
   using _mocks = registerLayoutMocks()
   const collapsedPaths = ['src']
   const state = { ...createTreeState(), collapsedPaths, listItems: getFilteredResults(getTreeListItems(items), collapsedPaths) }
-  expect(state.listItems.map((item) => item.text)).toEqual(['src', 'root.txt', 'r1'])
+  expect(state.listItems.map((item) => item.text)).toStrictEqual(['src', 'root.txt', 'r1'])
   const result = await removeIndex(state, 1)
-  expect(result.listItems.map((item) => item.text)).toEqual(['src'])
+  expect(result.listItems.map((item) => item.text)).toStrictEqual(['src'])
 })
 
 test('replaceAll replaces the focused tree file only', async () => {
@@ -159,7 +159,7 @@ test('replaceAll replaces the focused tree file only', async () => {
   const state = { ...createTreeState(), focusedIndex: 5, listFocusedIndex: 5 }
   const result = await replaceAll(state)
   expect(mockDialogRpc.invocations[0][1]).toBe("Replace 1 occurrence across 1 file with 'x'")
-  expect(result.items.map((item) => item.text)).toEqual(['./src/a.ts', 'a1', './src/b.ts', 'b1'])
-  expect(result.listItems.map((item) => item.text)).toEqual(['src', 'src/a.ts', 'a1', 'src/b.ts', 'b1'])
+  expect(result.items.map((item) => item.text)).toStrictEqual(['./src/a.ts', 'a1', './src/b.ts', 'b1'])
+  expect(result.listItems.map((item) => item.text)).toStrictEqual(['src', 'src/a.ts', 'a1', 'src/b.ts', 'b1'])
   expect(result.listFocusedIndex).toBe(4)
 })

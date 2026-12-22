@@ -5,7 +5,7 @@ import { getSearchEditorContextLinesVirtualDom } from '../src/parts/GetSearchEdi
 import { getSearchHeaderTopVirtualDom } from '../src/parts/GetSearchHeaderTopVirtualDom/GetSearchHeaderTopVirtualDom.ts'
 
 test('getSearchEditorContextLinesVirtualDom - enabled', () => {
-  expect(getSearchEditorContextLinesVirtualDom(2, true)).toEqual([
+  expect(getSearchEditorContextLinesVirtualDom(2, true)).toStrictEqual([
     {
       ariaLabel: 'Context Lines',
       childCount: 0,

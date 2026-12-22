@@ -21,7 +21,7 @@ test('render2 returns correct commands for RenderValue diff', () => {
   SearchViewStates.set(uid, oldState, newState)
   const diffResult = [DiffType.RenderValue]
   const result = Render2.render2(uid, diffResult)
-  expect(result).toEqual([['Viewlet.setValueByName', uid, 'SearchValue', 'new value']])
+  expect(result).toStrictEqual([['Viewlet.setValueByName', uid, 'SearchValue', 'new value']])
 })
 
 test('render2 queues renderer commands and returns a lightweight commit marker', async () => {
@@ -35,7 +35,7 @@ test('render2 queues renderer commands and returns a lightweight commit marker',
   const result = await Render2.render2(directUid, [DiffType.RenderValue])
 
   expect(queueCommands).toHaveBeenCalledWith(directUid, [['Viewlet.setValueByName', directUid, 'SearchValue', 'direct value']])
-  expect(result).toEqual([['Viewlet.commitPending', directUid, 17]])
+  expect(result).toStrictEqual([['Viewlet.commitPending', directUid, 17]])
 })
 
 test('render2 leaves focus context management with the renderer worker without queuing an empty renderer transaction', async () => {
@@ -49,7 +49,7 @@ test('render2 leaves focus context management with the renderer worker without q
   const result = await Render2.render2(directUid, [DiffType.RenderFocusContext])
 
   expect(queueCommands).not.toHaveBeenCalled()
-  expect(result).toEqual([['Viewlet.setFocusContext', directUid, WhenExpression.FocusSearch, WhenExpression.FocusSearchResults]])
+  expect(result).toStrictEqual([['Viewlet.setFocusContext', directUid, WhenExpression.FocusSearch, WhenExpression.FocusSearchResults]])
 })
 
 test('renders replace expansion that arrives after the diff was computed', async () => {
@@ -66,7 +66,7 @@ test('renders replace expansion that arrives after the diff was computed', async
   const pending = { ...state, value: 'needle' }
   SearchViewStates.set(raceUid, state, pending)
   const diffResult = Diff2.diff2(raceUid)
-  expect(diffResult).toEqual([DiffType.RenderValue])
+  expect(diffResult).toStrictEqual([DiffType.RenderValue])
 
   SearchViewStates.set(raceUid, state, { ...pending, flags: state.flags | SearchFlags.ReplaceExpanded })
   const result = await Render2.render2(raceUid, diffResult)
@@ -75,6 +75,6 @@ test('renders replace expansion that arrives after the diff was computed', async
     ['Viewlet.setPatches', raceUid, expect.any(Array)],
     ['Viewlet.setValueByName', raceUid, 'SearchValue', 'needle'],
   ])
-  expect(queueCommands.mock.calls[0][1][0]).not.toEqual(['Viewlet.setPatches', raceUid, []])
-  expect(result).toEqual([['Viewlet.commitPending', raceUid, 31]])
+  expect(queueCommands.mock.calls[0][1][0]).not.toStrictEqual(['Viewlet.setPatches', raceUid, []])
+  expect(result).toStrictEqual([['Viewlet.commitPending', raceUid, 31]])
 })

@@ -9,11 +9,11 @@ const results = [
 ]
 
 test('getListItems - list view keeps flat results', () => {
-  expect(getListItems(results, ViewMode.List).map((item) => item.text)).toEqual(['./src/a.ts', 'a'])
+  expect(getListItems(results, ViewMode.List).map((item) => item.text)).toStrictEqual(['./src/a.ts', 'a'])
 })
 
 test('getListItems - tree view adds folder rows', () => {
   const listItems = getListItems(results, ViewMode.Tree)
-  expect(listItems.map((item) => item.text)).toEqual(['src', 'src/a.ts', 'a'])
+  expect(listItems.map((item) => item.text)).toStrictEqual(['src', 'src/a.ts', 'a'])
   expect(listItems[0].isDirectory).toBe(true)
 })

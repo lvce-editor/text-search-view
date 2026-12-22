@@ -18,7 +18,7 @@ test('renderValue - returns correct command structure', () => {
   }
 
   const result = RenderValue.renderValue(oldState, newState)
-  expect(result).toEqual([ViewletCommand.SetValueByName, 1, InputName.SearchValue, 'test search'])
+  expect(result).toStrictEqual([ViewletCommand.SetValueByName, 1, InputName.SearchValue, 'test search'])
 })
 
 test('renderReplacement - returns correct command structure', () => {
@@ -34,7 +34,7 @@ test('renderReplacement - returns correct command structure', () => {
   }
 
   const result = RenderValue.renderReplacement(oldState, newState)
-  expect(result).toEqual([ViewletCommand.SetValueByName, 1, InputName.ReplaceValue, 'test replacement'])
+  expect(result).toStrictEqual([ViewletCommand.SetValueByName, 1, InputName.ReplaceValue, 'test replacement'])
 })
 
 test('renderIncludeValue - returns correct command structure', () => {
@@ -50,7 +50,7 @@ test('renderIncludeValue - returns correct command structure', () => {
   }
 
   const result = RenderValue.renderIncludeValue(oldState, newState)
-  expect(result).toEqual([ViewletCommand.SetValueByName, 1, InputName.FilesToInclude, '*.ts'])
+  expect(result).toStrictEqual([ViewletCommand.SetValueByName, 1, InputName.FilesToInclude, '*.ts'])
 })
 
 test('renderExcludeValue - returns correct command structure', () => {
@@ -66,5 +66,5 @@ test('renderExcludeValue - returns correct command structure', () => {
   }
 
   const result = RenderValue.renderExcludeValue(oldState, newState)
-  expect(result).toEqual([ViewletCommand.SetValueByName, 1, InputName.FilesToExclude, 'node_modules'])
+  expect(result).toStrictEqual([ViewletCommand.SetValueByName, 1, InputName.FilesToExclude, 'node_modules'])
 })

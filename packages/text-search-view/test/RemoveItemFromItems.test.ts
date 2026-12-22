@@ -18,7 +18,7 @@ test('removeItemFromItems - removes a context result', () => {
     item(TextSearchResultType.Match, 'match'),
   ]
 
-  expect(removeItemFromItems(items, 1, 1, 1)).toEqual({
+  expect(removeItemFromItems(items, 1, 1, 1)).toStrictEqual({
     newFileCount: 1,
     newFocusedIndex: 1,
     newItems: [items[0], items[2]],
@@ -33,7 +33,7 @@ test('removeItemFromItems - ignores context results when counting matches in a f
     item(TextSearchResultType.Match, 'match'),
   ]
 
-  expect(removeItemFromItems(items, 0, 1, 1)).toEqual({
+  expect(removeItemFromItems(items, 0, 1, 1)).toStrictEqual({
     newFileCount: 0,
     newFocusedIndex: -1,
     newItems: [],
@@ -44,7 +44,7 @@ test('removeItemFromItems - ignores context results when counting matches in a f
 test('removeItemFromItems - removes the file when its only match is removed', () => {
   const items = [item(TextSearchResultType.File, 'file.txt'), item(TextSearchResultType.Match, 'match')]
 
-  expect(removeItemFromItems(items, 1, 1, 1)).toEqual({
+  expect(removeItemFromItems(items, 1, 1, 1)).toStrictEqual({
     newFileCount: 0,
     newFocusedIndex: -1,
     newItems: [],

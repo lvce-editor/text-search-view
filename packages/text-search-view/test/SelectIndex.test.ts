@@ -18,7 +18,7 @@ test('selectIndex - no selection', async () => {
   const result = await SelectIndex.selectIndex({ ...state, listItems: state.items }, -1)
   expect(result.listFocused).toBe(true)
   expect(result.listFocusedIndex).toBe(-1)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('selectIndex - select file item', async () => {
@@ -40,8 +40,8 @@ test('selectIndex - select file item', async () => {
   const result = await SelectIndex.selectIndex({ ...state, listItems: state.items }, 0)
   expect(result.listFocused).toBe(true)
   expect(result.listFocusedIndex).toBe(0)
-  expect(result.collapsedPaths).toEqual(['file1.txt'])
-  expect(mockRpc.invocations).toEqual([['IconTheme.getIcons', [{ name: 'file1.txt', type: 1 }]]])
+  expect(result.collapsedPaths).toStrictEqual(['file1.txt'])
+  expect(mockRpc.invocations).toStrictEqual([['IconTheme.getIcons', [{ name: 'file1.txt', type: 1 }]]])
 })
 
 test('selectIndex - select match item', async () => {
@@ -65,8 +65,8 @@ test('selectIndex - select match item', async () => {
   const result = await SelectIndex.selectIndex({ ...state, listItems: state.items }, 0)
   expect(result.listFocused).toBe(true)
   expect(result.listFocusedIndex).toBe(0)
-  expect(result.collapsedPaths).toEqual(['file1.txt'])
-  expect(iconThemeMockRpc.invocations).toEqual([['IconTheme.getIcons', [{ name: 'file1.txt', type: 1 }]]])
+  expect(result.collapsedPaths).toStrictEqual(['file1.txt'])
+  expect(iconThemeMockRpc.invocations).toStrictEqual([['IconTheme.getIcons', [{ name: 'file1.txt', type: 1 }]]])
 })
 
 test('getFileIndex - finds closest file above match', async () => {
@@ -95,7 +95,7 @@ test('getFileIndex - finds closest file above match', async () => {
   }
 
   await SelectIndex.selectIndex({ ...state, listItems: state.items }, 2) // Select second match
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Main.openUri', { focus: true, selections: new Uint32Array([9, 311, 9, 313]), uri: 'file:///test/file1.ts' }],
   ])
 })
@@ -134,7 +134,7 @@ test('selectIndex - opens the clicked match when several matches share a line', 
   }
 
   await SelectIndex.selectIndex({ ...state, listItems: state.items }, 2) // Select the second match on the same line
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Main.openUri', { focus: true, selections: new Uint32Array([19, 20, 19, 24]), uri: 'file:///test/extension.json' }],
   ])
 })
@@ -150,7 +150,7 @@ test('getFileIndex - returns -1 when no file found', async () => {
     ],
   }
   await expect(SelectIndex.selectIndex({ ...state, listItems: state.items }, 1)).rejects.toThrow('Search result is missing file')
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('selectIndexPreview - uses extension search result coordinates as fallback', async () => {
@@ -171,7 +171,7 @@ test('selectIndexPreview - uses extension search result coordinates as fallback'
 
   const result = await SelectIndex.selectIndex({ ...state, listItems: state.items }, 2)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     focus: 22,
     focusSource: 2,
@@ -179,7 +179,9 @@ test('selectIndexPreview - uses extension search result coordinates as fallback'
     listFocusedIndex: 2,
     listItems: state.items,
   })
-  expect(mockRpc.invocations).toEqual([['Main.openUri', { focus: true, selections: new Uint32Array([10, 4, 10, 8]), uri: 'file:///test/file1.ts' }]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Main.openUri', { focus: true, selections: new Uint32Array([10, 4, 10, 8]), uri: 'file:///test/file1.ts' }],
+  ])
 })
 
 test('selectIndexPreview - opens the correct file after an earlier result is collapsed', async () => {
@@ -206,5 +208,7 @@ test('selectIndexPreview - opens the correct file after an earlier result is col
 
   await SelectIndex.selectIndex(state, 2)
 
-  expect(mockRpc.invocations).toEqual([['Main.openUri', { focus: true, selections: new Uint32Array([3, 3, 3, 7]), uri: 'file:///test/file2.ts' }]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['Main.openUri', { focus: true, selections: new Uint32Array([3, 3, 3, 7]), uri: 'file:///test/file2.ts' }],
+  ])
 })

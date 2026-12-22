@@ -37,7 +37,7 @@ const createState = (): SearchState => {
 const lastIcons = ['file-97-icon', 'file-98-icon', 'file-99-icon']
 
 const assertLastIconRequest = (invocations: readonly unknown[]): void => {
-  expect(invocations).toEqual([
+  expect(invocations).toStrictEqual([
     [
       'IconTheme.getIcons',
       [
@@ -59,7 +59,7 @@ test('scrollbar click requests icons for the new visible range', async () => {
 
   expect(result.minLineY).toBe(97)
   expect(result.maxLineY).toBe(100)
-  expect(result.icons).toEqual(lastIcons)
+  expect(result.icons).toStrictEqual(lastIcons)
   expect(result.items).toBe(state.items)
   assertLastIconRequest(mockRpc.invocations)
 })
@@ -74,7 +74,7 @@ test('scrollbar drag requests icons for the new visible range', async () => {
 
   expect(result.minLineY).toBe(97)
   expect(result.maxLineY).toBe(100)
-  expect(result.icons).toEqual(lastIcons)
+  expect(result.icons).toStrictEqual(lastIcons)
   assertLastIconRequest(mockRpc.invocations)
 })
 
@@ -89,7 +89,7 @@ test('keyboard navigation requests icons for the new visible range', async () =>
   expect(result.focusedIndex).toBe(99)
   expect(result.minLineY).toBe(97)
   expect(result.maxLineY).toBe(100)
-  expect(result.icons).toEqual(lastIcons)
+  expect(result.icons).toStrictEqual(lastIcons)
   assertLastIconRequest(mockRpc.invocations)
 })
 
@@ -106,9 +106,9 @@ test('keyboard navigation reuses cached icons', async () => {
 
   const result = await ListFocusIndex.focusIndex(state, 99)
 
-  expect(result.icons).toEqual(lastIcons)
+  expect(result.icons).toStrictEqual(lastIcons)
   expect(result.fileIconCache).toBe(state.fileIconCache)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('navigation uses filtered list items for its bounds', async () => {
@@ -131,5 +131,5 @@ test('navigation uses filtered list items for its bounds', async () => {
   expect(result.maxLineY).toBe(2)
   expect(result.items).toBe(state.items)
   expect(result.listItems).toBe(filteredItems)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

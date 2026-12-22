@@ -10,7 +10,7 @@ test('replaceAllAndPrompt - user cancels prompt', async () => {
   const result = await ReplaceAllAndPrompt.replaceAllAndPrompt('/test/workspace', [{ text: 'test.txt', type: 'file' }], 'replacement', 5, 2)
 
   expect(result).toBe(false)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ConfirmPrompt.prompt',
       "Replace 5 occurrences across 2 files with 'replacement'",
@@ -30,7 +30,7 @@ test('replaceAllAndPrompt - user confirms prompt', async () => {
   const result = await ReplaceAllAndPrompt.replaceAllAndPrompt('/test/workspace', [{ text: 'test.txt', type: 'file' }], 'replacement', 5, 2)
 
   expect(result).toBe(true)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ConfirmPrompt.prompt',
       "Replace 5 occurrences across 2 files with 'replacement'",
@@ -47,5 +47,5 @@ test('replaceAllAndPrompt - validates input parameters', async () => {
 
   // @ts-expect-error -- A numeric root URI exercises the runtime validation.
   await expect(ReplaceAllAndPrompt.replaceAllAndPrompt(123, [], 'replacement', 5, 2)).rejects.toThrow('expected value to be of type string')
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

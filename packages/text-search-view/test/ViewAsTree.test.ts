@@ -40,14 +40,14 @@ test('viewAsTree displays search results as a folder tree', async () => {
     minLineY: 0,
     viewMode: ViewMode.Tree,
   })
-  expect(result.listItems.map(({ depth, isDirectory, text }) => ({ depth, isDirectory, text }))).toEqual([
+  expect(result.listItems.map(({ depth, isDirectory, text }) => ({ depth, isDirectory, text }))).toStrictEqual([
     { depth: 0, isDirectory: true, text: 'src' },
     { depth: 1, isDirectory: true, text: 'src/nested' },
     { depth: 2, isDirectory: undefined, text: 'src/nested/file.ts' },
     { depth: 3, isDirectory: undefined, text: 'needle' },
   ])
-  expect(result.icons).toEqual(['folder-icon', 'folder-icon', 'file-icon', ''])
-  expect(mockRpc.invocations).toEqual([
+  expect(result.icons).toStrictEqual(['folder-icon', 'folder-icon', 'file-icon', ''])
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'IconTheme.getIcons',
       [
@@ -68,7 +68,7 @@ test('viewAsTree displays search results as a folder tree', async () => {
   ])
 
   const collapsed = await collapseAll(result)
-  expect(collapsed.listItems.map((item) => item.text)).toEqual(['src'])
+  expect(collapsed.listItems.map((item) => item.text)).toStrictEqual(['src'])
 
   const list = await viewAsList(collapsed)
   expect(list).toMatchObject({
@@ -79,7 +79,7 @@ test('viewAsTree displays search results as a folder tree', async () => {
     minLineY: 0,
     viewMode: ViewMode.List,
   })
-  expect(list.listItems.map(({ depth, text }) => ({ depth, text }))).toEqual([
+  expect(list.listItems.map(({ depth, text }) => ({ depth, text }))).toStrictEqual([
     { depth: undefined, text: './src/nested/file.ts' },
     { depth: undefined, text: 'needle' },
   ])

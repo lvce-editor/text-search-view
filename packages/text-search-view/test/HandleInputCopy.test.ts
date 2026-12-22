@@ -16,7 +16,7 @@ test('handleInputCopy - returns state unchanged when name is not a selection key
   const result = await handleInputCopy(state, 'InvalidName')
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleInputCopy - copies selected text from SearchValue', async () => {
@@ -39,7 +39,7 @@ test('handleInputCopy - copies selected text from SearchValue', async () => {
   const result = await handleInputCopy(state, InputName.SearchValue)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'hello']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'hello']])
 })
 
 test('handleInputCopy - copies selected text from ReplaceValue', async () => {
@@ -62,7 +62,7 @@ test('handleInputCopy - copies selected text from ReplaceValue', async () => {
   const result = await handleInputCopy(state, InputName.ReplaceValue)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'replace']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'replace']])
 })
 
 test('handleInputCopy - copies selected text from FilesToInclude', async () => {
@@ -85,7 +85,7 @@ test('handleInputCopy - copies selected text from FilesToInclude', async () => {
   const result = await handleInputCopy(state, InputName.FilesToInclude)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', '*.ts']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', '*.ts']])
 })
 
 test('handleInputCopy - copies selected text from FilesToExclude', async () => {
@@ -108,7 +108,7 @@ test('handleInputCopy - copies selected text from FilesToExclude', async () => {
   const result = await handleInputCopy(state, InputName.FilesToExclude)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'node']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'node']])
 })
 
 test('handleInputCopy - copies middle portion of text', async () => {
@@ -131,7 +131,7 @@ test('handleInputCopy - copies middle portion of text', async () => {
   const result = await handleInputCopy(state, InputName.SearchValue)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'world']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'world']])
 })
 
 test('handleInputCopy - copies empty string when selection range is empty', async () => {
@@ -154,5 +154,5 @@ test('handleInputCopy - copies empty string when selection range is empty', asyn
   const result = await handleInputCopy(state, InputName.SearchValue)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', '']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', '']])
 })

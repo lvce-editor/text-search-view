@@ -28,7 +28,7 @@ test('returns grouped file menu entries including reveal in explorer', () => {
   }
   const entries = getMenuEntries(state, { index: 0, menuId: MenuEntryId.Search })
 
-  expect(entries).toEqual([
+  expect(entries).toStrictEqual([
     {
       command: 'Search.replaceAll',
       flags: MenuItemFlags.None,
@@ -79,7 +79,7 @@ test('returns grouped match menu entries that reveal the containing file', () =>
   }
   const entries = getMenuEntries(state, { index: 1, menuId: MenuEntryId.Search })
 
-  expect(entries).toEqual([
+  expect(entries).toStrictEqual([
     {
       command: 'Search.removeCurrent',
       flags: MenuItemFlags.None,

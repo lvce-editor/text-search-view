@@ -14,7 +14,7 @@ test('getSearchFieldButtonVirtualDom - enabled checkbox', () => {
     title: 'Match Case',
   }
 
-  expect(GetSearchFieldButtonVirtualDom.getSearchFieldButtonVirtualDom(button)).toEqual([
+  expect(GetSearchFieldButtonVirtualDom.getSearchFieldButtonVirtualDom(button)).toStrictEqual([
     {
       ariaChecked: true,
       childCount: 1,
@@ -43,7 +43,7 @@ test('getSearchFieldButtonVirtualDom - enabled button', () => {
     title: 'Replace All',
   }
 
-  expect(GetSearchFieldButtonVirtualDom.getSearchFieldButtonVirtualDom(button)).toEqual([
+  expect(GetSearchFieldButtonVirtualDom.getSearchFieldButtonVirtualDom(button)).toStrictEqual([
     {
       ariaChecked: undefined,
       childCount: 1,
@@ -72,7 +72,7 @@ test('getSearchFieldButtonVirtualDom - disabled button', () => {
     title: 'Replace All',
   }
 
-  expect(GetSearchFieldButtonVirtualDom.getSearchFieldButtonVirtualDom(button)).toEqual([
+  expect(GetSearchFieldButtonVirtualDom.getSearchFieldButtonVirtualDom(button)).toStrictEqual([
     {
       ariaChecked: undefined,
       childCount: 1,

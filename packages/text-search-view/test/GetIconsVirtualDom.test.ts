@@ -5,7 +5,7 @@ import * as GetIconsVirtualDom from '../src/parts/GetIconsVirtualDom/GetIconsVir
 
 test('getIconsVirtualDom - returns array with icon virtual dom when icon is provided', () => {
   const icon = 'test-icon.svg'
-  expect(GetIconsVirtualDom.getIconsVirtualDom(icon)).toEqual([
+  expect(GetIconsVirtualDom.getIconsVirtualDom(icon)).toStrictEqual([
     {
       childCount: 0,
       className: ClassNames.FileIcon,
@@ -17,14 +17,14 @@ test('getIconsVirtualDom - returns array with icon virtual dom when icon is prov
 })
 
 test('getIconsVirtualDom - returns empty array when icon is empty string', () => {
-  expect(GetIconsVirtualDom.getIconsVirtualDom('')).toEqual([])
+  expect(GetIconsVirtualDom.getIconsVirtualDom('')).toStrictEqual([])
 })
 
 test('getIconsVirtualDom - returns correct virtual dom for different icon strings', () => {
   const icon = 'folder-icon.png'
   const result = GetIconsVirtualDom.getIconsVirtualDom(icon)
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 0,
     className: ClassNames.FileIcon,
     role: AriaRoles.None,

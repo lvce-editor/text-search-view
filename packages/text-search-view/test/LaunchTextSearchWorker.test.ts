@@ -8,11 +8,11 @@ test('launchTextSearchWorker - connects lazily through the renderer worker', asy
   })
 
   const rpc = await LaunchTextSearchWorker.launchTextSearchWorker()
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 
   await Promise.resolve(rpc.send('TextSearch.search'))
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToTextSearchWorker', expect.anything(), 'HandleMessagePort.handleMessagePort', 0],
   ])
   await rpc.dispose()

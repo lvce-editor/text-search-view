@@ -11,11 +11,11 @@ test('getSavedHistory returns history when it exists and all entries are strings
 test('getSavedHistory returns empty array when history contains non-string values', () => {
   const savedState = { history: ['one', 2] }
   const result = getSavedHistory(savedState)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getSavedHistory returns empty array when history is missing', () => {
   const savedState = { other: 'value' }
   const result = getSavedHistory(savedState)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

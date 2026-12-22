@@ -55,7 +55,7 @@ test('handlePullResultsFound - ignores a result when the active search changes w
 
   expect(result).toBe(state)
   expect(SearchViewStates.get(state.uid).newState).toBe(latestState)
-  expect(mockRendererWorker.invocations).toEqual([])
+  expect(mockRendererWorker.invocations).toStrictEqual([])
 })
 
 test('handlePullResultsFound - merges results received from the text search worker', async () => {
@@ -140,13 +140,13 @@ test('handlePullResultsFound - merges results received from the text search work
     maxLineY: 2,
     message: '1 result in 1 file',
   })
-  expect(newState.listItems.map(Object.keys)).toEqual([
+  expect(newState.listItems.map(Object.keys)).toStrictEqual([
     ['depth', 'end', 'endColumnIndex', 'isDirectory', 'lineNumber', 'rowIndex', 'start', 'startColumnIndex', 'text', 'type'],
     ['depth', 'end', 'endColumnIndex', 'isDirectory', 'lineNumber', 'rowIndex', 'start', 'startColumnIndex', 'text', 'type'],
   ])
   expect(newState.listItems[0].rowIndex).toBeUndefined()
   expect(newState.listItems[1].endColumnIndex).toBeUndefined()
-  expect(mockRendererWorker.invocations).toEqual([['Viewlet.requestRender', state.uid]])
+  expect(mockRendererWorker.invocations).toStrictEqual([['Viewlet.requestRender', state.uid]])
 })
 
 test('handlePullResultsFound - keeps tree view for streamed results', async () => {
@@ -188,6 +188,6 @@ test('handlePullResultsFound - keeps tree view for streamed results', async () =
   expect(newState.items).toHaveLength(6)
   expect(newState.fileCount).toBe(3)
   expect(newState.matchCount).toBe(3)
-  expect(newState.listItems.map((item) => item.text)).toEqual(['src', 'src/a.ts', 'test', 'src/c.ts', 'test', 'test', 'test/b.ts', 'test'])
+  expect(newState.listItems.map((item) => item.text)).toStrictEqual(['src', 'src/a.ts', 'test', 'src/c.ts', 'test', 'test', 'test/b.ts', 'test'])
   expect(newState.maxLineY).toBe(8)
 })

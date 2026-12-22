@@ -35,7 +35,7 @@ test('keyboard handler works correctly', async () => {
   const result = await handler(state, 100, 200)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ContextMenu.show2', state.uid, MenuEntryId.Search, state.x, state.y, { index: 0, menuId: MenuEntryId.Search }],
   ])
 })
@@ -58,5 +58,5 @@ test('mouse handler works correctly', async () => {
   const result = await handler(state, x, y)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', state.uid, MenuEntryId.Search, x, y, { index: -1, menuId: MenuEntryId.Search }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', state.uid, MenuEntryId.Search, x, y, { index: -1, menuId: MenuEntryId.Search }]])
 })

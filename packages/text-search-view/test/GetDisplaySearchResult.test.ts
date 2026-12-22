@@ -32,7 +32,7 @@ test('getDisplayResult - file', () => {
   const minLineY = 0
   expect(
     GetSearchDisplayResult.getDisplayResult(results, fileIcons, i, setSize, replacement, focusedIndex, collapsedPaths, false, minLineY, results),
-  ).toEqual({
+  ).toStrictEqual({
     badgeText: '0',
     depth: 0,
     expanded: 2,
@@ -68,7 +68,7 @@ test('getDisplayResult - result', () => {
   const minLineY = 0
   expect(
     GetSearchDisplayResult.getDisplayResult(results, fileIcons, i, setSize, replacement, focusedIndex, collapsedPaths, false, minLineY, results),
-  ).toEqual({
+  ).toStrictEqual({
     badgeText: '',
     depth: 1,
     expanded: 0,

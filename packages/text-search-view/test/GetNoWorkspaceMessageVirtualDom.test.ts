@@ -4,7 +4,7 @@ import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctio
 import * as GetNoWorkspaceMessageVirtualDom from '../src/parts/GetNoWorkspaceMessageVirtualDom/GetNoWorkspaceMessageVirtualDom.ts'
 
 test('getNoWorkspaceMessageVirtualDom - no workspace folder', () => {
-  expect(GetNoWorkspaceMessageVirtualDom.getNoWorkspaceMessageVirtualDom('')).toEqual([
+  expect(GetNoWorkspaceMessageVirtualDom.getNoWorkspaceMessageVirtualDom('')).toStrictEqual([
     {
       childCount: 2,
       className: 'ViewletSearchMessage ViewletSearchMessageIndented SearchWorkspaceMessage',
@@ -30,5 +30,5 @@ test('getNoWorkspaceMessageVirtualDom - no workspace folder', () => {
 })
 
 test('getNoWorkspaceMessageVirtualDom - workspace folder', () => {
-  expect(GetNoWorkspaceMessageVirtualDom.getNoWorkspaceMessageVirtualDom('/test')).toEqual([])
+  expect(GetNoWorkspaceMessageVirtualDom.getNoWorkspaceMessageVirtualDom('/test')).toStrictEqual([])
 })

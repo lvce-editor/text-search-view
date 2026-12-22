@@ -34,7 +34,7 @@ test('handleUpdate - empty search value returns cleared state', async () => {
 
   const result = await resultPromise
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     ...update,
     deltaY: 0,
@@ -70,14 +70,14 @@ test('handleUpdate - searches open editors when there is no workspace', async ()
   })
   using mockTextSearchWorker = TextSearchWorker.registerMockRpc({
     async 'TextSearch.search'(_root: string, _query: string, options: TextSearchOptions) {
-      expect(options.openEditorUris).toEqual(['file:///workspace/README.md', 'file:///workspace/src/app.ts'])
+      expect(options.openEditorUris).toStrictEqual(['file:///workspace/README.md', 'file:///workspace/src/app.ts'])
       return { limitHit: false, results: [] }
     },
   })
   await handleUpdate(state, update)
 
-  expect(mockRendererWorker.invocations).toEqual([['GetActiveEditor.getOpenEditorUris']])
-  expect(mockTextSearchWorker.invocations[0].slice(0, 3)).toEqual(['TextSearch.search', 'file:///workspace/', 'test'])
+  expect(mockRendererWorker.invocations).toStrictEqual([['GetActiveEditor.getOpenEditorUris']])
+  expect(mockTextSearchWorker.invocations[0].slice(0, 3)).toStrictEqual(['TextSearch.search', 'file:///workspace/', 'test'])
 })
 
 test.skip('handleUpdate - performs search with valid input', async () => {

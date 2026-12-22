@@ -11,7 +11,7 @@ test('focusElement - sets correct focus state', () => {
 
   const result = FocusElement.focusElement(state, focusKey)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     focus: focusKey,
     focusSource: InputSource.Script,

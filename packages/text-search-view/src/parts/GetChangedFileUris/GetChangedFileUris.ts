@@ -47,9 +47,11 @@ export const getChangedFileUris = async (root: string): Promise<readonly string[
   if (!Array.isArray(providerIds)) {
     return []
   }
+  const providerGroups: readonly unknown[] = await Promise.all(
+    providerIds.map((providerId) => RendererWorker.invoke('ExtensionHostSourceControl.getGroups', providerId, root)),
+  )
   const uris = new Set<string>()
-  for (const providerId of providerIds) {
-    const groups: unknown = await RendererWorker.invoke('ExtensionHostSourceControl.getGroups', providerId, root)
+  for (const groups of providerGroups) {
     if (!Array.isArray(groups)) {
       continue
     }

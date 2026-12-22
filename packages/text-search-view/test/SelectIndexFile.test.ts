@@ -41,7 +41,7 @@ test('selectIndexFile - toggles collapsed path and updates state', async () => {
     ],
     maxLineY: 2,
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'IconTheme.getIcons',
       [
@@ -83,7 +83,7 @@ test('selectIndexFile - uncollapse path when already collapsed', async () => {
     listItems: state.items,
     maxLineY: 3,
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'IconTheme.getIcons',
       [

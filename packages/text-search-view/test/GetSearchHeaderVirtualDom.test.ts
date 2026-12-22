@@ -11,7 +11,7 @@ test('getSearchHeaderVirtualDom - with no flags', () => {
   const matchCount = 0
   const focus = 0
   const dom = GetSearchHeaderVirtualDom.getSearchHeaderVirtualDom(flags, message, errorMessage, matchCount, focus, '')
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 2,
       className: 'SearchHeader',
@@ -171,7 +171,7 @@ test('getSearchHeaderVirtualDom - with limit hit warning', () => {
   const limitHitWarning = 'Too many results found'
   const dom = GetSearchHeaderVirtualDom.getSearchHeaderVirtualDom(flags, message, errorMessage, matchCount, focus, limitHitWarning)
   expect(dom[0].childCount).toBe(3)
-  expect(dom.slice(-2)).toEqual([
+  expect(dom.slice(-2)).toStrictEqual([
     {
       childCount: 1,
       className: 'SearchWarningMessage',

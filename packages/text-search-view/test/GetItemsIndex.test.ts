@@ -20,7 +20,7 @@ test('getItemsIndex - list view uses the same index', () => {
 
 test('getItemsIndex - tree view maps rows to flat result indices', () => {
   const listItems = getTreeListItems(items)
-  expect(listItems.map((item) => item.text)).toEqual(['src', 'src/a.ts', 'a1', 'src/b.ts', 'b1', 'b2', 'root.txt', 'r1'])
+  expect(listItems.map((item) => item.text)).toStrictEqual(['src', 'src/a.ts', 'a1', 'src/b.ts', 'b1', 'b2', 'root.txt', 'r1'])
   expect(getItemsIndex(items, listItems, ViewMode.Tree, 0)).toBe(-1)
   expect(getItemsIndex(items, listItems, ViewMode.Tree, 1)).toBe(0)
   expect(getItemsIndex(items, listItems, ViewMode.Tree, 2)).toBe(1)

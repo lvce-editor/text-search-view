@@ -4,7 +4,7 @@ import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctio
 import * as GetSearchDetailsToggleVirtualDom from '../src/parts/GetSearchDetailsToggleVirtualDom/GetSearchDetailsToggleVirtualDom.ts'
 
 test('getSearchDetailsToggleVirtualDom', () => {
-  expect(GetSearchDetailsToggleVirtualDom.getSearchDetailsToggleVirtualDom()).toEqual([
+  expect(GetSearchDetailsToggleVirtualDom.getSearchDetailsToggleVirtualDom()).toStrictEqual([
     {
       ariaLabel: 'Toggle Search Details',
       childCount: 1,

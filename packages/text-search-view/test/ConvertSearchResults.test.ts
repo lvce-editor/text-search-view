@@ -13,7 +13,7 @@ test('convertSearchResults - converts flat array to hierarchical structure', () 
   ]
 
   const result = ConvertSearchResults.convertSearchResults(flatResults)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       isExpanded: true,
       matches: [

@@ -44,7 +44,7 @@ test('createMatchTree creates tree from search results', () => {
 
   const result = createMatchTree(results)
 
-  expect(result).toEqual({
+  expect({ ...result }).toStrictEqual({
     'file1.ts': [
       {
         end: 5,
@@ -76,7 +76,7 @@ test('createMatchTree creates tree from search results', () => {
 test('createMatchTree handles empty results', () => {
   const results: SearchResult[] = []
   const result = createMatchTree(results)
-  expect(result).toEqual({})
+  expect({ ...result }).toStrictEqual({})
 })
 
 test('createMatchTree handles single file with no matches', () => {
@@ -90,7 +90,7 @@ test('createMatchTree handles single file with no matches', () => {
     },
   ]
   const result = createMatchTree(results)
-  expect(result).toEqual({
+  expect({ ...result }).toStrictEqual({
     'file1.ts': [],
   })
 })

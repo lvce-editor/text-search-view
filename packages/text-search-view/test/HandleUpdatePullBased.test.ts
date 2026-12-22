@@ -95,7 +95,9 @@ test('handleUpdate - routes to pull-based mode for file protocol and computes su
     usePullBasedSearch: true,
   })
   expect(seenUid).toBe(101)
-  expect(mockRendererWorker.invocations).toEqual([['MeasureTextHeight.measureTextBlockHeight', expect.any(String), 'custom-font', 14, '20px', 97]])
+  expect(mockRendererWorker.invocations).toStrictEqual([
+    ['MeasureTextHeight.measureTextBlockHeight', expect.any(String), 'custom-font', 14, '20px', 97],
+  ])
 })
 
 test('handleUpdatePullBased - disables pull-based mode for non-file protocol and ignores default excludes when flag is off', async () => {

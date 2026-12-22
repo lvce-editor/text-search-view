@@ -6,7 +6,7 @@ import * as GetSearchHeaderDetailsCollapsedVirtualDom from '../src/parts/GetSear
 test('getSearchHeaderDetailsCollapsedVirtualDom', () => {
   const message = 'test message'
   const dom = GetSearchHeaderDetailsCollapsedVirtualDom.getSearchHeaderDetailsCollapsedVirtualDom(message)
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 2,
       className: 'SearchHeaderDetails',

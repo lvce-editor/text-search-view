@@ -16,7 +16,7 @@ test.skip('removeIndex - returns state unchanged', async () => {
   }
 
   const result = await RemoveIndex.removeIndex(state, 0)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
   })
 })
@@ -30,7 +30,7 @@ test.skip('removeIndex - with empty state', async () => {
   }
 
   const result = await RemoveIndex.removeIndex(state, 0)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
   })
 })
@@ -48,7 +48,7 @@ test.skip('removeIndex - with file item', async () => {
   }
 
   const result = await RemoveIndex.removeIndex(state, 0)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
   })
 })
@@ -66,7 +66,7 @@ test.skip('removeIndex - with match item', async () => {
   }
 
   const result = await RemoveIndex.removeIndex(state, 1)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
   })
 })
@@ -80,7 +80,7 @@ test.skip('removeIndex - with invalid index', async () => {
   }
 
   const result = await RemoveIndex.removeIndex(state, 10)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
   })
 })

@@ -15,7 +15,7 @@ test('doRender - no changes returns empty commands', () => {
   SearchViewStates.set(1, oldState, oldState)
 
   const commands = Render.doRender(1)
-  expect(commands).toEqual([])
+  expect(commands).toStrictEqual([])
 })
 
 test('doRender - renders items when changed', () => {
@@ -30,7 +30,7 @@ test('doRender - renders items when changed', () => {
   SearchViewStates.set(1, oldState, newState)
 
   const commands = Render.doRender(1)
-  expect(commands).toEqual([
+  expect(commands).toStrictEqual([
     ['Viewlet.setPatches', 1, expect.any(Array)],
     ['Viewlet.setCss', 1, expect.any(String)],
   ])

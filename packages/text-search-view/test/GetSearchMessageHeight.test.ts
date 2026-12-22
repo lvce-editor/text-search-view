@@ -13,7 +13,7 @@ test('measures a collapsed message using the available text width', async () => 
   })
 
   expect(await getSearchMessageHeight('long replacement message', 200, 0, 'system-ui', 13, 13, 52, 30)).toBe(65)
-  expect(mockRpc.invocations).toEqual([['TextMeasurement.measureTextBlockHeight', 'long replacement message', 'system-ui', 13, 13, 148]])
+  expect(mockRpc.invocations).toStrictEqual([['TextMeasurement.measureTextBlockHeight', 'long replacement message', 'system-ui', 13, 13, 148]])
 })
 
 test('accounts for the expanded details padding', async () => {
@@ -22,7 +22,7 @@ test('accounts for the expanded details padding', async () => {
   })
 
   expect(await getSearchMessageHeight('message', 200, SearchFlags.DetailsExpanded, 'system-ui', 13, 13, 52, 30)).toBe(30)
-  expect(mockRpc.invocations).toEqual([['TextMeasurement.measureTextBlockHeight', 'message', 'system-ui', 13, 13, 170]])
+  expect(mockRpc.invocations).toStrictEqual([['TextMeasurement.measureTextBlockHeight', 'message', 'system-ui', 13, 13, 170]])
 })
 
 test('measures the open in editor link when it is rendered', async () => {
@@ -31,7 +31,7 @@ test('measures the open in editor link when it is rendered', async () => {
   })
 
   expect(await getSearchMessageHeight('645 results in 56 files', 200, 0, 'system-ui', 13, 13, 52, 30, true)).toBe(39)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TextMeasurement.measureTextBlockHeight', '645 results in 56 files - Open in editor', 'system-ui', 13, 13, 148],
   ])
 })
@@ -42,5 +42,5 @@ test('uses custom search message measurement properties', async () => {
   })
 
   expect(await getSearchMessageHeight('message', 200, SearchFlags.DetailsExpanded, 'monospace', 18, 20, 80, 60)).toBe(53)
-  expect(mockRpc.invocations).toEqual([['TextMeasurement.measureTextBlockHeight', 'message', 'monospace', 18, 20, 140]])
+  expect(mockRpc.invocations).toStrictEqual([['TextMeasurement.measureTextBlockHeight', 'message', 'monospace', 18, 20, 140]])
 })

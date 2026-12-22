@@ -24,14 +24,14 @@ test('loads preferences in parallel', async () => {
   const result = await loadPreferences([])
 
   expect(mockRpc.invocations).toHaveLength(5)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     defaultExcludes: ['**/excluded'],
     maxResults: 15_000,
     refineResultsWhileTyping: true,
     showOpenInEditorLink: true,
     usePullBasedSearch: true,
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['Preferences.get', 'search.exclude'],
     ['Preferences.get', 'textSearch.maxResults'],
     ['Preferences.get', 'Search.showOpenInEditorLink'],

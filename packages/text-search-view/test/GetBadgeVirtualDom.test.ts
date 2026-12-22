@@ -4,7 +4,7 @@ import * as GetBadgeVirtualDom from '../src/parts/GetBadgeVirtualDom/GetBadgeVir
 
 test('getBadgeVirtualDom - returns correct structure with custom class and count', () => {
   const count = '42'
-  expect(GetBadgeVirtualDom.getBadgeVirtualDom(count)).toEqual([
+  expect(GetBadgeVirtualDom.getBadgeVirtualDom(count)).toStrictEqual([
     {
       childCount: 1,
       className: 'Badge SearchBadge',

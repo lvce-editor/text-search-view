@@ -73,7 +73,7 @@ test('getSearchVirtualDom returns correct virtual DOM structure', () => {
     42,
   )
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'Viewlet Search Search-42',

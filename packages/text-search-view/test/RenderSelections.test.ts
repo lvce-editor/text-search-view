@@ -13,7 +13,7 @@ test('renderSelections - returns empty array when states are the same', () => {
   }
 
   const result = renderSelections(oldState, newState)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('renderSelections - returns empty array when SearchValue selection changes', () => {
@@ -51,7 +51,7 @@ test('renderSelections - returns empty array when SearchValue selection changes'
   }
 
   const result = renderSelections(oldState, newState)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('renderSelections - returns empty array when ReplaceValue selection changes', () => {
@@ -89,7 +89,7 @@ test('renderSelections - returns empty array when ReplaceValue selection changes
   }
 
   const result = renderSelections(oldState, newState)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('renderSelections - returns empty array when FilesToInclude selection changes', () => {
@@ -127,7 +127,7 @@ test('renderSelections - returns empty array when FilesToInclude selection chang
   }
 
   const result = renderSelections(oldState, newState)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('renderSelections - returns empty array when FilesToExclude selection changes', () => {
@@ -165,7 +165,7 @@ test('renderSelections - returns empty array when FilesToExclude selection chang
   }
 
   const result = renderSelections(oldState, newState)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('renderSelections - returns empty array when multiple selections change', () => {
@@ -214,5 +214,5 @@ test('renderSelections - returns empty array when multiple selections change', (
   }
 
   const result = renderSelections(oldState, newState)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

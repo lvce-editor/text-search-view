@@ -33,7 +33,7 @@ test('renderCss - returns SetCss command with generated css', () => {
   }
 
   const result = renderCss(oldState, newState)
-  expect(result).toEqual([ViewletCommand.SetCss, uid, expect.any(String)])
+  expect(result).toStrictEqual([ViewletCommand.SetCss, uid, expect.any(String)])
 
   const css = result[2] as string
   expect(css).toContain('height: 61px;')

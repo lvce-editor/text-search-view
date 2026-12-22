@@ -56,7 +56,7 @@ test('getDisplayResults', () => {
       false,
       results,
     ),
-  ).toEqual([
+  ).toStrictEqual([
     {
       badgeText: '3',
       depth: 0,

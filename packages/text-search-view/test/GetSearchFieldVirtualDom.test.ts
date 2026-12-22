@@ -10,7 +10,7 @@ test('NotReadableError', () => {
   const onInput = 'handleInput'
   const insideButtons: readonly InputAction[] = []
   const outsideButtons: readonly InputAction[] = []
-  expect(GetSearchFieldVirtualDom.getSearchFieldVirtualDom(name, placeholder, onInput, insideButtons, outsideButtons)).toEqual([
+  expect(GetSearchFieldVirtualDom.getSearchFieldVirtualDom(name, placeholder, onInput, insideButtons, outsideButtons)).toStrictEqual([
     {
       childCount: 2,
       className: 'SearchField',
@@ -47,7 +47,7 @@ test('getSearchFieldVirtualDom - with error', () => {
   const insideButtons: readonly InputAction[] = []
   const outsideButtons: readonly InputAction[] = []
   const hasError = true
-  expect(GetSearchFieldVirtualDom.getSearchFieldVirtualDom(name, placeholder, onInput, insideButtons, outsideButtons, hasError)).toEqual([
+  expect(GetSearchFieldVirtualDom.getSearchFieldVirtualDom(name, placeholder, onInput, insideButtons, outsideButtons, hasError)).toStrictEqual([
     {
       childCount: 2,
       className: 'SearchField SearchFieldError',

@@ -15,7 +15,7 @@ test('removeDirectoryFromItems - removes all files below the folder', () => {
 
   const result = removeDirectoryFromItems(items, 'src')
 
-  expect(result.newItems.map((item) => item.text)).toEqual(['./source/x.ts', 'x1'])
+  expect(result.newItems.map((item) => item.text)).toStrictEqual(['./source/x.ts', 'x1'])
   expect(result.newFileCount).toBe(1)
   expect(result.newMatchCount).toBe(1)
 })

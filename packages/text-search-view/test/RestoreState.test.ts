@@ -5,7 +5,7 @@ import * as SearchFlags from '../src/parts/SearchFlags/SearchFlags.ts'
 test('restoreState - with empty state', () => {
   const state = {}
   const result = restoreState(state)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     excludeValue: '',
     flags: SearchFlags.UseIgnoreFiles,
     focus: 0,
@@ -23,7 +23,7 @@ test('restoreState - with empty state', () => {
 
 test('restoreState - with null state', () => {
   const result = restoreState(null)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     excludeValue: '',
     flags: SearchFlags.UseIgnoreFiles,
     focus: 0,
@@ -49,7 +49,7 @@ test('restoreState - with basic state', () => {
   const result = restoreState(state)
   const expectedFlags =
     SearchFlags.PreserveCase | SearchFlags.ReplaceExpanded | SearchFlags.MatchCase | SearchFlags.MatchWholeWord | SearchFlags.UseRegularExpression
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     excludeValue: 'node_modules',
     flags: expectedFlags,
     focus: 0,

@@ -15,7 +15,7 @@ test('copyPath - no focused item returns same state', async () => {
 
   const result = await CopyPath.copyPath(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('copyPath - copies text from focused item', async () => {
@@ -31,5 +31,5 @@ test('copyPath - copies text from focused item', async () => {
 
   const result = await CopyPath.copyPath(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'test text']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'test text']])
 })

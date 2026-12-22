@@ -22,8 +22,8 @@ test('handleIconThemeChange updates icons for visible items', async () => {
   }
   const newState = await HandleIconThemeChange.handleIconThemeChange(state)
   expect(newState).not.toBe(state)
-  expect(newState.icons).toEqual(['icon1', 'icon1'])
-  expect(mockRpc.invocations).toEqual([
+  expect(newState.icons).toStrictEqual(['icon1', 'icon1'])
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'IconTheme.getIcons',
       [
@@ -46,8 +46,8 @@ test('handleIconThemeChange handles empty items array', async () => {
   }
   const newState = await HandleIconThemeChange.handleIconThemeChange(state)
   expect(newState).not.toBe(state)
-  expect(newState.icons).toEqual([])
-  expect(mockRpc.invocations).toEqual([])
+  expect(newState.icons).toStrictEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('handleIconThemeChange requests icons for visible filtered items', async () => {
@@ -68,7 +68,7 @@ test('handleIconThemeChange requests icons for visible filtered items', async ()
 
   const newState = await HandleIconThemeChange.handleIconThemeChange(state)
 
-  expect(newState.icons).toEqual(['file2-icon'])
-  expect(newState.fileIconCache).toEqual({ 'file2.txt': 'file2-icon' })
-  expect(mockRpc.invocations).toEqual([['IconTheme.getIcons', [{ name: 'file2.txt', type: 1 }]]])
+  expect(newState.icons).toStrictEqual(['file2-icon'])
+  expect(newState.fileIconCache).toStrictEqual({ 'file2.txt': 'file2-icon' })
+  expect(mockRpc.invocations).toStrictEqual([['IconTheme.getIcons', [{ name: 'file2.txt', type: 1 }]]])
 })

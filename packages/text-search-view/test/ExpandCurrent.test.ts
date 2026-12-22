@@ -43,7 +43,7 @@ test('expandCurrent expands the focused file result', async () => {
     listItems: state.items,
     maxLineY: 3,
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'IconTheme.getIcons',
       [
@@ -75,7 +75,7 @@ test('expandCurrent does nothing for non-expandable items', async () => {
   const result = await expandCurrent(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('expandCurrent does nothing without a focused item', async () => {

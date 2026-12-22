@@ -23,7 +23,7 @@ test('clearSearchResults - clears state and focuses search input', () => {
 
   const result = ClearSearchResults.clearSearchResults(state)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     focus: WhenExpression.FocusSearchInput,
     focusSource: InputSource.Script,
@@ -56,7 +56,7 @@ test('clearSearchResults - resets result counts so the open in editor link is hi
 
   expect(result.fileCount).toBe(0)
   expect(result.matchCount).toBe(0)
-  expect(result.listItems).toEqual([])
+  expect(result.listItems).toStrictEqual([])
   expect(result.message).toBe('')
   const nodes = GetSearchHeaderDetailsCollapsedVirtualDom.getSearchHeaderDetailsCollapsedVirtualDom(
     result.message,

@@ -36,10 +36,6 @@ export const renderEventListeners = (): readonly DomEventListener[] => {
       params: ['handleListPointerDown', EventExpression.Button, EventExpression.TargetName],
     },
     {
-      name: DomEventListenerFunctions.HandleToggleButtonClick,
-      params: ['handleToggleButtonClick'],
-    },
-    {
       name: DomEventListenerFunctions.HandleListFocus,
       params: ['handleListFocus'],
     },
