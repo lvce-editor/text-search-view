@@ -15,6 +15,10 @@ name: Integration
         description: Optional test file name prefix for a focused integration run
         required: false
         type: string
+
+permissions:
+  contents: read
+
 jobs:
   integration:
     strategy:
