@@ -19,7 +19,7 @@ test('handleContextMenuKeyboard uses the focused index', async () => {
   const result = await ViewletSearchHandleContextMenuKeyBoard.handleContextMenuKeyboard(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', state.uid, 18, 100, 200, { index: 2, menuId: 18 }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', state.uid, 18, 100, 200, { index: 2, menuId: 18 }]])
 })
 
 test('handleContextMenuKeyboard falls back to the list-focused index', async () => {
@@ -37,5 +37,5 @@ test('handleContextMenuKeyboard falls back to the list-focused index', async () 
   const result = await ViewletSearchHandleContextMenuKeyBoard.handleContextMenuKeyboard(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', state.uid, 18, 100, 200, { index: 3, menuId: 18 }]])
+  expect(mockRpc.invocations).toStrictEqual([['ContextMenu.show2', state.uid, 18, 100, 200, { index: 3, menuId: 18 }]])
 })

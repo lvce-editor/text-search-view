@@ -9,7 +9,7 @@ test('writeText - writes text to clipboard', async () => {
 
   await ClipBoard.writeText('test text')
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'test text']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'test text']])
 })
 
 test('writeText - writes empty string to clipboard', async () => {
@@ -19,7 +19,7 @@ test('writeText - writes empty string to clipboard', async () => {
 
   await ClipBoard.writeText('')
 
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', '']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', '']])
 })
 
 test('readText - reads text from clipboard', async () => {
@@ -30,7 +30,7 @@ test('readText - reads text from clipboard', async () => {
   const result = await ClipBoard.readText()
 
   expect(result).toBe('clipboard content')
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readText']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readText']])
 })
 
 test('readText - reads empty string from clipboard', async () => {
@@ -41,5 +41,5 @@ test('readText - reads empty string from clipboard', async () => {
   const result = await ClipBoard.readText()
 
   expect(result).toBe('')
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readText']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readText']])
 })

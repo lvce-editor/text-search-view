@@ -6,7 +6,7 @@ test('getLabelVirtualDom', () => {
   const matchLength = 1
   const matchStart = 1
   const replacement = 'd'
-  expect(GetLabelVirtualDom.getLabelVirtualDom(displayText, matchLength, matchStart, replacement)).toEqual([
+  expect(GetLabelVirtualDom.getLabelVirtualDom(displayText, matchLength, matchStart, replacement)).toStrictEqual([
     {
       childCount: 4,
       className: 'Label Grow',
@@ -48,7 +48,7 @@ test('getLabelVirtualDom', () => {
 test('getLabelVirtualDom - displays only the first line of a multiline replacement', () => {
   const result = GetLabelVirtualDom.getLabelVirtualDom('abc', 1, 1, 'x\ny')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 4,
       className: 'Label Grow',
@@ -92,7 +92,7 @@ test('no match', () => {
   const matchLength = 0
   const matchStart = 0
   const replacement = ''
-  expect(GetLabelVirtualDom.getLabelVirtualDom(displayText, matchLength, matchStart, replacement)).toEqual([
+  expect(GetLabelVirtualDom.getLabelVirtualDom(displayText, matchLength, matchStart, replacement)).toStrictEqual([
     {
       childCount: 1,
       className: 'Label Grow',
@@ -111,7 +111,7 @@ test('no replacement', () => {
   const matchLength = 1
   const matchStart = 1
   const replacement = ''
-  expect(GetLabelVirtualDom.getLabelVirtualDom(displayText, matchLength, matchStart, replacement)).toEqual([
+  expect(GetLabelVirtualDom.getLabelVirtualDom(displayText, matchLength, matchStart, replacement)).toStrictEqual([
     {
       childCount: 3,
       className: 'Label Grow',

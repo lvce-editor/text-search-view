@@ -43,12 +43,12 @@ test('handleWheel updates file icons when the visible range changes', async () =
 
   expect(result.minLineY).toBe(1)
   expect(result.maxLineY).toBe(4)
-  expect(result.icons).toEqual(['', 'file-1-icon', ''])
-  expect(result.fileIconCache).toEqual({
+  expect(result.icons).toStrictEqual(['', 'file-1-icon', ''])
+  expect(result.fileIconCache).toStrictEqual({
     'file-0.css': 'file-0-icon',
     'file-1.css': 'file-1-icon',
   })
-  expect(mockRpc.invocations).toEqual([['IconTheme.getIcons', [{ name: 'file-1.css', type: 1 }]]])
+  expect(mockRpc.invocations).toStrictEqual([['IconTheme.getIcons', [{ name: 'file-1.css', type: 1 }]]])
 })
 
 test('handleWheel preserves file icons while scrolling within the same visible range', async () => {
@@ -69,5 +69,5 @@ test('handleWheel preserves file icons while scrolling within the same visible r
   const result = await handleWheel(state, 0, 1)
 
   expect(result.icons).toBe(state.icons)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

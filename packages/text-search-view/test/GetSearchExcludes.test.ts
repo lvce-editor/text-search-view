@@ -7,8 +7,8 @@ test('getSearchExcludes - returns search exclude patterns', async () => {
     'Preferences.get': () => ['**/excluded', '**/result.txt'],
   })
 
-  await expect(GetSearchExcludes.getSearchExcludes()).resolves.toEqual(['**/excluded', '**/result.txt'])
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'search.exclude']])
+  await expect(GetSearchExcludes.getSearchExcludes()).resolves.toStrictEqual(['**/excluded', '**/result.txt'])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'search.exclude']])
 })
 
 test('getSearchExcludes - ignores invalid array entries', async () => {
@@ -16,8 +16,8 @@ test('getSearchExcludes - ignores invalid array entries', async () => {
     'Preferences.get': () => ['**/excluded', false, undefined, 1],
   })
 
-  await expect(GetSearchExcludes.getSearchExcludes()).resolves.toEqual(['**/excluded'])
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'search.exclude']])
+  await expect(GetSearchExcludes.getSearchExcludes()).resolves.toStrictEqual(['**/excluded'])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'search.exclude']])
 })
 
 test('getSearchExcludes - supports legacy object settings', async () => {
@@ -29,8 +29,8 @@ test('getSearchExcludes - supports legacy object settings', async () => {
     }),
   })
 
-  await expect(GetSearchExcludes.getSearchExcludes()).resolves.toEqual(['**/excluded', '**/result.txt'])
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'search.exclude']])
+  await expect(GetSearchExcludes.getSearchExcludes()).resolves.toStrictEqual(['**/excluded', '**/result.txt'])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'search.exclude']])
 })
 
 test('getSearchExcludes - returns no patterns for invalid values', async () => {
@@ -40,14 +40,14 @@ test('getSearchExcludes - returns no patterns for invalid values', async () => {
       'Preferences.get': () => value,
     })
 
-    await expect(GetSearchExcludes.getSearchExcludes()).resolves.toEqual([])
-    expect(mockRpc.invocations).toEqual([['Preferences.get', 'search.exclude']])
+    await expect(GetSearchExcludes.getSearchExcludes()).resolves.toStrictEqual([])
+    expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'search.exclude']])
   }
 })
 
 test('getSearchExcludes - returns fallback when preferences are unavailable', async () => {
   using mockRpc = RendererWorker.registerMockRpc({})
 
-  await expect(GetSearchExcludes.getSearchExcludes(['.git', 'node_modules'])).resolves.toEqual(['.git', 'node_modules'])
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'search.exclude']])
+  await expect(GetSearchExcludes.getSearchExcludes(['.git', 'node_modules'])).resolves.toStrictEqual(['.git', 'node_modules'])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'search.exclude']])
 })

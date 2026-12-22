@@ -13,14 +13,14 @@ test('getTextSearchResultCounts returns correct counts for mixed results', () =>
   ]
 
   const resultCounts = getTextSearchResultCounts(results)
-  expect(resultCounts).toEqual({ fileCount: 2, resultCount: 2 })
+  expect(resultCounts).toStrictEqual({ fileCount: 2, resultCount: 2 })
 })
 
 test('getTextSearchResultCounts returns zero counts for empty results', () => {
   const results: readonly SearchResult[] = []
 
   const resultCounts = getTextSearchResultCounts(results)
-  expect(resultCounts).toEqual({ fileCount: 0, resultCount: 0 })
+  expect(resultCounts).toStrictEqual({ fileCount: 0, resultCount: 0 })
 })
 
 test('getTextSearchResultCounts counts only files', () => {
@@ -30,7 +30,7 @@ test('getTextSearchResultCounts counts only files', () => {
   ]
 
   const resultCounts = getTextSearchResultCounts(results)
-  expect(resultCounts).toEqual({ fileCount: 2, resultCount: 0 })
+  expect(resultCounts).toStrictEqual({ fileCount: 2, resultCount: 0 })
 })
 
 test('getTextSearchResultCounts counts only matches', () => {
@@ -40,5 +40,5 @@ test('getTextSearchResultCounts counts only matches', () => {
   ]
 
   const resultCounts = getTextSearchResultCounts(results)
-  expect(resultCounts).toEqual({ fileCount: 0, resultCount: 2 })
+  expect(resultCounts).toStrictEqual({ fileCount: 0, resultCount: 2 })
 })

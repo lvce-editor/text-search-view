@@ -67,7 +67,7 @@ test('handleInputSelectionChange updates SearchValue selection', async () => {
   const result = await handleInputSelectionChange(state, 'SearchValue', 5, 10)
 
   expect(result).not.toBe(state)
-  expect(result.selections.SearchValue).toEqual({
+  expect(result.selections.SearchValue).toStrictEqual({
     end: 10,
     start: 5,
   })
@@ -102,7 +102,7 @@ test('handleInputSelectionChange updates ReplaceValue selection', async () => {
   const result = await handleInputSelectionChange(state, 'ReplaceValue', 7, 12)
 
   expect(result).not.toBe(state)
-  expect(result.selections.ReplaceValue).toEqual({
+  expect(result.selections.ReplaceValue).toStrictEqual({
     end: 12,
     start: 7,
   })
@@ -137,7 +137,7 @@ test('handleInputSelectionChange updates FilesToInclude selection', async () => 
   const result = await handleInputSelectionChange(state, 'FilesToInclude', 8, 15)
 
   expect(result).not.toBe(state)
-  expect(result.selections.FilesToInclude).toEqual({
+  expect(result.selections.FilesToInclude).toStrictEqual({
     end: 15,
     start: 8,
   })
@@ -172,7 +172,7 @@ test('handleInputSelectionChange updates FilesToExclude selection', async () => 
   const result = await handleInputSelectionChange(state, 'FilesToExclude', 20, 25)
 
   expect(result).not.toBe(state)
-  expect(result.selections.FilesToExclude).toEqual({
+  expect(result.selections.FilesToExclude).toStrictEqual({
     end: 25,
     start: 20,
   })

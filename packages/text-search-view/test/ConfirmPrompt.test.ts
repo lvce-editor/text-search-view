@@ -13,5 +13,5 @@ test('prompt - uses dialog worker', async () => {
   })
 
   await expect(prompt('Replace all?', options)).resolves.toBe(true)
-  expect(mockDialogRpc.invocations).toEqual([['ConfirmPrompt.prompt', 'Replace all?', options]])
+  expect(mockDialogRpc.invocations).toStrictEqual([['ConfirmPrompt.prompt', 'Replace all?', options]])
 })

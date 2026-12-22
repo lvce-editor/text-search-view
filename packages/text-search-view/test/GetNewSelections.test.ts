@@ -24,7 +24,7 @@ const selections: SelectionState = {
 test('getNewSelections moves the named selection to the end of the new value', () => {
   const result = GetNewSelections.getNewSelections(selections, 'SearchValue', 'new value')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...selections,
     SearchValue: {
       end: 9,

@@ -23,7 +23,7 @@ test('search virtual DOM uses default focus and initial values', () => {
 })
 
 test('search virtual DOM is empty during initial render', () => {
-  expect(getSearchVirtualDom([], 0, '', false, '', 0, 0, 0, 0, 22, 0, '', 0, true)).toEqual([])
+  expect(getSearchVirtualDom([], 0, '', false, '', 0, 0, 0, 0, 22, 0, '', 0, true)).toStrictEqual([])
 })
 
 test('search virtual DOM includes an input error', () => {

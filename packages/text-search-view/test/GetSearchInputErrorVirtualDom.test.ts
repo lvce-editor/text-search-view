@@ -4,7 +4,7 @@ import * as GetSearchInputErrorVirtualDom from '../src/parts/GetSearchInputError
 
 test('getSearchInputErrorVirtualDom - with error message', () => {
   const errorMessage = 'Invalid regular expression'
-  expect(GetSearchInputErrorVirtualDom.getSearchInputErrorVirtualDom(errorMessage)).toEqual([
+  expect(GetSearchInputErrorVirtualDom.getSearchInputErrorVirtualDom(errorMessage)).toStrictEqual([
     {
       childCount: 1,
       className: 'SearchInputError',
@@ -20,5 +20,5 @@ test('getSearchInputErrorVirtualDom - with error message', () => {
 })
 
 test('getSearchInputErrorVirtualDom - without error message', () => {
-  expect(GetSearchInputErrorVirtualDom.getSearchInputErrorVirtualDom('')).toEqual([])
+  expect(GetSearchInputErrorVirtualDom.getSearchInputErrorVirtualDom('')).toStrictEqual([])
 })

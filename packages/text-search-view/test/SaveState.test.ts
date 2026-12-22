@@ -19,7 +19,7 @@ test('saveState', () => {
 
   const result = saveState(state)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     collapsedPaths: [],
     excludeValue: 'node_modules',
     flags,

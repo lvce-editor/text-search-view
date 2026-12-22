@@ -46,7 +46,7 @@ test('collapseCurrent collapses the focused file result', async () => {
     ],
     maxLineY: 2,
   })
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'IconTheme.getIcons',
       [
@@ -78,7 +78,7 @@ test('collapseCurrent does nothing for non-expandable items', async () => {
   const result = await collapseCurrent(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('collapseCurrent does nothing without a focused item', async () => {

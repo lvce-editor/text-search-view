@@ -23,7 +23,7 @@ test('handleInputContextMenu calls ContextMenu.show2 with correct parameters', a
   const result = await HandleInputContextMenu.handleInputContextMenu(state, name, button, x, y)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       state.uid,
@@ -56,7 +56,7 @@ test('handleInputContextMenu works with different input name', async () => {
   const result = await HandleInputContextMenu.handleInputContextMenu(state, name, button, x, y)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ContextMenu.show2',
       state.uid,

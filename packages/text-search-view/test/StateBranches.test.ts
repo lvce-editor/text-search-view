@@ -20,7 +20,7 @@ test('handleHeaderFocusOut clears header focus', () => {
     focus: 1,
     focused: true,
   }
-  expect(handleHeaderFocusOut(state)).toEqual({
+  expect(handleHeaderFocusOut(state)).toStrictEqual({
     ...state,
     focus: 0,
     focused: false,
@@ -38,7 +38,7 @@ test('handleListFocus preserves an already focused list', async () => {
 
 test('handleListFocus focuses the list', async () => {
   const state = createDefaultState()
-  expect(await handleListFocus(state)).toEqual({
+  expect(await handleListFocus(state)).toStrictEqual({
     ...state,
     focus: WhenExpression.FocusSearchResults,
     listFocused: true,
@@ -51,7 +51,7 @@ test('handleListFocus repairs a stale search input focus context', async () => {
     focus: WhenExpression.FocusSearchInput,
     listFocused: true,
   }
-  expect(await handleListFocus(state)).toEqual({
+  expect(await handleListFocus(state)).toStrictEqual({
     ...state,
     focus: WhenExpression.FocusSearchResults,
   })
@@ -65,7 +65,7 @@ test('handleListPointerDown ignores named targets and non-left clicks', async ()
 
 test('handleListPointerDown focuses the list on a left click', async () => {
   const state = createDefaultState()
-  expect(await handleListPointerDown(state, MouseEventType.LeftClick)).toEqual({
+  expect(await handleListPointerDown(state, MouseEventType.LeftClick)).toStrictEqual({
     ...state,
     listFocused: true,
   })
@@ -93,9 +93,9 @@ test('removeCurrent falls back to the list focus index', async () => {
 
   const result = await removeCurrent(state)
 
-  expect(result.items).toEqual([])
+  expect(result.items).toStrictEqual([])
   expect(result.fileCount).toBe(0)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('removeCurrent prefers the focused index', async () => {
@@ -120,6 +120,6 @@ test('removeCurrent prefers the focused index', async () => {
 
   const result = await removeCurrent(state)
 
-  expect(result.items).toEqual([items[0]])
-  expect(mockRpc.invocations).toEqual([])
+  expect(result.items).toStrictEqual([items[0]])
+  expect(mockRpc.invocations).toStrictEqual([])
 })

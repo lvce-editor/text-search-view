@@ -14,7 +14,7 @@ test('focusSearchValueNext - with replace expanded', () => {
 
   const result = FocusSearchValueNext.focusSearchValueNext(state)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     focus: WhenExpression.FocusSearchReplaceInput,
     focusSource: InputSource.Script,
@@ -29,7 +29,7 @@ test('focusSearchValueNext - without replace expanded', () => {
 
   const result = FocusSearchValueNext.focusSearchValueNext(state)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     focus: WhenExpression.FocusSearchMatchCase,
     focusSource: InputSource.User,

@@ -47,7 +47,7 @@ test('handleResize - clamps delta and computes visible items when content overfl
   expect(result.maxLineY).toBe(10)
   expect(result.scrollBarHeight).toBe(50)
   expect(result.scrollBarY).toBe(50)
-  expect(result.icons).toEqual(['', '', '', '', ''])
+  expect(result.icons).toStrictEqual(['', '', '', '', ''])
   expect(result.fileIconCache).toBe(state.fileIconCache)
   expect(result.x).toBe(10)
   expect(result.y).toBe(20)
@@ -75,7 +75,7 @@ test('handleResize - sets scrollBarY to 0 when content fits in viewport', async 
   expect(result.maxLineY).toBe(3)
   expect(result.scrollBarHeight).toBe(0)
   expect(result.scrollBarY).toBe(0)
-  expect(result.icons).toEqual(['', '', ''])
+  expect(result.icons).toStrictEqual(['', '', ''])
 })
 
 test('handleResize - remeasures the message and updates the header height', async () => {
@@ -94,7 +94,7 @@ test('handleResize - remeasures the message and updates the header height', asyn
 
   expect(result.messageHeight).toBe(91)
   expect(result.headerHeight).toBe(122)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'TextMeasurement.measureTextBlockHeight',
       "Replaced 4 occurrences across 2 files with 'replacement-value-with-long-text'",
@@ -127,7 +127,7 @@ test('handleResize - includes the open in editor link in the measured message', 
 
   expect(result.messageHeight).toBe(39)
   expect(result.headerHeight).toBe(79)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['TextMeasurement.measureTextBlockHeight', '645 results in 56 files - Open in editor', 'system-ui', 13, 13, 118],
   ])
 })

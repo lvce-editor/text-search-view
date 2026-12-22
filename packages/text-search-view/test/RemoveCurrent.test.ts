@@ -12,7 +12,7 @@ test.skip('removeCurrent - no focused item returns state', async () => {
   }
 
   const result = await RemoveCurrent.removeCurrent(state)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
   })
 })
@@ -25,7 +25,7 @@ test.skip('removeCurrent - with focused item returns state', async () => {
   }
 
   const result = await RemoveCurrent.removeCurrent(state)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
   })
 })
@@ -41,7 +41,7 @@ test.skip('removeCurrent - with focused match item returns state', async () => {
   }
 
   const result = await RemoveCurrent.removeCurrent(state)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
   })
 })

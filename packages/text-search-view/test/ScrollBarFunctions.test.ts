@@ -22,7 +22,7 @@ test('getScrollBarY - calculates correct offset', () => {
 
 test('getNewDeltaPercent - clicked at top', () => {
   const result = ScrollBarFunctions.getNewDeltaPercent(100, 20, 5)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     handleOffset: 5,
     percent: 0,
   })
@@ -30,7 +30,7 @@ test('getNewDeltaPercent - clicked at top', () => {
 
 test('getNewDeltaPercent - clicked in middle', () => {
   const result = ScrollBarFunctions.getNewDeltaPercent(100, 20, 50)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     handleOffset: 10,
     percent: 0.5,
   })
@@ -38,7 +38,7 @@ test('getNewDeltaPercent - clicked in middle', () => {
 
 test('getNewDeltaPercent - clicked at bottom', () => {
   const result = ScrollBarFunctions.getNewDeltaPercent(100, 20, 91)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     handleOffset: 11,
     percent: 1,
   })

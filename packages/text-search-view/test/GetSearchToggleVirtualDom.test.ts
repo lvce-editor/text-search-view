@@ -5,7 +5,7 @@ import * as SearchFlags from '../src/parts/SearchFlags/SearchFlags.ts'
 
 test('getSearchToggleVirtualDom - not expanded', () => {
   const flags = 0
-  expect(GetSearchToggleVirtualDom.getSearchToggleVirtualDom(flags)).toEqual([
+  expect(GetSearchToggleVirtualDom.getSearchToggleVirtualDom(flags)).toStrictEqual([
     {
       ariaExpanded: false,
       ariaLabel: 'Toggle Replace',
@@ -26,7 +26,7 @@ test('getSearchToggleVirtualDom - not expanded', () => {
 
 test('getSearchToggleVirtualDom - expanded', () => {
   const flags = SearchFlags.ReplaceExpanded
-  expect(GetSearchToggleVirtualDom.getSearchToggleVirtualDom(flags)).toEqual([
+  expect(GetSearchToggleVirtualDom.getSearchToggleVirtualDom(flags)).toStrictEqual([
     {
       ariaExpanded: true,
       ariaLabel: 'Toggle Replace',

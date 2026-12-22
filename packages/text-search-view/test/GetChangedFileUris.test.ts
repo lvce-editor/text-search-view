@@ -4,8 +4,8 @@ import { getChangedFileUris } from '../src/parts/GetChangedFileUris/GetChangedFi
 
 test('getChangedFileUris - returns no uris without a root', async () => {
   using rendererRpc = RendererWorker.registerMockRpc({})
-  expect(await getChangedFileUris('')).toEqual([])
-  expect(rendererRpc.invocations).toEqual([])
+  expect(await getChangedFileUris('')).toStrictEqual([])
+  expect(rendererRpc.invocations).toStrictEqual([])
 })
 
 test('getChangedFileUris - collects files from all groups of all providers', async () => {
@@ -29,13 +29,13 @@ test('getChangedFileUris - collects files from all groups of all providers', asy
 
   const result = await getChangedFileUris('file:///workspace/')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'file:///workspace/src/staged.ts',
     'file:///workspace/src/modified.ts',
     'file:///workspace/new file.txt',
     'file:///workspace/absolute.ts',
   ])
-  expect(rendererRpc.invocations).toEqual([
+  expect(rendererRpc.invocations).toStrictEqual([
     ['ExtensionHostSourceControl.getEnabledProviderIds', 'file', 'file:///workspace/'],
     ['ExtensionHostSourceControl.getGroups', 'git', 'file:///workspace/'],
     ['ExtensionHostSourceControl.getGroups', 'other', 'file:///workspace/'],
@@ -50,16 +50,16 @@ test('getChangedFileUris - uses the file scheme for plain paths', async () => {
 
   const result = await getChangedFileUris('/workspace')
 
-  expect(result).toEqual(['/workspace/a.txt'])
-  expect(rendererRpc.invocations[0]).toEqual(['ExtensionHostSourceControl.getEnabledProviderIds', 'file', '/workspace'])
+  expect(result).toStrictEqual(['/workspace/a.txt'])
+  expect(rendererRpc.invocations[0]).toStrictEqual(['ExtensionHostSourceControl.getEnabledProviderIds', 'file', '/workspace'])
 })
 
 test('getChangedFileUris - ignores invalid provider results', async () => {
   using rendererRpc = RendererWorker.registerMockRpc({
     'ExtensionHostSourceControl.getEnabledProviderIds': () => undefined,
   })
-  expect(await getChangedFileUris('memfs:///workspace')).toEqual([])
-  expect(rendererRpc.invocations).toEqual([['ExtensionHostSourceControl.getEnabledProviderIds', 'memfs', 'memfs:///workspace']])
+  expect(await getChangedFileUris('memfs:///workspace')).toStrictEqual([])
+  expect(rendererRpc.invocations).toStrictEqual([['ExtensionHostSourceControl.getEnabledProviderIds', 'memfs', 'memfs:///workspace']])
 })
 
 test('getChangedFileUris - ignores invalid group results', async () => {
@@ -67,6 +67,6 @@ test('getChangedFileUris - ignores invalid group results', async () => {
     'ExtensionHostSourceControl.getEnabledProviderIds': () => ['git'],
     'ExtensionHostSourceControl.getGroups': () => undefined,
   })
-  expect(await getChangedFileUris('memfs:///workspace')).toEqual([])
+  expect(await getChangedFileUris('memfs:///workspace')).toStrictEqual([])
   expect(rendererRpc.invocations).toHaveLength(2)
 })

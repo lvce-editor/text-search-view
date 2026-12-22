@@ -32,8 +32,8 @@ test('textSearch - delegates searching to the text search worker', async () => {
 
   const result = await textSearch('file:///workspace', 'search term', options, '/assets', 1, 'search-1', 42)
 
-  expect(result).toEqual(completion)
-  expect(mockRpc.invocations).toEqual([['TextSearch.search', 'file:///workspace', 'search term', options, '/assets', 1, 'search-1', 42]])
+  expect(result).toStrictEqual(completion)
+  expect(mockRpc.invocations).toStrictEqual([['TextSearch.search', 'file:///workspace', 'search term', options, '/assets', 1, 'search-1', 42]])
 })
 
 test('textSearch - supplies open editor uris when the filter is enabled', async () => {
@@ -63,8 +63,8 @@ test('textSearch - supplies open editor uris when the filter is enabled', async 
 
   await textSearch('file:///workspace', 'needle', options, '/assets', 1, 'search-1', 42)
 
-  expect(rendererRpc.invocations).toEqual([['GetActiveEditor.getOpenEditorUris']])
-  expect(textSearchRpc.invocations).toEqual([
+  expect(rendererRpc.invocations).toStrictEqual([['GetActiveEditor.getOpenEditorUris']])
+  expect(textSearchRpc.invocations).toStrictEqual([
     [
       'TextSearch.search',
       'file:///workspace',
@@ -110,11 +110,11 @@ test('textSearch - supplies changed file uris when the filter is enabled', async
 
   await textSearch('file:///workspace', 'needle', options, '/assets', 1, 'search-1', 42)
 
-  expect(rendererRpc.invocations).toEqual([
+  expect(rendererRpc.invocations).toStrictEqual([
     ['ExtensionHostSourceControl.getEnabledProviderIds', 'file', 'file:///workspace'],
     ['ExtensionHostSourceControl.getGroups', 'git', 'file:///workspace'],
   ])
-  expect(textSearchRpc.invocations).toEqual([
+  expect(textSearchRpc.invocations).toStrictEqual([
     [
       'TextSearch.search',
       'file:///workspace',
@@ -143,8 +143,8 @@ test('textSearch - searches changed open editors when both filters are enabled',
 
   await textSearch('file:///workspace', 'needle', options, '/assets', 1, 'search-1', 42)
 
-  expect(rendererRpc.invocations[0]).toEqual(['GetActiveEditor.getOpenEditorUris'])
-  expect(textSearchRpc.invocations).toEqual([
+  expect(rendererRpc.invocations[0]).toStrictEqual(['GetActiveEditor.getOpenEditorUris'])
+  expect(textSearchRpc.invocations).toStrictEqual([
     [
       'TextSearch.search',
       'file:///workspace',
@@ -169,7 +169,7 @@ test('textSearch - searches no files when there are no changed files', async () 
 
   await textSearch('file:///workspace', 'needle', options, '/assets', 1, 'search-1', 42)
 
-  expect(textSearchRpc.invocations).toEqual([
+  expect(textSearchRpc.invocations).toStrictEqual([
     ['TextSearch.search', 'file:///workspace', 'needle', { ...options, openEditorUris: [] }, '/assets', 1, 'search-1', 42],
   ])
 })

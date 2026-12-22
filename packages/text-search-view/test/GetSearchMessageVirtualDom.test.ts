@@ -4,7 +4,7 @@ import * as DomEventListenerFunctions from '../src/parts/DomEventListenerFunctio
 import * as GetSearchMessageVirtualDom from '../src/parts/GetSearchMessageVirtualDom/GetSearchMessageVirtualDom.ts'
 
 test('getSearchMessageVirtualDom - shows the open in editor action for search results', () => {
-  expect(GetSearchMessageVirtualDom.getSearchMessageVirtualDom('645 results in 56 files', true, true)).toEqual([
+  expect(GetSearchMessageVirtualDom.getSearchMessageVirtualDom('645 results in 56 files', true, true)).toStrictEqual([
     {
       childCount: 3,
       className: 'ViewletSearchMessage ViewletSearchMessageIndented',

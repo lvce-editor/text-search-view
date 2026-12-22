@@ -7,7 +7,7 @@ test('getSearchActions - should return array of search actions', () => {
   const state = {
     ...createDefaultState(),
   }
-  expect(getActions(state)).toEqual([
+  expect(getActions(state)).toStrictEqual([
     {
       command: 'refresh',
       enabled: false,
@@ -57,7 +57,7 @@ test('getSearchActions - enables actions for a search pattern and results', () =
     items: [{ end: 0, lineNumber: 0, start: 0, text: 'file.txt', type: 1 }],
     value: 'test',
   }
-  expect(getActions(state).map(({ enabled }) => enabled)).toEqual([true, true, true, true, true])
+  expect(getActions(state).map(({ enabled }) => enabled)).toStrictEqual([true, true, true, true, true])
 })
 
 test('getSearchActions - disables the view toggle without a search pattern or results in list mode', () => {
@@ -66,7 +66,7 @@ test('getSearchActions - disables the view toggle without a search pattern or re
     items: [],
     value: '',
   }
-  expect(getActions(state)[3]).toEqual({
+  expect(getActions(state)[3]).toStrictEqual({
     command: '',
     enabled: false,
     icon: 'ListFlat',
@@ -83,7 +83,7 @@ test('getSearchActions - disables the view toggle without results in tree mode',
     value: 'test',
     viewMode: ViewMode.Tree,
   }
-  expect(getActions(state)[3]).toEqual({
+  expect(getActions(state)[3]).toStrictEqual({
     command: '',
     enabled: false,
     icon: 'ListTree',
@@ -100,7 +100,7 @@ test('getSearchActions - returns the action to switch back to a list in tree mod
     value: 'test',
     viewMode: ViewMode.Tree,
   }
-  expect(getActions(state)[3]).toEqual({
+  expect(getActions(state)[3]).toStrictEqual({
     command: '',
     enabled: true,
     icon: 'ListTree',
@@ -116,7 +116,7 @@ test('getSearchActions - enables the view toggle in list mode when there are res
     items: [{ end: 0, lineNumber: 0, start: 0, text: 'file.txt', type: 1 }],
     value: 'test',
   }
-  expect(getActions(state)[3]).toEqual({
+  expect(getActions(state)[3]).toStrictEqual({
     command: '',
     enabled: true,
     icon: 'ListFlat',

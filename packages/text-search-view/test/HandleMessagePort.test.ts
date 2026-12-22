@@ -74,12 +74,12 @@ test('renders a header click while its search is pending', async () => {
 
   const execution = rendererProcessRpc.invoke('Viewlet.executeViewletCommand', 7, 'handleHeaderClick', 'UseExcludeSettings')
   await rendered
-  expect(events).toEqual(['click', 'render'])
+  expect(events).toStrictEqual(['click', 'render'])
   resolveSearch()
   await execution
 
   expect(handleHeaderClick).toHaveBeenCalledWith(7, 'UseExcludeSettings')
-  expect(events).toEqual(['click', 'render', 'search done', 'render'])
+  expect(events).toStrictEqual(['click', 'render', 'search done', 'render'])
   expect(requestRender).toHaveBeenCalledTimes(2)
 
   await RendererProcessRegistry.dispose()

@@ -20,7 +20,7 @@ test('openSearchEditor - opens a search editor in the main area', async () => {
   expect(result).toBe(state)
   expect(mockRpc.invocations).toHaveLength(1)
   expect(mockRpc.invocations[0][0]).toBe('Main.openUri')
-  expect(mockRpc.invocations[0][1]).toEqual({
+  expect(mockRpc.invocations[0][1]).toStrictEqual({
     collapsedPaths: [],
     excludeValue: '',
     flags: expect.any(Number),

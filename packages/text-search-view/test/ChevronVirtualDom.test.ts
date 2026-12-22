@@ -3,7 +3,7 @@ import { VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import * as ChevronVirtualDom from '../src/parts/ChevronVirtualDom/ChevronVirtualDom.ts'
 
 test('getChevronDownVirtualDom', () => {
-  expect(ChevronVirtualDom.chevronDownVirtualDom).toEqual({
+  expect(ChevronVirtualDom.chevronDownVirtualDom).toStrictEqual({
     childCount: 0,
     className: 'Chevron MaskIconChevronDown',
     type: VirtualDomElements.Div,
@@ -11,7 +11,7 @@ test('getChevronDownVirtualDom', () => {
 })
 
 test('getChevronRightVirtualDom', () => {
-  expect(ChevronVirtualDom.chevronRightVirtualDom).toEqual({
+  expect(ChevronVirtualDom.chevronRightVirtualDom).toStrictEqual({
     childCount: 0,
     className: 'Chevron MaskIconChevronRight',
     type: VirtualDomElements.Div,

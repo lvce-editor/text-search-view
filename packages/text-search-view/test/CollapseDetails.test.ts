@@ -19,5 +19,5 @@ test.skip('collapseDetails - does nothing if already collapsed', async () => {
     flags: 0,
   }
   const newState = await CollapseDetails.collapseDetails(initialState)
-  expect(newState).toEqual(initialState)
+  expect(newState).toStrictEqual(initialState)
 })

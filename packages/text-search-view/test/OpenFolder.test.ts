@@ -9,5 +9,5 @@ test('openFolder', async () => {
 
   await OpenFolder.openFolder()
 
-  expect(mockRpc.invocations).toEqual([['Dialog.openFolder']])
+  expect(mockRpc.invocations).toStrictEqual([['Dialog.openFolder']])
 })

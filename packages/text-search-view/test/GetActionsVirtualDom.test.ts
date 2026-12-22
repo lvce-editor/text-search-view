@@ -23,7 +23,7 @@ test('getActionsVirtualDom - should return correct virtual dom structure', () =>
     },
   ]
 
-  expect(GetActionsVirtualDom.getActionsVirtualDom(actions)).toEqual([
+  expect(GetActionsVirtualDom.getActionsVirtualDom(actions)).toStrictEqual([
     {
       childCount: 2,
       className: 'Actions',
@@ -63,7 +63,7 @@ test('getActionsVirtualDom - should return correct virtual dom structure', () =>
 })
 
 test('getActionsVirtualDom - should handle empty actions array', () => {
-  expect(GetActionsVirtualDom.getActionsVirtualDom([])).toEqual([
+  expect(GetActionsVirtualDom.getActionsVirtualDom([])).toStrictEqual([
     {
       childCount: 0,
       className: 'Actions',

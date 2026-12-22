@@ -22,5 +22,5 @@ test('getIconsCached returns cached icons for files and directories', () => {
       src: 'folder-icon',
       'src/file.ts': 'file-icon',
     }),
-  ).toEqual(['folder-icon', 'file-icon', ''])
+  ).toStrictEqual(['folder-icon', 'file-icon', ''])
 })

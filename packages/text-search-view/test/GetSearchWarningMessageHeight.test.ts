@@ -12,7 +12,7 @@ test('uses the provided font and padding values', async () => {
   })
 
   expect(await getSearchWarningMessageHeight('warning', 200, 'custom-font', 14, 20, 12, 9)).toBe(49)
-  expect(mockRendererWorker.invocations).toEqual([['MeasureTextHeight.measureTextBlockHeight', 'warning', 'custom-font', 14, '20px', 188]])
+  expect(mockRendererWorker.invocations).toStrictEqual([['MeasureTextHeight.measureTextBlockHeight', 'warning', 'custom-font', 14, '20px', 188]])
 })
 
 test('uses a minimum available width of one', async () => {
@@ -21,5 +21,5 @@ test('uses a minimum available width of one', async () => {
   })
 
   expect(await getSearchWarningMessageHeight('warning', 5, 'custom-font', 14, 20, 12, 9)).toBe(29)
-  expect(mockRendererWorker.invocations).toEqual([['MeasureTextHeight.measureTextBlockHeight', 'warning', 'custom-font', 14, '20px', 1]])
+  expect(mockRendererWorker.invocations).toStrictEqual([['MeasureTextHeight.measureTextBlockHeight', 'warning', 'custom-font', 14, '20px', 1]])
 })

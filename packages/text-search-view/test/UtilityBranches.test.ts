@@ -32,7 +32,7 @@ const file = {
 }
 
 test('convertSearchResults ignores unknown result types', () => {
-  expect(convertSearchResults([{ ...file, type: 99 }])).toEqual([])
+  expect(convertSearchResults([{ ...file, type: 99 }])).toStrictEqual([])
 })
 
 test('createViewModel supports rendering folder paths', () => {
@@ -40,7 +40,7 @@ test('createViewModel supports rendering folder paths', () => {
     ...createDefaultState(),
     renderFolderPaths: true,
   })
-  expect(result.displayResults).toEqual([])
+  expect(result.displayResults).toStrictEqual([])
 })
 
 test('createViewModel computes non-zero scrollbar values', () => {
@@ -91,7 +91,7 @@ test('action virtual DOM supports disabled and unknown actions', () => {
     className: 'IconButton IconButtonDisabled',
     disabled: true,
   })
-  expect(getActionVirtualDom({ ...action, type: 99 })).toEqual([])
+  expect(getActionVirtualDom({ ...action, type: 99 })).toStrictEqual([])
 })
 
 test('getFileName preserves a bare file name', () => {
@@ -101,17 +101,17 @@ test('getFileName preserves a bare file name', () => {
 
 test('input actions expose enabled flags', () => {
   expect(getInputActionsExclude(SearchFlags.UseIgnoreFiles).inside[0].flag).toBe(InputActionFlag.CheckBoxEnabled)
-  expect(getInputActionsInclude(SearchFlags.ChangedFiles).inside.map(({ flag }) => flag)).toEqual([
+  expect(getInputActionsInclude(SearchFlags.ChangedFiles).inside.map(({ flag }) => flag)).toStrictEqual([
     InputActionFlag.CheckBoxEnabled,
     InputActionFlag.CheckBoxDisabled,
   ])
-  expect(getInputActionsInclude(SearchFlags.OpenEditors).inside.map(({ flag }) => flag)).toEqual([
+  expect(getInputActionsInclude(SearchFlags.OpenEditors).inside.map(({ flag }) => flag)).toStrictEqual([
     InputActionFlag.CheckBoxDisabled,
     InputActionFlag.CheckBoxEnabled,
   ])
 
   const actions = getInputActionsInput(SearchFlags.MatchCase | SearchFlags.MatchWholeWord | SearchFlags.UseRegularExpression)
-  expect(actions.inside.map(({ flag }) => flag)).toEqual([
+  expect(actions.inside.map(({ flag }) => flag)).toStrictEqual([
     InputActionFlag.CheckBoxEnabled,
     InputActionFlag.CheckBoxEnabled,
     InputActionFlag.CheckBoxEnabled,
@@ -119,11 +119,11 @@ test('input actions expose enabled flags', () => {
 })
 
 test('getMissingIconRequests omits cached files', () => {
-  expect(getMissingIconRequests([file], { 'src/file.ts': 'icon' })).toEqual([])
+  expect(getMissingIconRequests([file], { 'src/file.ts': 'icon' })).toStrictEqual([])
 })
 
 test('getMissingIconRequests requests directory icons', () => {
-  expect(getMissingIconRequests([{ ...file, isDirectory: true, text: 'src' }, file], {})).toEqual([
+  expect(getMissingIconRequests([{ ...file, isDirectory: true, text: 'src' }, file], {})).toStrictEqual([
     { name: 'src', path: 'src', type: DirentType.Directory },
     { name: 'file.ts', path: 'src/file.ts', type: DirentType.File },
   ])
@@ -161,7 +161,7 @@ test('getDisplayResult rejects unknown result types', () => {
 })
 
 test('getTextSearchResultCounts ignores unknown result types', () => {
-  expect(getTextSearchResultCounts([{ ...file, type: 99 }])).toEqual({
+  expect(getTextSearchResultCounts([{ ...file, type: 99 }])).toStrictEqual({
     fileCount: 0,
     resultCount: 0,
   })

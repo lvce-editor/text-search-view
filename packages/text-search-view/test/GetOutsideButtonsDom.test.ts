@@ -7,7 +7,7 @@ import * as InputActionFlag from '../src/parts/InputActionFlag/InputActionFlag.t
 
 test('getOutsideButtonsDom - no buttons', () => {
   const buttons: InputAction[] = []
-  expect(GetOutsideButtonsDom.getOutSideButtonsDom(buttons)).toEqual({
+  expect(GetOutsideButtonsDom.getOutSideButtonsDom(buttons)).toStrictEqual({
     postNodes: [],
     preNodes: [],
   })
@@ -29,7 +29,7 @@ test('getOutsideButtonsDom - multiple buttons', () => {
     },
   ]
   const items = GetOutsideButtonsDom.getOutSideButtonsDom(buttons)
-  expect(items).toEqual({
+  expect(items).toStrictEqual({
     postNodes: [
       {
         ariaChecked: undefined,

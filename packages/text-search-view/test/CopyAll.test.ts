@@ -16,7 +16,7 @@ test('copyAll - no focused item returns same state', async () => {
 
   const result = await CopyAll.copyAll(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('copyAll - copies all matches for focused file item', async () => {
@@ -36,7 +36,7 @@ test('copyAll - copies all matches for focused file item', async () => {
 
   const result = await CopyAll.copyAll(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'abc\nabx']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'abc\nabx']])
 })
 
 test('copyAll - copies all matches for focused match item', async () => {
@@ -58,7 +58,7 @@ test('copyAll - copies all matches for focused match item', async () => {
 
   const result = await CopyAll.copyAll(state)
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.writeText', 'abc\nabx']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.writeText', 'abc\nabx']])
 })
 
 test('copyAll - ignores an out-of-range focus index', async () => {

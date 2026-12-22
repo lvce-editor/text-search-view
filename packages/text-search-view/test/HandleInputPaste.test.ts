@@ -49,7 +49,7 @@ test('handleInputPaste - pastes text into SearchValue at cursor position', async
   expect(result.value).toBe('hellopasted world')
   expect(result.selections.SearchValue.start).toBe(17)
   expect(result.selections.SearchValue.end).toBe(17)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readText']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readText']])
 })
 
 test('handleInputPaste - replaces selected text in SearchValue', async () => {
@@ -85,7 +85,7 @@ test('handleInputPaste - replaces selected text in SearchValue', async () => {
   expect(result.value).toBe('new world')
   expect(result.selections.SearchValue.start).toBe(9)
   expect(result.selections.SearchValue.end).toBe(9)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readText']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readText']])
 })
 
 test('handleInputPaste - pastes text into ReplaceValue', async () => {
@@ -121,7 +121,7 @@ test('handleInputPaste - pastes text into ReplaceValue', async () => {
   expect(result.replacement).toBe('oldreplacement')
   expect(result.selections.ReplaceValue.start).toBe(14)
   expect(result.selections.ReplaceValue.end).toBe(14)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readText']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readText']])
 })
 
 test('handleInputPaste - pastes text into FilesToInclude', async () => {
@@ -157,7 +157,7 @@ test('handleInputPaste - pastes text into FilesToInclude', async () => {
   expect(result.includeValue).toBe('*.js*.ts')
   expect(result.selections.FilesToInclude.start).toBe(8)
   expect(result.selections.FilesToInclude.end).toBe(8)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readText']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readText']])
 })
 
 test('handleInputPaste - pastes text into FilesToExclude', async () => {
@@ -193,7 +193,7 @@ test('handleInputPaste - pastes text into FilesToExclude', async () => {
   expect(result.excludeValue).toBe('node_modules')
   expect(result.selections.FilesToExclude.start).toBe(12)
   expect(result.selections.FilesToExclude.end).toBe(12)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readText']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readText']])
 })
 
 test('handleInputPaste - handles empty clipboard text', async () => {
@@ -229,5 +229,5 @@ test('handleInputPaste - handles empty clipboard text', async () => {
   expect(result.value).toBe('te')
   expect(result.selections.SearchValue.start).toBe(2)
   expect(result.selections.SearchValue.end).toBe(2)
-  expect(mockRpc.invocations).toEqual([['ClipBoard.readText']])
+  expect(mockRpc.invocations).toStrictEqual([['ClipBoard.readText']])
 })

@@ -39,7 +39,7 @@ test('getSearchResultsVirtualDom', () => {
       deltaY,
       itemHeight,
     ),
-  ).toEqual([
+  ).toStrictEqual([
     {
       childCount: 1,
       className: 'Viewlet List Tree',

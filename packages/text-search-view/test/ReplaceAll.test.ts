@@ -38,7 +38,7 @@ test('replaceAll - replaces all matches and updates state', async () => {
 
   const result = await replaceAll(state)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     items: [],
     listItems: [],
@@ -46,7 +46,7 @@ test('replaceAll - replaces all matches and updates state', async () => {
     message: "Replaced 2 occurrences across 2 files with 'new-text'",
     minLineY: 0,
   })
-  expect(mockDialogRpc.invocations).toEqual([
+  expect(mockDialogRpc.invocations).toStrictEqual([
     [
       'ConfirmPrompt.prompt',
       "Replace 2 occurrences across 2 files with 'new-text'",
@@ -56,7 +56,7 @@ test('replaceAll - replaces all matches and updates state', async () => {
       },
     ],
   ])
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'BulkReplacement.applyBulkReplacement',
       [
@@ -114,7 +114,7 @@ test('replaceAll - user cancels replacement', async () => {
   const result = await replaceAll(state)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ConfirmPrompt.prompt',
       "Replace 2 occurrences across 2 files with 'new-text'",
@@ -185,7 +185,7 @@ test('replaceAllWithProgress - invalidates the active search before applying rep
   expect(currentState.message).toBe('Replacing 2 occurrences across 2 files…')
   expect(currentState.searchId).not.toBe('active-search')
   expect(currentState.searchId).not.toBe('')
-  expect(mockDialogRpc.invocations).toEqual([
+  expect(mockDialogRpc.invocations).toStrictEqual([
     [
       'ConfirmPrompt.prompt',
       "Replace 2 occurrences across 2 files with 'new-text'",
@@ -195,8 +195,8 @@ test('replaceAllWithProgress - invalidates the active search before applying rep
       },
     ],
   ])
-  expect(mockRpc.invocations[0]).toEqual(['Viewlet.requestRender', 500])
-  expect(mockRpc.invocations[1]).toEqual([
+  expect(mockRpc.invocations[0]).toStrictEqual(['Viewlet.requestRender', 500])
+  expect(mockRpc.invocations[1]).toStrictEqual([
     'BulkReplacement.applyBulkReplacement',
     [
       {
@@ -231,7 +231,7 @@ test('replaceAllWithProgress - invalidates the active search before applying rep
 
   expect(currentState.message).toBe('Replacing 2 occurrences across 2 files…')
   expect(SearchViewStates.get(currentState.uid).newState.message).toBe("Replaced 2 occurrences across 2 files with 'new-text'")
-  expect(mockRpc.invocations.at(-1)).toEqual(['Layout.handleWorkspaceRefresh'])
+  expect(mockRpc.invocations.at(-1)).toStrictEqual(['Layout.handleWorkspaceRefresh'])
 })
 
 test('replaceAllWithProgress - reports progress for the focused file', async () => {
@@ -281,7 +281,7 @@ test('replaceAllWithProgress - reports progress for the focused file', async () 
 
   expect(SearchViewStates.get(currentState.uid).newState.message).toBe("Replaced 1 occurrence across 1 file with 'new-text'")
   expect(mockRpc.invocations.length).toBeGreaterThan(0)
-  expect(mockDialogRpc.invocations[0]).toEqual([
+  expect(mockDialogRpc.invocations[0]).toStrictEqual([
     'ConfirmPrompt.prompt',
     "Replace 1 occurrence across 1 file with 'new-text'",
     {
@@ -360,7 +360,7 @@ test('replaceAllWithProgress - user cancels before progress is rendered', async 
   await replaceAllWithProgress(context)
 
   expect(currentState.message).toBe('1 result in 1 file')
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'ConfirmPrompt.prompt',
       "Replace 1 occurrence across 1 file with 'new-text'",
@@ -402,7 +402,7 @@ test('replaceAllWithProgress - renders completion directly when there are no mat
 
   expect(SearchViewStates.get(currentState.uid).newState.message).toBe("Replaced 0 occurrences across 0 files with 'new-text'")
   expect(SearchViewStates.get(currentState.uid).newState.searchId).toBe('')
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 })
 
 test('replaceAll - replaces all matches in focused file only and updates state', async () => {
@@ -440,7 +440,7 @@ test('replaceAll - replaces all matches in focused file only and updates state',
 
   const result = await replaceAll(state)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     fileCount: 1,
     finalDeltaY: 105,
@@ -451,14 +451,36 @@ test('replaceAll - replaces all matches in focused file only and updates state',
     ],
     listFocusedIndex: 0,
     listItems: [
-      { end: 0, lineNumber: 0, start: 0, text: 'file2.txt', type: TextSearchResultType.File },
-      { end: 2, lineNumber: 1, start: 0, text: 'match2', type: TextSearchResultType.Match },
+      {
+        depth: undefined,
+        end: 0,
+        endColumnIndex: undefined,
+        isDirectory: undefined,
+        lineNumber: 0,
+        rowIndex: undefined,
+        start: 0,
+        startColumnIndex: undefined,
+        text: 'file2.txt',
+        type: TextSearchResultType.File,
+      },
+      {
+        depth: undefined,
+        end: 2,
+        endColumnIndex: undefined,
+        isDirectory: undefined,
+        lineNumber: 1,
+        rowIndex: undefined,
+        start: 0,
+        startColumnIndex: undefined,
+        text: 'match2',
+        type: TextSearchResultType.Match,
+      },
     ],
     matchCount: 1,
     message: "Replaced 1 occurrence across 1 file with 'new-text'",
     scrollBarHeight: 85,
   })
-  expect(mockDialogRpc.invocations).toEqual([
+  expect(mockDialogRpc.invocations).toStrictEqual([
     [
       'ConfirmPrompt.prompt',
       "Replace 1 occurrence across 1 file with 'new-text'",
@@ -468,7 +490,7 @@ test('replaceAll - replaces all matches in focused file only and updates state',
       },
     ],
   ])
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     [
       'BulkReplacement.applyBulkReplacement',
       [

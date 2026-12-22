@@ -26,7 +26,7 @@ const match = (text: string): SearchResult => ({
 test('createParentFolderTree groups files and ignores matches', () => {
   const result = createParentFolderTree([file('src/one.ts'), file('src/two.ts'), match('value')])
 
-  expect({ ...result }).toEqual({
+  expect({ ...result }).toStrictEqual({
     src: [file('one.ts'), file('two.ts')],
   })
 })
@@ -42,7 +42,7 @@ test('mergeTrees appends existing children and adds new keys', () => {
         test: [file('one.test.ts')],
       },
     ),
-  ).toEqual({
+  ).toStrictEqual({
     src: [file('one.ts'), file('two.ts')],
     test: [file('one.test.ts')],
   })
@@ -55,8 +55,8 @@ test('treeToList handles missing roots, matches, files, and nested children', ()
     'src/index.ts': [match('source match')],
   }
 
-  expect(treeToList({})).toEqual([])
-  expect(treeToList(tree)).toEqual([
+  expect(treeToList({})).toStrictEqual([])
+  expect(treeToList(tree)).toStrictEqual([
     { ...file('src'), depth: 0 },
     { ...file('src/index.ts'), depth: 1 },
     { ...match('source match'), depth: 2 },

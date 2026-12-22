@@ -7,7 +7,7 @@ test('getSearchHeaderDetailsExpandedVirtualDom', () => {
   const flags = 0
   const message = 'test message'
   const dom = GetSearchHeaderDetailsExpandedVirtualDom.getSearchHeaderDetailsExpandedVirtualDom(flags, message)
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     {
       childCount: 5,
       className: 'SearchHeaderDetailsExpanded',

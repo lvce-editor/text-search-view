@@ -72,14 +72,16 @@ test('handleUpdateFull - sets limitHit to true when search hits limit', async ()
     searchInputErrorMessage: '',
     value: 'test',
   })
-  expect(result.listItems.map(Object.keys)).toEqual([
+  expect(result.listItems.map(Object.keys)).toStrictEqual([
     ['depth', 'end', 'endColumnIndex', 'isDirectory', 'lineNumber', 'rowIndex', 'start', 'startColumnIndex', 'text', 'type'],
     ['depth', 'end', 'endColumnIndex', 'isDirectory', 'lineNumber', 'rowIndex', 'start', 'startColumnIndex', 'text', 'type'],
   ])
   expect(result.listItems[0].endColumnIndex).toBeUndefined()
   expect(result.listItems[1].rowIndex).toBeUndefined()
-  expect(mockRpc.invocations).toEqual([['IconTheme.getIcons', [{ name: 'file1.txt', type: 1 }]]])
-  expect(mockRendererWorker.invocations).toEqual([['MeasureTextHeight.measureTextBlockHeight', expect.any(String), 'custom-font', 14, '20px', 97]])
+  expect(mockRpc.invocations).toStrictEqual([['IconTheme.getIcons', [{ name: 'file1.txt', type: 1 }]]])
+  expect(mockRendererWorker.invocations).toStrictEqual([
+    ['MeasureTextHeight.measureTextBlockHeight', expect.any(String), 'custom-font', 14, '20px', 97],
+  ])
 })
 
 test('handleUpdateFull - sets limitHit to false when search does not hit limit', async () => {
@@ -140,8 +142,8 @@ test('handleUpdateFull - sets limitHit to false when search does not hit limit',
     searchInputErrorMessage: '',
     value: 'test',
   })
-  expect(mockRpc.invocations).toEqual([['IconTheme.getIcons', [{ name: 'file1.txt', type: 1 }]]])
-  expect(mockRendererWorker.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([['IconTheme.getIcons', [{ name: 'file1.txt', type: 1 }]]])
+  expect(mockRendererWorker.invocations).toStrictEqual([])
 })
 
 test('handleUpdateFull - passes enabled search options to the provider', async () => {
@@ -367,7 +369,7 @@ test('handleUpdateFull - shows new results as a tree when tree view is enabled',
   const result = SearchViewStates.get(state.uid).newState
 
   expect(result.items).toBe(searchResults)
-  expect(result.listItems.map((item) => [item.text, item.depth])).toEqual([
+  expect(result.listItems.map((item) => [item.text, item.depth])).toStrictEqual([
     ['src', 0],
     ['src/a.ts', 1],
     ['match1', 2],

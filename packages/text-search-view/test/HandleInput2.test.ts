@@ -14,7 +14,7 @@ test('handleInput2 - delegates search input with default script source', async (
   const expected = await HandleInput.handleInput(state, '', InputSource.Script)
   const result = await handleInput2(state, InputName.SearchValue, '')
 
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('handleInput2 - delegates replace input with provided source', async () => {
@@ -22,7 +22,7 @@ test('handleInput2 - delegates replace input with provided source', async () => 
   const expected = await HandleReplaceInput.handleReplaceInput(state, 'replace', InputSource.User)
   const result = await handleInput2(state, InputName.ReplaceValue, 'replace', InputSource.User)
 
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('handleInput2 - delegates include input', async () => {
@@ -30,7 +30,7 @@ test('handleInput2 - delegates include input', async () => {
   const expected = await HandleIncludeInput.handleIncludeInput(state, '*.ts', InputSource.User)
   const result = await handleInput2(state, InputName.FilesToInclude, '*.ts', InputSource.User)
 
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('handleInput2 - delegates exclude input', async () => {
@@ -38,7 +38,7 @@ test('handleInput2 - delegates exclude input', async () => {
   const expected = await HandleExcludeInput.handleExcludeInput(state, 'node_modules', InputSource.User)
   const result = await handleInput2(state, InputName.FilesToExclude, 'node_modules', InputSource.User)
 
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('handleInput2 - throws for unknown input name', async () => {

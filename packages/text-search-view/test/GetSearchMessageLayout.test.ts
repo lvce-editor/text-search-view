@@ -19,9 +19,9 @@ test('passes search message measurement properties from state', async () => {
     width: 200,
   }
 
-  expect(await getSearchMessageLayout(state, 'message')).toEqual({
+  expect(await getSearchMessageLayout(state, 'message')).toStrictEqual({
     headerHeight: 123,
     messageHeight: 53,
   })
-  expect(mockRpc.invocations).toEqual([['TextMeasurement.measureTextBlockHeight', 'message', 'monospace', 18, 20, 120]])
+  expect(mockRpc.invocations).toStrictEqual([['TextMeasurement.measureTextBlockHeight', 'message', 'monospace', 18, 20, 120]])
 })

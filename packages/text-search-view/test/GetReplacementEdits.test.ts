@@ -24,7 +24,7 @@ test('getReplacementEdits - single file with one match', () => {
   const replacement = 'new'
 
   const edits = GetReplacementEdits.getReplaceElements(results, workspaceUri, replacement)
-  expect(edits).toEqual([
+  expect(edits).toStrictEqual([
     {
       changes: [
         {
@@ -48,7 +48,7 @@ test('getReplacementEdits - ignores context lines', () => {
     { end: 0, lineNumber: 6, start: 0, text: 'context after', type: TextSearchResultType.Context },
   ]
 
-  expect(GetReplacementEdits.getReplaceElements(results, 'file:///test', 'pin')).toEqual([
+  expect(GetReplacementEdits.getReplaceElements(results, 'file:///test', 'pin')).toStrictEqual([
     {
       changes: [
         {
@@ -99,7 +99,7 @@ test('getReplacementEdits - multiple files with matches', () => {
   const replacement = 'new'
 
   const edits = GetReplacementEdits.getReplaceElements(results, workspaceUri, replacement)
-  expect(edits).toEqual([
+  expect(edits).toStrictEqual([
     {
       changes: [
         {
@@ -133,7 +133,7 @@ test('getReplacementEdits - empty results', () => {
   const replacement = 'new'
 
   const edits = GetReplacementEdits.getReplaceElements(results, workspaceUri, replacement)
-  expect(edits).toEqual([])
+  expect(edits).toStrictEqual([])
 })
 
 test('getReplacementEdits - file with multiple matches', () => {
@@ -164,7 +164,7 @@ test('getReplacementEdits - file with multiple matches', () => {
   const replacement = 'new'
 
   const edits = GetReplacementEdits.getReplaceElements(results, workspaceUri, replacement)
-  expect(edits).toEqual([
+  expect(edits).toStrictEqual([
     {
       changes: [
         {
@@ -208,7 +208,7 @@ test('getReplacementEdits - handles different file paths', () => {
   const replacement = 'new'
 
   const edits = GetReplacementEdits.getReplaceElements(results, workspaceUri, replacement)
-  expect(edits).toEqual([
+  expect(edits).toStrictEqual([
     {
       changes: [
         {
@@ -245,7 +245,7 @@ test('getReplacementEdits - uses absolute columns when the preview is truncated'
     },
   ]
 
-  expect(GetReplacementEdits.getReplaceElements(results, 'file:///workspace', 'pin')).toEqual([
+  expect(GetReplacementEdits.getReplaceElements(results, 'file:///workspace', 'pin')).toStrictEqual([
     {
       changes: [
         {

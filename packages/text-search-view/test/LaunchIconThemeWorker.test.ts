@@ -9,10 +9,10 @@ test('launchIconThemeWorker - connects lazily', async () => {
 
   const rpc = await LaunchIconThemeWorker.launchIconThemeWorker()
 
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
   await Promise.resolve(rpc.send('IconTheme.test'))
   const expectedArray = ['SendMessagePortToExtensionHostWorker.sendMessagePortToIconThemeWorker', expect.anything(), 'IconTheme.handleMessagePort', 0]
-  expect(mockRpc.invocations).toEqual([expectedArray])
+  expect(mockRpc.invocations).toStrictEqual([expectedArray])
   await rpc.dispose()
 })
 
@@ -28,5 +28,5 @@ test('launchIconThemeWorker - handles port transfer error on first use', async (
 
   await expect(Promise.resolve(rpc.send('IconTheme.test'))).rejects.toThrow('Failed to transfer port')
   const expectedArray = ['SendMessagePortToExtensionHostWorker.sendMessagePortToIconThemeWorker', expect.anything(), 'IconTheme.handleMessagePort', 0]
-  expect(mockRpc.invocations).toEqual([expectedArray])
+  expect(mockRpc.invocations).toStrictEqual([expectedArray])
 })

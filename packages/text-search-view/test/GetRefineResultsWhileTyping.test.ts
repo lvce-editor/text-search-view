@@ -7,7 +7,7 @@ test('getRefineResultsWhileTyping - enabled by default', async () => {
     'Preferences.get': () => undefined,
   })
   expect(await getRefineResultsWhileTyping()).toBe(true)
-  expect(mockRpc.invocations).toEqual([['Preferences.get', 'Search.refineResultsWhileTyping']])
+  expect(mockRpc.invocations).toStrictEqual([['Preferences.get', 'Search.refineResultsWhileTyping']])
 })
 
 test('getRefineResultsWhileTyping - disabled', async () => {

@@ -5,13 +5,13 @@ import * as GetSearchHeaderLimitHitWarningDom from '../src/parts/GetSearchHeader
 
 test('getSearchHeaderLimitHitVirtualDom - returns no nodes when limitHitWarning is empty', () => {
   const result = GetSearchHeaderLimitHitWarningDom.getSearchHeaderLimitHitVirtualDom('')
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getSearchHeaderLimitHitVirtualDom - returns warning div with text when limitHitWarning has value', () => {
   const warningMessage = 'Search limit reached: 1000 results'
   const result = GetSearchHeaderLimitHitWarningDom.getSearchHeaderLimitHitVirtualDom(warningMessage)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: SearchWarningMessage,
@@ -28,7 +28,7 @@ test('getSearchHeaderLimitHitVirtualDom - returns warning div with text when lim
 test('getSearchHeaderLimitHitVirtualDom - handles different warning messages', () => {
   const warningMessage = 'Too many results found'
   const result = GetSearchHeaderLimitHitWarningDom.getSearchHeaderLimitHitVirtualDom(warningMessage)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: SearchWarningMessage,

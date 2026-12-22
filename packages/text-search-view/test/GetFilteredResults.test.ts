@@ -12,7 +12,7 @@ test('getFilteredResults - returns all results when no filters', () => {
   ]
 
   const filteredResults = GetFilteredResults.getFilteredResults(results, [])
-  expect(filteredResults).toEqual(results)
+  expect(filteredResults).toStrictEqual(results)
 })
 
 test('getFilteredResults - filters matches under collapsed file', () => {
@@ -24,7 +24,7 @@ test('getFilteredResults - filters matches under collapsed file', () => {
   ]
 
   const filteredResults = GetFilteredResults.getFilteredResults(results, ['file1.txt'])
-  expect(filteredResults).toEqual([
+  expect(filteredResults).toStrictEqual([
     { end: 0, lineNumber: 0, start: 0, text: 'file1.txt', type: TextSearchResultType.File },
     { end: 0, lineNumber: 2, start: 0, text: 'file2.txt', type: TextSearchResultType.File },
     { end: 6, lineNumber: 3, start: 0, text: 'match2', type: TextSearchResultType.Match },
@@ -41,7 +41,7 @@ test('getFilteredResults - filters context under collapsed file', () => {
     { end: 6, lineNumber: 1, start: 0, text: 'match2', type: TextSearchResultType.Match },
   ]
 
-  expect(GetFilteredResults.getFilteredResults(results, ['file1.txt'])).toEqual([
+  expect(GetFilteredResults.getFilteredResults(results, ['file1.txt'])).toStrictEqual([
     { end: 0, lineNumber: 0, start: 0, text: 'file1.txt', type: TextSearchResultType.File },
     { end: 0, lineNumber: 0, start: 0, text: 'file2.txt', type: TextSearchResultType.File },
     { end: 6, lineNumber: 1, start: 0, text: 'match2', type: TextSearchResultType.Match },
@@ -59,7 +59,7 @@ test('getFilteredResults - handles multiple collapsed files', () => {
   ]
 
   const filteredResults = GetFilteredResults.getFilteredResults(results, ['file1.txt', 'file3.txt'])
-  expect(filteredResults).toEqual([
+  expect(filteredResults).toStrictEqual([
     { end: 0, lineNumber: 0, start: 0, text: 'file1.txt', type: TextSearchResultType.File },
     { end: 0, lineNumber: 2, start: 0, text: 'file2.txt', type: TextSearchResultType.File },
     { end: 6, lineNumber: 3, start: 0, text: 'match2', type: TextSearchResultType.Match },
@@ -76,7 +76,7 @@ test('getFilteredResults - handles consecutive collapsed files', () => {
   ]
 
   const filteredResults = GetFilteredResults.getFilteredResults(results, ['file1.txt', 'file2.txt'])
-  expect(filteredResults).toEqual([
+  expect(filteredResults).toStrictEqual([
     { end: 0, lineNumber: 0, start: 0, text: 'file1.txt', type: TextSearchResultType.File },
     { end: 0, lineNumber: 2, start: 0, text: 'file2.txt', type: TextSearchResultType.File },
   ])
@@ -85,7 +85,7 @@ test('getFilteredResults - handles consecutive collapsed files', () => {
 test('getFilteredResults - handles empty results', () => {
   const results: SearchResult[] = []
   const filteredResults = GetFilteredResults.getFilteredResults(results, ['file1.txt'])
-  expect(filteredResults).toEqual([])
+  expect(filteredResults).toStrictEqual([])
 })
 
 test('getFilteredResults - handles only file results', () => {
@@ -95,7 +95,7 @@ test('getFilteredResults - handles only file results', () => {
   ]
 
   const filteredResults = GetFilteredResults.getFilteredResults(results, ['file1.txt'])
-  expect(filteredResults).toEqual([
+  expect(filteredResults).toStrictEqual([
     { end: 0, lineNumber: 0, start: 0, text: 'file1.txt', type: TextSearchResultType.File },
     { end: 0, lineNumber: 1, start: 0, text: 'file2.txt', type: TextSearchResultType.File },
   ])
@@ -108,7 +108,7 @@ test('getFilteredResults - handles only match results', () => {
   ]
 
   const filteredResults = GetFilteredResults.getFilteredResults(results, ['file1.txt'])
-  expect(filteredResults).toEqual(results)
+  expect(filteredResults).toStrictEqual(results)
 })
 
 test('getFilteredResults - hides nested tree descendants of a collapsed folder', () => {
@@ -120,5 +120,5 @@ test('getFilteredResults - hides nested tree descendants of a collapsed folder',
     { depth: 0, end: 0, lineNumber: 0, start: 0, text: 'root.ts', type: TextSearchResultType.File },
   ]
 
-  expect(GetFilteredResults.getFilteredResults(results, ['src'])).toEqual([results[0], results[4]])
+  expect(GetFilteredResults.getFilteredResults(results, ['src'])).toStrictEqual([results[0], results[4]])
 })

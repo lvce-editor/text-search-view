@@ -16,7 +16,7 @@ test('diff - no changes', () => {
   SearchViewStates.set(uid, state, state)
   const { oldState } = SearchViewStates.get(uid)
   const newState = oldState
-  expect(Diff.diff(oldState, newState)).toEqual([])
+  expect(Diff.diff(oldState, newState)).toStrictEqual([])
 })
 
 test('diff - value change', () => {
@@ -29,7 +29,7 @@ test('diff - value change', () => {
     inputSource: InputSource.Script,
     value: 'a',
   }
-  expect(Diff.diff(oldState, newState)).toEqual([DiffType.RenderValue])
+  expect(Diff.diff(oldState, newState)).toStrictEqual([DiffType.RenderValue])
 })
 
 test('diff - include value change', () => {
@@ -42,7 +42,7 @@ test('diff - include value change', () => {
     includeValue: 'a',
     inputSource: InputSource.Script,
   }
-  expect(Diff.diff(oldState, newState)).toEqual([DiffType.RenderIncludeValue])
+  expect(Diff.diff(oldState, newState)).toStrictEqual([DiffType.RenderIncludeValue])
 })
 
 test('diff - exclude value change', () => {
@@ -55,7 +55,7 @@ test('diff - exclude value change', () => {
     excludeValue: 'a',
     inputSource: InputSource.Script,
   }
-  expect(Diff.diff(oldState, newState)).toEqual([DiffType.RenderExcludeValue])
+  expect(Diff.diff(oldState, newState)).toStrictEqual([DiffType.RenderExcludeValue])
 })
 
 test('diff - workspace path change', () => {
@@ -67,5 +67,5 @@ test('diff - workspace path change', () => {
     ...oldState,
     workspaceUri: 'file:///test',
   }
-  expect(Diff.diff(oldState, newState)).toEqual([DiffType.RenderIncremental])
+  expect(Diff.diff(oldState, newState)).toStrictEqual([DiffType.RenderIncremental])
 })

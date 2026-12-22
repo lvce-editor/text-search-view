@@ -7,6 +7,6 @@ test('getSavedCollapsedPaths returns a valid string array', () => {
 })
 
 test('getSavedCollapsedPaths rejects non-arrays and non-string entries', () => {
-  expect(getSavedCollapsedPaths({ collapsedPaths: 'src' })).toEqual([])
-  expect(getSavedCollapsedPaths({ collapsedPaths: ['src', 1] })).toEqual([])
+  expect(getSavedCollapsedPaths({ collapsedPaths: 'src' })).toStrictEqual([])
+  expect(getSavedCollapsedPaths({ collapsedPaths: ['src', 1] })).toStrictEqual([])
 })

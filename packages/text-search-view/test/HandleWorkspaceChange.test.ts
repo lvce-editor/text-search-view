@@ -21,7 +21,7 @@ test('handleWorkspaceChange - clears search, replace, and search results', () =>
 
   const result = HandleWorkspaceChange.handleWorkspaceChange(state, 'file:///new-workspace')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     deltaY: 0,
     items: [],

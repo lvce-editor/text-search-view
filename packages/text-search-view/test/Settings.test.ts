@@ -13,7 +13,7 @@ const loadSettings = async (): Promise<readonly Setting[]> => {
 test('contains all text search settings', async () => {
   const settings = await loadSettings()
 
-  expect(settings.map((setting) => setting.id)).toEqual([
+  expect(settings.map((setting) => setting.id)).toStrictEqual([
     'search.exclude',
     'search.threads',
     'Search.usePullBasedSearch',
@@ -27,7 +27,7 @@ test('textSearch.maxResults defaults to 20,000', async () => {
   const settings = await loadSettings()
   const maxResults = settings.find((setting) => setting.id === 'textSearch.maxResults')
 
-  expect(maxResults).toEqual(
+  expect(maxResults).toStrictEqual(
     expect.objectContaining({
       minimum: 1,
       type: 'number',
@@ -40,7 +40,7 @@ test('search.exclude has an array default', async () => {
   const settings = await loadSettings()
   const searchExclude = settings.find((setting) => setting.id === 'search.exclude')
 
-  expect(searchExclude).toEqual(
+  expect(searchExclude).toStrictEqual(
     expect.objectContaining({
       type: 'array',
       value: [],
@@ -52,7 +52,7 @@ test('Search.refineResultsWhileTyping is enabled by default', async () => {
   const settings = await loadSettings()
   const setting = settings.find((item) => item.id === 'Search.refineResultsWhileTyping')
 
-  expect(setting).toEqual(
+  expect(setting).toStrictEqual(
     expect.objectContaining({
       type: 'boolean',
       value: true,
