@@ -3,14 +3,18 @@ import type { ContextMenuPropsList } from '../ContextMenuProps/ContextMenuProps.
 import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
 import type { SearchResult } from '../SearchResult/SearchResult.ts'
 import type { SearchState } from '../SearchState/SearchState.ts'
+import { getItemsIndex } from '../GetItemsIndex/GetItemsIndex.ts'
 import { getMenuEntriesFile } from '../GetMenuEntriesFile/GetMenuEntriesFile.ts'
 import { getMenuEntriesMatch } from '../GetMenuEntriesMatch/GetMenuEntriesMatch.ts'
+import * as ViewMode from '../ViewMode/ViewMode.ts'
 
 export const getMenuEntriesList = (state: SearchState, props: ContextMenuPropsList): readonly MenuEntry[] => {
-  const { items } = state
+  const { collapsedPaths, items, listItems, viewMode } = state
   const { index } = props
   // The index can be stale or come from the renderer, so the lookup can miss.
-  const item = items[index] as SearchResult | undefined
+  // In list view the index is a rendered row, so it must go through the collapsed groups.
+  const itemsIndex = viewMode === ViewMode.Tree ? index : getItemsIndex(items, listItems, viewMode, index, collapsedPaths)
+  const item = items[itemsIndex] as SearchResult | undefined
   if (!item) {
     return []
   }

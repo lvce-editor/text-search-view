@@ -5,8 +5,8 @@ import * as GetSearchWorkspaceUri from '../GetSearchWorkspaceUri/GetSearchWorksp
 import * as JoinWorkspaceUri from '../JoinWorkspaceUri/JoinWorkspaceUri.ts'
 
 export const getFileUri = (state: SearchState, listIndex: number): string => {
-  const { items, listItems, viewMode } = state
-  const index = GetItemsIndex.getItemsIndex(items, listItems, viewMode, listIndex)
+  const { collapsedPaths, items, listItems, viewMode } = state
+  const index = GetItemsIndex.getItemsIndex(items, listItems, viewMode, listIndex, collapsedPaths)
   if (index < 0 || index >= items.length) {
     return ''
   }

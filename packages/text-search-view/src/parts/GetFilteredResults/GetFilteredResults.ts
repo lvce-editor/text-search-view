@@ -1,13 +1,12 @@
 import type { SearchResult } from '../SearchResult/SearchResult.ts'
 import * as TextSearchResultType from '../TextSearchResultType/TextSearchResultType.ts'
 
-export const getFilteredResults = (results: readonly SearchResult[], collapsedPaths: readonly string[]): readonly SearchResult[] => {
-  if (collapsedPaths.length === 0) {
-    return results
-  }
-  const filteredResults: SearchResult[] = []
+// Returns the indices in results of the rows that stay visible when the collapsed paths are applied.
+export const getVisibleIndices = (results: readonly SearchResult[], collapsedPaths: readonly string[]): readonly number[] => {
+  const visibleIndices: number[] = []
   let collapsedDepth = -1
-  for (const result of results) {
+  for (let i = 0; i < results.length; i++) {
+    const result = results[i]
     const depth = result.depth ?? (result.type === TextSearchResultType.File ? 0 : 1)
     if (collapsedDepth !== -1) {
       if (depth > collapsedDepth) {
@@ -15,10 +14,17 @@ export const getFilteredResults = (results: readonly SearchResult[], collapsedPa
       }
       collapsedDepth = -1
     }
-    filteredResults.push(result)
+    visibleIndices.push(i)
     if (result.type === TextSearchResultType.File && collapsedPaths.includes(result.text)) {
       collapsedDepth = depth
     }
   }
-  return filteredResults
+  return visibleIndices
+}
+
+export const getFilteredResults = (results: readonly SearchResult[], collapsedPaths: readonly string[]): readonly SearchResult[] => {
+  if (collapsedPaths.length === 0) {
+    return results
+  }
+  return getVisibleIndices(results, collapsedPaths).map((index) => results[index])
 }

@@ -21,9 +21,9 @@ import * as UpdateVisibleFileIcons from '../UpdateVisibleFileIcons/UpdateVisible
 import * as ViewMode from '../ViewMode/ViewMode.ts'
 
 const getActualIndex = (state: SearchState): number => {
-  const { focusedIndex, items, listFocusedIndex, listItems, viewMode } = state
+  const { collapsedPaths, focusedIndex, items, listFocusedIndex, listItems, viewMode } = state
   const listIndex = focusedIndex === -1 ? listFocusedIndex : focusedIndex
-  return getItemsIndex(items, listItems, viewMode, listIndex)
+  return getItemsIndex(items, listItems, viewMode, listIndex, collapsedPaths)
 }
 
 const getFileIndex = (state: SearchState, actualIndex: number): number => {

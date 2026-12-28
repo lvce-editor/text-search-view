@@ -3,6 +3,7 @@ import { MenuEntryId, MenuItemFlags, TextSearchResultType } from '@lvce-editor/c
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { getMenuEntries } from '../src/parts/GetMenuEntries/GetMenuEntries.ts'
 import { menuEntrySeparator } from '../src/parts/MenuEntrySeparator/MenuEntrySeparator.ts'
+import * as ViewMode from '../src/parts/ViewMode/ViewMode.ts'
 
 const file = {
   end: 0,
@@ -108,4 +109,72 @@ test('returns grouped match menu entries that reveal the containing file', () =>
       label: 'Reveal in Explorer View',
     },
   ])
+})
+
+test('list view menu uses the rendered row when a group is collapsed', () => {
+  const otherFile = {
+    end: 0,
+    lineNumber: 0,
+    start: 0,
+    text: './src/other.ts',
+    type: TextSearchResultType.File,
+  }
+  const otherMatch = {
+    end: 5,
+    lineNumber: 2,
+    start: 0,
+    text: 'other',
+    type: TextSearchResultType.Match,
+  }
+  const items = [file, match, otherFile, otherMatch]
+  const expected = getMenuEntries({ ...createDefaultState(), items, workspaceUri: 'file:///workspace' }, { index: 3, menuId: MenuEntryId.Search })
+  // Rendered rows: ./src/file.ts (collapsed), ./src/other.ts, other
+  const state = {
+    ...createDefaultState(),
+    collapsedPaths: [file.text],
+    items,
+    listItems: [file, otherFile, otherMatch],
+    workspaceUri: 'file:///workspace',
+  }
+  expect(getMenuEntries(state, { index: 2, menuId: MenuEntryId.Search })).toStrictEqual(expected)
+})
+
+test('list view menu uses the file menu for a rendered file row after a collapsed group', () => {
+  const otherFile = {
+    end: 0,
+    lineNumber: 0,
+    start: 0,
+    text: './src/other.ts',
+    type: TextSearchResultType.File,
+  }
+  const state = {
+    ...createDefaultState(),
+    collapsedPaths: [file.text],
+    items: [file, match, otherFile],
+    listItems: [file, otherFile],
+    workspaceUri: 'file:///workspace',
+  }
+  const entries = getMenuEntries(state, { index: 1, menuId: MenuEntryId.Search })
+  expect(entries[0]).toStrictEqual({
+    command: 'Search.replaceAll',
+    flags: MenuItemFlags.None,
+    id: 'replaceAll',
+    label: 'Replace All',
+  })
+})
+
+test('tree view menu indexes the flat results directly', () => {
+  const state = {
+    ...createDefaultState(),
+    items: [file, match],
+    viewMode: ViewMode.Tree,
+    workspaceUri: 'file:///workspace',
+  }
+  const entries = getMenuEntries(state, { index: 1, menuId: MenuEntryId.Search })
+  expect(entries[0]).toStrictEqual({
+    command: 'Search.removeCurrent',
+    flags: MenuItemFlags.None,
+    id: 'dismiss',
+    label: 'Dismiss',
+  })
 })
