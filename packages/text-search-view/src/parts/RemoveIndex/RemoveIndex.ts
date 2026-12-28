@@ -1,7 +1,7 @@
 import type { SearchResult } from '../SearchResult/SearchResult.ts'
 import type { SearchState } from '../SearchState/SearchState.ts'
 import * as GetFilteredResults from '../GetFilteredResults/GetFilteredResults.ts'
-import { getItemsIndex } from '../GetItemsIndex/GetItemsIndex.ts'
+import { getItemsIndex, getListIndexFromItemsIndex } from '../GetItemsIndex/GetItemsIndex.ts'
 import * as GetListItems from '../GetListItems/GetListItems.ts'
 import { getNewMinMax } from '../GetNewMinMax/GetNewMinMax.ts'
 import * as GetSearchMessageLayout from '../GetSearchMessageLayout/GetSearchMessageLayout.ts'
@@ -20,12 +20,12 @@ interface RemoveResult {
 }
 
 const remove = (state: SearchState, index: number): RemoveResult | undefined => {
-  const { fileCount, items, listItems, matchCount, viewMode } = state
+  const { collapsedPaths, fileCount, items, listItems, matchCount, viewMode } = state
   if (viewMode === ViewMode.Tree && listItems[index]?.isDirectory) {
     const { newFileCount, newItems, newMatchCount } = removeDirectoryFromItems(items, listItems[index].text)
     return { newFileCount, newFocusedIndex: index, newItems, newMatchCount }
   }
-  const itemsIndex = getItemsIndex(items, listItems, viewMode, index)
+  const itemsIndex = getItemsIndex(items, listItems, viewMode, index, collapsedPaths)
   if (itemsIndex === -1) {
     return undefined
   }
@@ -47,7 +47,10 @@ export const removeIndex = async (state: SearchState, index: number): Promise<Se
   }
   const { newFileCount, newItems, newMatchCount } = removed
   const newListItems = GetFilteredResults.getFilteredResults(GetListItems.getListItems(newItems, viewMode), collapsedPaths)
-  const newFocusedIndex = viewMode === ViewMode.Tree ? Math.min(removed.newFocusedIndex, newListItems.length - 1) : removed.newFocusedIndex
+  const newFocusedIndex =
+    viewMode === ViewMode.Tree
+      ? Math.min(removed.newFocusedIndex, newListItems.length - 1)
+      : getListIndexFromItemsIndex(newItems, removed.newFocusedIndex, collapsedPaths)
   const message = ViewletSearchStatusMessage.getStatusMessage(newMatchCount, newFileCount)
   const { headerHeight, messageHeight } = await GetSearchMessageLayout.getSearchMessageLayout(
     state,

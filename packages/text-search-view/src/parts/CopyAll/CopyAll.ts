@@ -5,9 +5,9 @@ import { getItemsIndex } from '../GetItemsIndex/GetItemsIndex.ts'
 import * as TextSearchResultType from '../TextSearchResultType/TextSearchResultType.ts'
 
 const getActualIndex = (state: SearchState): number => {
-  const { focusedIndex, items, listFocusedIndex, listItems, viewMode } = state
+  const { collapsedPaths, focusedIndex, items, listFocusedIndex, listItems, viewMode } = state
   const listIndex = focusedIndex === -1 ? listFocusedIndex : focusedIndex
-  return getItemsIndex(items, listItems, viewMode, listIndex)
+  return getItemsIndex(items, listItems, viewMode, listIndex, collapsedPaths)
 }
 
 const getFileIndex = (items: readonly SearchResult[], actualIndex: number): number => {

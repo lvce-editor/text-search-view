@@ -30,3 +30,23 @@ test('getItemsIndex - tree view maps rows to flat result indices', () => {
   expect(getItemsIndex(items, listItems, ViewMode.Tree, 8)).toBe(-1)
   expect(getItemsIndex(items, listItems, ViewMode.Tree, -1)).toBe(-1)
 })
+
+test('getItemsIndex - list view maps rows through collapsed groups', () => {
+  const collapsedItems = [
+    { end: 0, lineNumber: 0, start: 0, text: 'a.txt', type: TextSearchResultType.File },
+    { end: 1, lineNumber: 1, start: 0, text: 'a1', type: TextSearchResultType.Match },
+    { end: 1, lineNumber: 2, start: 0, text: 'a2', type: TextSearchResultType.Match },
+    { end: 0, lineNumber: 0, start: 0, text: 'b.txt', type: TextSearchResultType.File },
+    { end: 1, lineNumber: 1, start: 0, text: 'b1', type: TextSearchResultType.Match },
+    { end: 1, lineNumber: 2, start: 0, text: 'b2', type: TextSearchResultType.Match },
+  ]
+  const collapsedPaths = ['a.txt']
+  expect(getItemsIndex(collapsedItems, collapsedItems, ViewMode.List, 1, collapsedPaths)).toBe(3)
+  expect(getItemsIndex(collapsedItems, collapsedItems, ViewMode.List, 3, collapsedPaths)).toBe(5)
+  expect(getItemsIndex(collapsedItems, collapsedItems, ViewMode.List, 4, collapsedPaths)).toBe(-1)
+  expect(getItemsIndex(collapsedItems, collapsedItems, ViewMode.List, -1, collapsedPaths)).toBe(-1)
+})
+
+test('getItemsIndex - list view without collapsed groups keeps the same index', () => {
+  expect(getItemsIndex(items, items, ViewMode.List, 3, [])).toBe(3)
+})
