@@ -25,7 +25,11 @@ export const clearSearchResults = (state: SearchState): SearchState => {
     messageHeight: SearchMessageHeight.Minimum,
     minLineY: 0,
     replacement: '',
+    // Clearing invalidates any search still in flight: results and completions
+    // are accepted only when their searchId matches the active one.
+    searchId: '',
     searchInputErrorMessage: '',
+    searchResults: [],
     value: '',
   }
 }
