@@ -30,6 +30,7 @@ export const applyCollapsedPaths = async (state: SearchState, collapsedPaths: re
     deltaY,
     finalDeltaY,
     focus: WhenExpression.FocusSearchResults,
+    focusedIndex: listFocusedIndex,
     focusSource: InputSource.Script,
     listFocused: true,
     listFocusedIndex,

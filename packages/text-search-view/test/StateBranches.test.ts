@@ -5,6 +5,7 @@ import { WhenExpression } from '@lvce-editor/virtual-dom-worker'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleHeaderFocusOut } from '../src/parts/HandleHeaderFocusOut/HandleHeaderFocusOut.ts'
 import { handleListFocus } from '../src/parts/HandleListFocus/HandleListFocus.ts'
+import * as InputSource from '../src/parts/InputSource/InputSource.ts'
 import { handleListPointerDown } from '../src/parts/ListHandlePointerDown/ListHandlePointerDown.ts'
 import { removeCurrent } from '../src/parts/RemoveCurrent/RemoveCurrent.ts'
 import * as TextSearchResultType from '../src/parts/TextSearchResultType/TextSearchResultType.ts'
@@ -41,6 +42,20 @@ test('handleListFocus focuses the list', async () => {
   expect(await handleListFocus(state)).toStrictEqual({
     ...state,
     focus: WhenExpression.FocusSearchResults,
+    listFocused: true,
+  })
+})
+
+test('handleListFocus does not request focus for the already focused list', async () => {
+  const state = {
+    ...createDefaultState(),
+    focus: WhenExpression.FocusSearchInput,
+    focusSource: InputSource.Script,
+  }
+  expect(await handleListFocus(state)).toStrictEqual({
+    ...state,
+    focus: WhenExpression.FocusSearchResults,
+    focusSource: InputSource.User,
     listFocused: true,
   })
 })

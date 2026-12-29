@@ -43,6 +43,7 @@ export const createDefaultState = (): SearchState => {
     finalDeltaY,
     flags: SearchFlags.UseIgnoreFiles,
     focus: WhenExpression.Empty,
+    focusContextVersion: 0,
     focused: false,
     focusedIndex: -1,
     focusSource: InputSource.User,

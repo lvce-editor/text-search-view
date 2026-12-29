@@ -22,6 +22,8 @@ export const viewAsList = async (state: SearchState): Promise<SearchState> => {
     collapsedPaths: [],
     deltaY: 0,
     finalDeltaY,
+    focusedIndex: -1,
+    listFocusedIndex: -1,
     listItems: CreateListItems.createListItems(items),
     maxLineY,
     minLineY: 0,

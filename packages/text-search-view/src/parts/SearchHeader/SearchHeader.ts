@@ -5,6 +5,7 @@ export interface SearchHeader {
   readonly excludeValue: string
   readonly flags: number
   readonly focus: number
+  readonly focusContextVersion: number
   readonly focused: boolean
   readonly focusSource: number
   readonly history: readonly string[]

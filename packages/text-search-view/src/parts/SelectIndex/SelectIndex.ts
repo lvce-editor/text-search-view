@@ -5,6 +5,7 @@ export const selectIndex = async (state: SearchState, index: number): Promise<Se
   if (index === -1) {
     return {
       ...state,
+      focusedIndex: -1,
       listFocused: true,
       listFocusedIndex: -1,
     }

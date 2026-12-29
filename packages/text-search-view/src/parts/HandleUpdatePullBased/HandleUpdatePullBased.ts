@@ -17,7 +17,17 @@ const getSearchId = (): string => {
 export const handleUpdatePullBased = async (state: SearchState, update: Partial<SearchState>): Promise<SearchState> => {
   const { uid: previousUid, workspaceUri } = state
   const searchId = getSearchId()
-  const partialNewState: SearchState = { ...state, ...update, items: [], listItems: [], message: '', searchId, searchResults: [] }
+  const partialNewState: SearchState = {
+    ...state,
+    ...update,
+    focusedIndex: -1,
+    items: [],
+    listFocusedIndex: -1,
+    listItems: [],
+    message: '',
+    searchId,
+    searchResults: [],
+  }
   set(previousUid, state, partialNewState)
   const {
     assetDir,

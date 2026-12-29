@@ -1,6 +1,5 @@
-import { WhenExpression } from '@lvce-editor/virtual-dom-worker'
+import { KeyCode, WhenExpression } from '@lvce-editor/virtual-dom-worker'
 import type { KeyBinding } from '../KeyBinding/KeyBinding.ts'
-import * as KeyCode from '../KeyCode/KeyCode.ts'
 import * as KeyModifier from '../KeyModifier/KeyModifier.ts'
 
 export const getSearchHeaderKeyBindings = (): readonly KeyBinding[] => {
