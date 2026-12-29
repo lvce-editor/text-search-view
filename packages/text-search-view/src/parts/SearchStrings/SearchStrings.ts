@@ -274,3 +274,9 @@ export const search = (): string => {
 export const replaceForHistory = (): string => {
   return I18nString.i18nString(UiStrings.ReplaceForHistory)
 }
+
+export const searchWithTerm = (term: string): string => {
+  return I18nString.i18nString(UiStrings.SearchWithTerm, {
+    PH1: term,
+  })
+}

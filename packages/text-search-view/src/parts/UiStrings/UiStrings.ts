@@ -47,6 +47,7 @@ export const ReplacedOneOccurrenceInOneFile = "Replaced 1 occurrence across 1 fi
 export const ReplacedOneOccurrenceInOneFileNoValue = 'Replaced 1 occurrence across 1 file'
 export const ReplaceForHistory = 'Replace (⇅ for history)'
 export const Search = 'Search'
+export const SearchWithTerm = 'Search: {PH1}'
 export const SearchForHistory = 'Search (⇅ for history)'
 export const SearchOnlyChangedFiles = 'Search Only Changed Files (Source Control)'
 export const SearchOnlyOpenEditors = 'Search Only Open Editors'

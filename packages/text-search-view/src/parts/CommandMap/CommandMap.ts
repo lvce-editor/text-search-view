@@ -24,6 +24,7 @@ import * as GetComponentState from '../GetComponentState/GetComponentState.ts'
 import * as GetKeyBindings from '../GetKeyBindings/GetKeyBindings.ts'
 import { getMenuEntries } from '../GetMenuEntries/GetMenuEntries.ts'
 import { getMenuEntryIds } from '../GetMenuEntryIds/GetMenuEntryIds.ts'
+import * as GetSearchEditorTitle from '../GetSearchEditorTitle/GetSearchEditorTitle.ts'
 import { handleActionClick } from '../HandleActionClick/HandleActionClick.ts'
 import * as HandleExcludeInput from '../HandleExcludeInput/HandleExcludeInput.ts'
 import * as HandleHeaderClick from '../HandleHeaderClick/HandleHeaderClick.ts'
@@ -149,6 +150,7 @@ export const commandMap = {
   'TextSearch.getKeyBindings': GetKeyBindings.getKeyBindings,
   'TextSearch.getMenuEntries': WrapCommand.wrapGetter(getMenuEntries),
   'TextSearch.getMenuEntryIds': getMenuEntryIds,
+  'TextSearch.getTitle': WrapCommand.wrapGetter(GetSearchEditorTitle.getSearchEditorTitle),
   'TextSearch.handleActionClick': WrapCommand.wrapCommand(handleActionClick),
   'TextSearch.handleClickAt': WrapCommand.wrapCommand(ListHandleClickAt.handleClickAt),
   'TextSearch.handleContextMenu': WrapCommand.wrapCommand(ViewletSearchHandleContextMenu.handleContextMenu),
