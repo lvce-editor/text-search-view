@@ -1,11 +1,16 @@
-import { expect, test } from '@jest/globals'
+import { beforeEach, expect, test } from '@jest/globals'
 import { IconThemeWorker, RendererWorker } from '@lvce-editor/rpc-registry'
 import { WhenExpression } from '@lvce-editor/virtual-dom-worker'
 import type { SearchState } from '../src/parts/SearchState/SearchState.ts'
 import * as CreateDefaultState from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as InputSource from '../src/parts/InputSource/InputSource.ts'
+import * as SearchViewStates from '../src/parts/SearchViewStates/SearchViewStates.ts'
 import { selectCurrent } from '../src/parts/SelectCurrent/SelectCurrent.ts'
 import * as TextSearchResultType from '../src/parts/TextSearchResultType/TextSearchResultType.ts'
+
+beforeEach(() => {
+  SearchViewStates.clear()
+})
 
 const items = [
   { end: 0, lineNumber: 0, start: 0, text: 'file1.ts', type: TextSearchResultType.File },
@@ -111,4 +116,60 @@ test('selectCurrent - does nothing when the focused index is out of range', asyn
 
   expect(await selectCurrent(state)).toBe(state)
   expect(mockRpc.invocations).toStrictEqual([])
+})
+
+const createOpenState = (uid: number): SearchState => ({
+  ...CreateDefaultState.createDefaultState(),
+  focus: WhenExpression.FocusSearchResults,
+  focusedIndex: 1,
+  items,
+  listFocused: true,
+  listFocusedIndex: 1,
+  listItems: items,
+  uid,
+  workspaceUri: 'file:///test',
+})
+
+test('selectCurrent - publishes the focus context again after the editor opened', async () => {
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Main.openUri': () => undefined,
+  })
+  const state = createOpenState(9101)
+
+  const result = await selectCurrent(state)
+
+  expect(result.focusContextVersion).toBe(state.focusContextVersion + 1)
+  expect(mockRpc.invocations).toHaveLength(1)
+})
+
+test('selectCurrent - keeps navigation that happened while the editor was opening', async () => {
+  const state = createOpenState(9102)
+  SearchViewStates.set(state.uid, state, state)
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Main.openUri': () => {
+      SearchViewStates.set(state.uid, state, { ...state, focusedIndex: 2, listFocusedIndex: 2 })
+    },
+  })
+
+  const result = await selectCurrent(state)
+
+  expect(result.focusedIndex).toBe(2)
+  expect(result.listFocusedIndex).toBe(2)
+  expect(mockRpc.invocations).toHaveLength(1)
+})
+
+test('selectCurrent - does not take the focus context when the list lost focus while the editor was opening', async () => {
+  const state = createOpenState(9103)
+  SearchViewStates.set(state.uid, state, state)
+  using mockRpc = RendererWorker.registerMockRpc({
+    'Main.openUri': () => {
+      SearchViewStates.set(state.uid, state, { ...state, listFocused: false })
+    },
+  })
+
+  const result = await selectCurrent(state)
+
+  expect(result.listFocused).toBe(false)
+  expect(result.focusContextVersion).toBe(state.focusContextVersion)
+  expect(mockRpc.invocations).toHaveLength(1)
 })

@@ -54,6 +54,7 @@ export const create = (
     finalDeltaY: 0,
     flags: SearchFlags.UseIgnoreFiles,
     focus: WhenExpression.Empty,
+    focusContextVersion: 0,
     focused: false,
     focusedIndex: -1,
     focusSource: InputSource.User,

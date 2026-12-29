@@ -122,3 +122,40 @@ test('collapseAll only requests file icons for the visible range', async () => {
     ],
   ])
 })
+
+test.each([
+  { expected: -1, index: -1 },
+  { expected: 0, index: 1 },
+  { expected: 1, index: 2 },
+  { expected: 1, index: 3 },
+])(
+  'collapseAll moves focus from row $index to the visible row $expected',
+  async ({ expected, index }: { readonly expected: number; readonly index: number }) => {
+    using mockRpc = IconThemeWorker.registerMockRpc({
+      'IconTheme.getIcons': () => ['icon-1', 'icon-2'],
+    })
+    const items = [
+      { end: 0, lineNumber: 0, start: 0, text: 'file1.txt', type: TextSearchResultType.File },
+      { end: 4, lineNumber: 1, start: 0, text: 'match1', type: TextSearchResultType.Match },
+      { end: 0, lineNumber: 2, start: 0, text: 'file2.js', type: TextSearchResultType.File },
+      { end: 4, lineNumber: 3, start: 0, text: 'match2', type: TextSearchResultType.Match },
+    ]
+    const state: SearchState = {
+      ...CreateDefaultState.createDefaultState(),
+      focusedIndex: index,
+      headerHeight: 40,
+      height: 500,
+      itemHeight: 22,
+      items,
+      listFocusedIndex: index,
+      listItems: items,
+    }
+
+    const result = await collapseAll(state)
+
+    expect(result.focusedIndex).toBe(expected)
+    expect(result.listFocusedIndex).toBe(expected)
+    expect(result.listItems).toHaveLength(2)
+    expect(mockRpc.invocations).toHaveLength(1)
+  },
+)

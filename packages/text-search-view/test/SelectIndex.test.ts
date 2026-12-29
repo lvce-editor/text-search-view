@@ -174,7 +174,8 @@ test('selectIndexPreview - uses extension search result coordinates as fallback'
   expect(result).toStrictEqual({
     ...state,
     focus: 22,
-    focusSource: 2,
+    focusedIndex: 2,
+    focusSource: 1,
     listFocused: false,
     listFocusedIndex: 2,
     listItems: state.items,

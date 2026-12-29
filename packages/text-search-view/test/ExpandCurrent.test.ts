@@ -100,3 +100,36 @@ test('expandCurrent does nothing when the focused file is not collapsed', async 
   }
   expect(await expandCurrent(state)).toBe(state)
 })
+
+test('expandCurrent focuses the first child when the focused file is already expanded', async () => {
+  const listItems = [
+    { end: 0, lineNumber: 0, start: 0, text: 'file1.txt', type: TextSearchResultType.File },
+    { end: 0, lineNumber: 1, start: 0, text: 'match1', type: TextSearchResultType.Match },
+  ]
+  const state: SearchState = {
+    ...CreateDefaultState.createDefaultState(),
+    focusedIndex: 0,
+    headerHeight: 0,
+    height: 500,
+    itemHeight: 22,
+    items: listItems,
+    listFocusedIndex: 0,
+    listItems,
+    maxLineY: 2,
+  }
+
+  const result = await expandCurrent(state)
+
+  expect(result.focusedIndex).toBe(1)
+  expect(result.listFocusedIndex).toBe(1)
+  expect(result.collapsedPaths).toBe(state.collapsedPaths)
+})
+
+test('expandCurrent does not move to the next file when the focused file has no children', async () => {
+  const listItems = [
+    { end: 0, lineNumber: 0, start: 0, text: 'file1.txt', type: TextSearchResultType.File },
+    { end: 0, lineNumber: 0, start: 0, text: 'file2.txt', type: TextSearchResultType.File },
+  ]
+  const state: SearchState = { ...CreateDefaultState.createDefaultState(), focusedIndex: 0, listItems }
+  expect(await expandCurrent(state)).toBe(state)
+})

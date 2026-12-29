@@ -69,6 +69,7 @@ export const removeIndex = async (state: SearchState, index: number): Promise<Se
     deltaY: newDeltaY,
     fileCount: newFileCount,
     finalDeltaY,
+    focusedIndex: newFocusedIndex,
     headerHeight,
     items: newItems,
     listFocusedIndex: newFocusedIndex,

@@ -1,7 +1,6 @@
 import { expect, test } from '@jest/globals'
-import { WhenExpression } from '@lvce-editor/virtual-dom-worker'
+import { KeyCode, WhenExpression } from '@lvce-editor/virtual-dom-worker'
 import { getSearchResultKeyBindings } from '../src/parts/GetSearchResultsKeyBindings/GetSearchResultsKeyBindings.ts'
-import * as KeyCode from '../src/parts/KeyCode/KeyCode.ts'
 
 test('getSearchResultKeyBindings includes collapse and expand bindings', () => {
   expect(getSearchResultKeyBindings()).toContainEqual({
@@ -16,10 +15,15 @@ test('getSearchResultKeyBindings includes collapse and expand bindings', () => {
   })
 })
 
-test('getSearchResultKeyBindings opens the focused result on enter', () => {
+test('getSearchResultKeyBindings opens the focused result on enter and space', () => {
   expect(getSearchResultKeyBindings()).toContainEqual({
     command: 'Search.selectCurrent',
     key: KeyCode.Enter,
+    when: WhenExpression.FocusSearchResults,
+  })
+  expect(getSearchResultKeyBindings()).toContainEqual({
+    command: 'Search.selectCurrent',
+    key: KeyCode.Space,
     when: WhenExpression.FocusSearchResults,
   })
 })

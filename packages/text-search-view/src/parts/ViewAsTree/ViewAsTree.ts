@@ -23,6 +23,8 @@ export const viewAsTree = async (state: SearchState): Promise<SearchState> => {
     collapsedPaths: [],
     deltaY: 0,
     finalDeltaY,
+    focusedIndex: -1,
+    listFocusedIndex: -1,
     listItems,
     maxLineY,
     minLineY: 0,

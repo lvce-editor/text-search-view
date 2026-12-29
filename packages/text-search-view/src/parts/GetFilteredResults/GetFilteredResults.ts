@@ -1,4 +1,5 @@
 import type { SearchResult } from '../SearchResult/SearchResult.ts'
+import * as GetItemDepth from '../GetItemDepth/GetItemDepth.ts'
 import * as TextSearchResultType from '../TextSearchResultType/TextSearchResultType.ts'
 
 // Returns the indices in results of the rows that stay visible when the collapsed paths are applied.
@@ -7,7 +8,7 @@ export const getVisibleIndices = (results: readonly SearchResult[], collapsedPat
   let collapsedDepth = -1
   for (let i = 0; i < results.length; i++) {
     const result = results[i]
-    const depth = result.depth ?? (result.type === TextSearchResultType.File ? 0 : 1)
+    const depth = GetItemDepth.getItemDepth(result)
     if (collapsedDepth !== -1) {
       if (depth > collapsedDepth) {
         continue
