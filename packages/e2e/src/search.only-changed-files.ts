@@ -5,7 +5,7 @@ export const name = 'search.only-changed-files'
 export const test: Test = async ({ expect, Extension, FileSystem, Locator, Search, SideBar, Workspace }) => {
   // arrange
   const extensionUri = import.meta.resolve('../fixtures/sample.search-changed-files')
-  await Extension.addWebExtension(extensionUri)
+  await using _extension = await Extension.addWebExtension(extensionUri)
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.setFiles([
     { content: 'needle', uri: `${tmpDir}/changed.txt` },

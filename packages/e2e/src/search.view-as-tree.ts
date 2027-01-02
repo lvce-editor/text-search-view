@@ -5,7 +5,7 @@ export const name = 'search.view-as-tree'
 export const test: Test = async ({ Command, ComponentState, expect, Extension, FileSystem, IconTheme, Locator, Search, SideBar, Workspace }) => {
   // arrange
   const iconThemeUri = import.meta.resolve('../fixtures/search-icon-theme')
-  await Extension.addWebExtension(iconThemeUri)
+  await using _extension = await Extension.addWebExtension(iconThemeUri)
   await IconTheme.setIconTheme('search-test-icon-theme')
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.mkdir(`${tmpDir}/src`)
