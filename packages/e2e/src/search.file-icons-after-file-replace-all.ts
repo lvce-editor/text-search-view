@@ -5,7 +5,7 @@ export const name = 'search.file-icons-after-file-replace-all'
 export const test: Test = async ({ Dialog, expect, Extension, FileSystem, IconTheme, Locator, Search, SideBar, Workspace }) => {
   // arrange
   const iconThemeUri = import.meta.resolve('../fixtures/search-icon-theme')
-  await Extension.addWebExtension(iconThemeUri)
+  await using _extension = await Extension.addWebExtension(iconThemeUri)
   await IconTheme.setIconTheme('search-test-icon-theme')
   const tmpDir = await FileSystem.getTmpDir()
   const promises: Promise<void>[] = []
